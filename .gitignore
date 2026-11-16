@@ -1,3 +1,6 @@
 ausgabe/vorschau/
 __pycache__/
 *.err
+/quadratpartner
+/quadratpartner_h
+/rohdaten/

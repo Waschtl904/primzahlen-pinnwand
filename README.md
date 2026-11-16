@@ -109,3 +109,68 @@ Gegenchecks:
 - Zwillingszahlen mod 4 gegen die veröffentlichte Tabelle in arXiv:2111.09053 (10⁸, 10⁹, 10¹⁰)
 - Schwerpunkt-Vorhersage gegen Messung für alle 46 Teiler von 2520
 - 31 reelle Charaktere mod 840: Mittel von Σχ(p)/π(√x) muss nahe −0,5 liegen
+
+## Versuch 2: Zwillings-Schlagseite (Blätter Z1 bis Z5)
+
+Eigene Vermutung „Quadratpartner“, entstanden aus Erkundung 3 der Nachlese. Für Primzahlpaare (p, p+h) und ein
+Plus-Minus-Muster χ der Spalten (reeller Charakter mit geradem Führer) soll im Mittel über viele Muster gelten:
+
+- Summe von χ(p+h) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² − h prim ist (q² − h ≤ x)
+- Summe von χ(p) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² + h prim ist (q² ≤ x)
+
+Daraus folgt eine Gegenprobe, die schiefgehen kann: Bei Zwillingen (h = 2) darf nur die größere Zahl Schlagseite zeigen
+(q² + 2 ist durch 3 teilbar), bei Cousins (h = 4) nur die kleinere (q² − 4 = (q − 2)(q + 2)), bei Sechser-Paaren (h = 6) beide.
+
+Status: Zahlen bis 5·10¹¹ (Zwillinge) und 2·10¹¹ (Cousins, Sechser-Paare) passen zur Vermutung. Eine der beiden
+Null-Vorhersagen (Zwillinge, kleinere Zahl) liegt in der Hauptauswertung rund zwei Standardabweichungen unter null; eine zweite,
+größere Musterfamilie zeigt das nicht (Blatt Z4, Punkt 4f). Es gibt keinen Beweis und kein Urteil aus der Fachwelt. Drei Suchrunden fanden keine Arbeit, die diese Formel für Paare (p, p+h) nennt; das ist kein Beleg
+für Neuheit. Der Grundgedanke, dass Primzahlquadrate Zählungen von Primzahlpaaren korrigieren, steht für Goldbach-Summen bei
+Granville (2007), doi.org/10.7169/facm/1229618748.
+
+```
+gcc -O2 -o quadratpartner quadratpartner.c -lm
+mkdir -p rohdaten
+./quadratpartner rohdaten 0 1e7 2e7 5e7 1e8 2e8 5e8 1e9 2e9 5e9 1e10 2e10 5e10 1e11
+python3 quadratpartner_gegencheck.py
+python3 quadratpartner_auswerten.py
+python3 quadratpartner_blaetter.py
+```
+
+- `quadratpartner.c` siebt abschnittsweise und sortiert Primzahlen und Paare mit Abstand 2, 4, 6 in 4 · 2²¹ Fächer
+  (Rest mod 8 und Quadratrest ja/nein für die 21 Primzahlen 5 … 83). Rund 15 Minuten je 10¹¹ auf einem Kern,
+  235 MB je Zählstand. Der Lauf lässt sich fortsetzen: `./quadratpartner rohdaten 1e11 2e11` hängt den nächsten Zählstand an.
+- Der Ordner `rohdaten/` gehört nicht ins Repository (steht in `.gitignore`).
+- `quadratpartner_auswerten.py [ORDNER]` berechnet mit einer Walsh-Hadamard-Transformation alle 3 · 2²¹ Zeichensummen je
+  Zählstand und schreibt `ausgabe/quadratpartner/daten/ergebnis.json` und CSV-Tabellen (ca. 5 Minuten, 2 GB Arbeitsspeicher).
+- `quadratpartner_gegencheck.py [ORDNER]` rechnet 1.344 Zeichensummen bis 10⁸ ein zweites Mal ohne das C-Programm nach
+  (eigenes Sieb, Kronecker-Symbol je Zahl) und verlangt Gleichheit Zahl für Zahl (ca. 1 Minute).
+- `quadratpartner_blaetter.py` zeichnet die Blätter aus `ergebnis.json` (wenige Sekunden).
+
+| Nr | Blatt | Status |
+|---|---|---|
+| Z1 | Die Zwillings-Schlagseite: Fast-Zwillinge, Vermutung, Begründung, Rechenbeispiel | Vermutung |
+| Z2 | Der Test: gemessen gegen vorhergesagt, Tabelle, Übergangskurve | Beobachtung |
+| Z3 | Die Gegenprobe: Cousins und Sechser-Paare, sechs Vorhersagen | Beobachtung |
+| Z4 | Laborprotokoll 2: Zählweise, Ergebnis, Gegenchecks, offene Fragen | Labor |
+| Z5 | Einordnung und Quellen: was bekannt ist, was nicht gefunden wurde, nächste Schritte | Labor |
+
+Hauptauswertung, vor dem Lauf festgelegt: Mittel über alle 6.222 Muster mit Führer bis 10⁶.
+
+Gegenchecks im Skript:
+
+- 192 Muster × 7 Zählungen bis 10⁸ auf zwei unabhängigen Wegen gleich (`quadratpartner_gegencheck.py`)
+- π(x) an jeder Zehnerpotenz bis 10¹¹; Zahl der Zwillingspaare zusätzlich bei 2·10¹¹ und 5·10¹¹ (Tabelle von T. R. Nicely)
+- Cousins und Sechser-Paare bei 10⁶, 10⁷, 10⁸ gegen die bekannten Werte
+- Zwillingszahlen mod 4 an 7 Stellen gegen die veröffentlichte Tabelle in arXiv:2111.09053
+- Eichung: dieselbe Auswertung auf alle Primzahlen angewandt muss −π(√x)/2 ergeben (Tschebyschow-Schlagseite)
+- Die zwei Fälle ohne Quadratpartner (Zwillinge kleinere Zahl, Cousins größere Zahl) müssen null ergeben
+
+## Erkundung: große Räder
+
+```
+python3 erkundung_grosse_raeder.py
+```
+
+Prüft die Spur aus Blatt E8, ob der senkrechte Anteil des Schwerpunkts bei großen Spaltenzahlen systematisch negativ ist.
+Ergebnis über 698 Räder (3 bis 700 und 840 Spalten, gezählt bis 3·10⁸): nein. Die Abweichungen liegen symmetrisch um null.
+Tabelle: `ausgabe/erkundung/daten/grosse_raeder.csv`.
