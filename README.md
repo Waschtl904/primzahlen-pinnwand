@@ -44,3 +44,33 @@ Das Skript bricht ab, wenn einer dieser Tests fehlschlägt:
 - Ulam-Spirale enthält jede Zahl 1–90 601 genau einmal
 - 10!+2 … 10!+10 zusammengesetzt, n²+n+41 prim für n = 0…39, 1681 = 41²
 - jede Primzahl > 5 hat einen der 8 Reste mod 30
+
+## Experiment 1: 30, 60 oder 360 Spalten?
+
+```
+python3 experiment_spaltenzahl.py
+```
+
+Dieselben Zahlen in Rastern mit 30, 60 und 360 Spalten. Ergebnis liegt in `ausgabe/experiment_spaltenzahl/`:
+6 A4-Blätter (PNG, 200 dpi), ein Sammel-PDF und 3 CSV-Tabellen. Laufzeit ca. 8 s.
+Das Raster mit 210 Spalten wird nicht gezeichnet; 210 steht nur als Kontrollzeile in der Auflösung.
+
+| Nr | Blatt | Status |
+|---|---|---|
+| E1 | Versuchskarte mit Feldern für die eigene Vermutung | Vermutung |
+| E2 | Raster mit 30 Spalten, Zahlen 1–720 | Beobachtung |
+| E3 | Raster mit 60 Spalten, Zahlen 1–720 | Beobachtung |
+| E4 | Raster mit 360 Spalten, Zahlen 1–36 000 | Beobachtung |
+| E5 | Gradkreis: das 360er-Raster aufgerollt | Beobachtung |
+| E6 | Auflösung mit Tabellen und Beweis | bewiesen |
+
+Blatt E6 enthält die Auflösung. Wer selbst vermuten will, füllt zuerst E1 aus.
+
+Gegenchecks im Skript:
+
+- kleinster Primfaktor gegen Probedivision für 2–36 000
+- Anzahl heller Spalten: direktes Abzählen gegen die Eulersche Produktformel
+- Kandidaten bis 10⁶: direktes Abzählen gegen Einschluss-Ausschluss
+- jede Primzahl, die die Spaltenzahl nicht teilt, steht in einer hellen Spalte; keine helle Spalte bleibt leer
+- Kandidatenmengen für 30, 60 und 360 werden elementweise verglichen, ebenso gegen 210
+- Spurversatz: eine Zeile tiefer und d Spalten weiter ist wieder ein Vielfaches von p
