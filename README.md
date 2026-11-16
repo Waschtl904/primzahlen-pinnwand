@@ -74,3 +74,12 @@ Gegenchecks im Skript:
 - jede Primzahl, die die Spaltenzahl nicht teilt, steht in einer hellen Spalte; keine helle Spalte bleibt leer
 - Kandidatenmengen für 30, 60 und 360 werden elementweise verglichen, ebenso gegen 210
 - Spurversatz: eine Zeile tiefer und d Spalten weiter ist wieder ein Vielfaches von p
+
+### Nachuntersuchung
+
+```
+python3 entdeckungen_spaltenzahl.py
+```
+
+Prüft bis 10⁸ drei Beobachtungen zum Experiment (Quadratspalten, Tschebyschow-Schlagseite, Spurversatz über die
+Nachbarn der Spaltenzahl) und schreibt `ausgabe/experiment_spaltenzahl/daten/quadratspalten.csv`. Laufzeit ca. 5 s, braucht etwa 1 GB Arbeitsspeicher.
