@@ -220,7 +220,7 @@ for i in range(21):
                      arrowprops=dict(arrowstyle="-", color=GRAU, ls="--"))
 ax0.text(-0.5, 1.15, "Primzahlen", fontsize=9, color=ROT)
 ax0.text(-0.5, -1.15, "Abstände", fontsize=9, color=BLAU)
-ax = fig.add_axes([0.06, 0.16, 0.90, 0.47])
+ax = fig.add_axes([0.08, 0.16, 0.88, 0.47])
 farb = [GOLD if g == max(luecken[:i + 1]) and (i == 0 or g > max(luecken[:i])) else BLAU for i, g in enumerate(luecken)]
 ax.bar(range(1, 101), luecken, color=farb, width=.8)
 ax.set_xlabel("n  (Abstand zwischen der n-ten und der (n+1)-ten Primzahl)")
