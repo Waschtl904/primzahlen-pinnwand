@@ -595,7 +595,8 @@ karte(fig, "Zwillingsprimzahlen",
       f"{len(zw):,} Paare unter 10⁶".replace(",", "."),
       "OFFEN",
       "Zwillingsprimzahlvermutung: Es gibt unendlich viele Paare (p, p+2). Unbewiesen.\n"
-      "Bewiesen (Zhang 2013, Maynard, Polymath): Ein fester Abstand ≤ 246 kommt unendlich oft vor.\n"
+      "Bewiesen (Zhang 2013, Maynard, Polymath8b): Unendlich oft liegen zwei aufeinanderfolgende Primzahlen höchstens 246 auseinander.\n"
+      "Neu (Preprint J. Stadlmann, Aug. 2026, noch ohne Begutachtung): Schranke 240.  "
       "Im 30er-Raster gibt es nur 3 mögliche Spaltenpaare für Zwillinge: (11,13), (17,19), (29,1) – siehe Zählung oben.")
 ablegen("13_zwillingsprimzahlen", fig)
 
