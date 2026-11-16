@@ -83,3 +83,29 @@ python3 entdeckungen_spaltenzahl.py
 
 Prüft bis 10⁸ drei Beobachtungen zum Experiment (Quadratspalten, Tschebyschow-Schlagseite, Spurversatz über die
 Nachbarn der Spaltenzahl) und schreibt `ausgabe/experiment_spaltenzahl/daten/quadratspalten.csv`. Laufzeit ca. 5 s, braucht etwa 200 MB Arbeitsspeicher.
+
+## Nachlese zu Experiment 1: Blätter E7 bis E9
+
+```
+python3 erkundung_rechnen.py 1e11
+python3 erkundung_auswerten.py
+```
+
+`erkundung_rechnen.py` zählt in Blöcken bis 10¹¹ (ca. 10 Minuten, unter 1 GB Arbeitsspeicher) und speichert 321 Zwischenstände
+in `ausgabe/erkundung/daten/zaehlung_bis_1e11.npz`. Diese Datei liegt im Repository; die Auswertung läuft damit in wenigen Sekunden.
+Ohne Argument zählt das Skript bis 10¹⁰ (ca. 1 Minute).
+
+| Nr | Blatt | Status |
+|---|---|---|
+| E7 | Sechs Strahlen: Primzahlquadrate auf dem Gradkreis, Wettlauf der Quadratspalten | bewiesen + Beobachtung |
+| E8 | Der goldene Schnitt im Primzahlrad: Schwerpunkt der Primzahlen | Beobachtung, Folgerung aus Bekanntem |
+| E9 | Laborprotokoll: vier Erkundungen mit Vorhersage, Ergebnis und Quelle | Labor |
+
+Keine der vier Erkundungen ist ein neuer mathematischer Satz. Das Laborprotokoll nennt zu jeder den Stand der Literatur.
+
+Gegenchecks:
+
+- π(x) und Zahl der Zwillingspaare an jeder Zehnerpotenz bis 10¹¹ gegen die bekannten Werte; größte Lücke 464
+- Zwillingszahlen mod 4 gegen die veröffentlichte Tabelle in arXiv:2111.09053 (10⁸, 10⁹, 10¹⁰)
+- Schwerpunkt-Vorhersage gegen Messung für alle 46 Teiler von 2520
+- 31 reelle Charaktere mod 840: Mittel von Σχ(p)/π(√x) muss nahe −0,5 liegen
