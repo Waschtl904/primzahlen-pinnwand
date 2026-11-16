@@ -82,4 +82,4 @@ python3 entdeckungen_spaltenzahl.py
 ```
 
 Prüft bis 10⁸ drei Beobachtungen zum Experiment (Quadratspalten, Tschebyschow-Schlagseite, Spurversatz über die
-Nachbarn der Spaltenzahl) und schreibt `ausgabe/experiment_spaltenzahl/daten/quadratspalten.csv`. Laufzeit ca. 5 s, braucht etwa 1 GB Arbeitsspeicher.
+Nachbarn der Spaltenzahl) und schreibt `ausgabe/experiment_spaltenzahl/daten/quadratspalten.csv`. Laufzeit ca. 5 s, braucht etwa 200 MB Arbeitsspeicher.
