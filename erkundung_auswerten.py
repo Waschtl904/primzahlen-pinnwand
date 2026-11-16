@@ -352,7 +352,10 @@ ax.plot(spur.real, spur.imag, color="#a79d86", lw=.7)
 for x in ZEHNER[2:]:
     v = SP[60]["spur"][STELLE[x]]
     ax.plot(v.real, v.imag, "o", color=BLAU, ms=3.5)
-    ax.annotate(hoch10(x), (v.real, v.imag), textcoords="offset points", xytext=(4, 3), fontsize=7.5, color=BLAU)
+    dx, dy, ha = {10 ** 6: (-5, 5, "right"), 10 ** 7: (-6, 1, "right"), 10 ** 8: (7, -9, "left"),
+                  10 ** 11: (-6, -7, "right")}.get(x, (5, 4, "left"))
+    ax.annotate(hoch10(x), (v.real, v.imag), textcoords="offset points", xytext=(dx, dy), ha=ha, fontsize=7.5,
+                color=BLAU, zorder=7, bbox=dict(boxstyle="round,pad=0.12", fc=PAPIER, ec="none", alpha=.85))
 ziel = SP[60]["grenzwert"]
 ax.plot([0], [0], "+", color=TINTE, ms=11, mew=1.4, label="kein Zug")
 ax.plot(ziel.real, ziel.imag, "*", color=GOLD, ms=16, mec=TINTE, mew=.6, zorder=5, label="Vorhersage φ/4 bei 150°")
