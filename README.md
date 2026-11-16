@@ -1,0 +1,46 @@
+# Primzahlen-Pinnwand – Grundstock
+
+Thema der Wand: **Die Ordnung im Primzahlmuster – welche Struktur kommt vom Raster, und was verraten die Primzahlen selbst?**
+
+## Erzeugen
+
+```
+python3 erzeuge_pinwand.py
+```
+
+Benötigt: Python 3, numpy, matplotlib, openpyxl. Laufzeit ca. 15 s.
+Ergebnis liegt in `ausgabe/`: 15 A4-Blätter als PNG (200 dpi), ein Sammel-PDF und eine XLSX-Datei mit allen Tabellen.
+
+## Blätter
+
+| Nr | Blatt | Status |
+|---|---|---|
+| 01 | 30er-Raster 1–300 | bewiesen |
+| 02 | Teilerspuren 7, 11, 13, 17 | Beobachtung → erklärt |
+| 03 | Sieb des Eratosthenes | Werkzeug |
+| 04 | Primzahllücken (erste 101 Primzahlen) | Beobachtung |
+| 05 | Lückenhäufigkeit und Rekordlücken < 10⁶ | Beobachtung |
+| 06 | Ulam-Spirale | Beobachtung |
+| 07 | Sacks-Spirale | Beobachtung |
+| 08 | Goldene Spirale, Fibonacci-Primzahlen | bewiesen + offen |
+| 09 | Wurzelschnecke (Theodorus) | Werkzeug |
+| 10 | Primzahlrad mod 30 | bewiesen |
+| 11 | Restklassen mod 30, Wettlauf mod 4 | bewiesen + Beobachtung |
+| 12 | π(x), x/ln x, Li(x) | bewiesen |
+| 13 | Zwillingsprimzahlen | offen |
+| 14 | Goldbach-Komet bis 10 000 | offen |
+| 15 | Beweiskarten zum Ausschneiden | Werkzeug |
+
+## Gegenchecks im Skript
+
+Das Skript bricht ab, wenn einer dieser Tests fehlschlägt:
+
+- Sieb gegen unabhängige Probedivision für 0–20 000
+- π(10⁵) = 9 592, π(10⁶) = 78 498
+- 8 169 Zwillingspaare unter 10⁶
+- größte Lücke unter 10⁶: 492 113 → 492 227 (114)
+- Faktorisierungen 2–5 000 multiplizieren zurück
+- Fibonacci-Primtest gegen Probedivision (F₁–F₄₀), F₈₃ prim
+- Ulam-Spirale enthält jede Zahl 1–90 601 genau einmal
+- 10!+2 … 10!+10 zusammengesetzt, n²+n+41 prim für n = 0…39, 1681 = 41²
+- jede Primzahl > 5 hat einen der 8 Reste mod 30
