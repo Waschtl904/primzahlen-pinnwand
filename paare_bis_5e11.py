@@ -100,11 +100,44 @@ for z in zeilen:
     l, s = z["letzte"], z["seite"]
     text.append(f"| {NAME[z['h']]}, {SEITE[s]} | " + " | ".join(
         f"{komma(l[f'{s}_schaetzung_psi{p}'], 0)} ± {komma(l[f'{s}_fehler_psi{p}'], 0)}" for p in ("-4", "8", "-8")) + " |")
+# ---------------------------------------------------------------- Gegenprobe aus den beigelegten Dateien
+# Ausgaben des zweiten Siebs (zwei Abschnitte) gegen die Zeichensummen aus den Fächern: Für jedes der 33 Muster muss
+# Abschnitt a + Abschnitt b = Zeichensumme bis 5·10^11 minus Zeichensumme bis 2·10^11 sein, für beide Zahlen des Paares.
+import numpy as np
+
+Z = np.load(os.path.join(ORDNER, "zeichensummen.npz"))
+L21 = [int(l) for l in Z["primzahlen_L"]]
+platz = {(int(p), int(m)): i for i, (p, m) in enumerate(zip(Z["psi"], Z["maske"]))}
+sieb = {}
+for datei in ("gegencheck_2e11_bis_3.5e11.txt", "gegencheck_3.5e11_bis_5e11.txt"):
+    with open(os.path.join(ORDNER, datei), encoding="utf-8") as f:
+        for zeile in f:
+            t = zeile.split()
+            if t[0] == "S":
+                h, psi, m, gross, klein = map(int, t[1:])
+                alt = sieb.get((h, psi, m), (0, 0))
+                sieb[h, psi, m] = (alt[0] + gross, alt[1] + klein)
+verglichen = 0
+for (h, psi, m), (gross, klein) in sieb.items():
+    i = platz[psi, sum(1 << j for j, l in enumerate(L21) if m % l == 0)]
+    x = [int(v) for v in Z[f"h{h}_x"]]
+    a, b = x.index(2 * 10 ** 11), x.index(5 * 10 ** 11)
+    for seite, wert in (("gross", gross), ("klein", klein)):
+        T = Z[f"h{h}_T_{seite}"]
+        assert int(T[b, i]) - int(T[a, i]) == wert, f"h = {h}, psi = {psi}, m = {m}, {seite}: Fächer und zweites Sieb verschieden"
+        verglichen += 1
+assert verglichen == 198
+# Die Zeichensummen der Hauptfamilie müssen außerdem die Messwerte oben ergeben; das prüft formeln_pruefen.py für die Zwillinge,
+# hier genügt der Vergleich der Paarzahlen mit ergebnis.json.
+for h in "46":
+    assert [int(v) for v in Z[f"h{h}_paare"]] == [z["paare"] for z in NEU["paare"][h]["haupt"]]
+
 gross4, klein4 = zeilen[0], zeilen[1]
 assert abs(gross4["letzte"]["gross_sigma_gegen_null"]) < 2 and abs(gross4["neu"]["z0"]) < 2      # Lesart aus vorhersage.md
 text += ["", "## Lesart", "",
          "- Größere Cousin-Zahl: bleibt bei null (weniger als 2 Standardabweichungen im Münzwurf-Modell, bis 5·10¹¹ und im "
-         "neuen Abschnitt allein). So sagt es die Vermutung voraus, weil q² − 4 = (q − 2)(q + 2) nie prim ist.",
+         "neuen Abschnitt allein). Bewiesen ist nur K = 0: q² − 4 = (q − 2)(q + 2) ist für q > 3 nie prim (q = 3 gibt 5, "
+         "das liegt unter 100). Vorhergesagt ist damit ein Mittel von null, kein Messwert von genau null.",
          "- Die drei übrigen Fälle liegen bis 5·10¹¹ jeweils weniger als 1,2 Standardabweichungen neben der Vorhersage.",
          "- Der neue Abschnitt allein trennt nur die kleinere Cousin-Zahl deutlich von null. Bei den Sechser-Paaren ist er "
          "mit der Vorhersage vereinbar, entscheidet aber für sich genommen wenig.",
@@ -116,6 +149,10 @@ text += ["", "## Lesart", "",
          "Abschnitte von 2·10¹¹ bis 3,5·10¹¹ und von 3,5·10¹¹ bis 5·10¹¹ neu gezählt. `gegencheck_paare.py` vergleicht mit den "
          "Fächern von `quadratpartner.c`: 6 Paarzahlen und 396 Zeichensummen (je Abschnitt 33 Muster, drei Abstände, größere "
          "und kleinere Zahl) stimmen Zahl für Zahl überein. Die Ausgaben des zweiten Siebs liegen in diesem Ordner.",
+         f"Aus den beigelegten Dateien nachrechenbar (dieses Programm tut es): Für alle 33 Muster und alle drei Abstände ist die Summe "
+         f"der beiden Sieb-Ausgaben gleich dem Zuwachs der Zeichensummen in `zeichensummen.npz` zwischen 2·10¹¹ und 5·10¹¹ "
+         f"({verglichen} Vergleiche). Das zeigt, dass die Dateien zueinander passen. Unabhängig bestätigt wird die Zählung erst, wenn "
+         "jemand `gegencheck_paare.c` selbst laufen lässt (etwa 10 Minuten je Abschnitt).",
          "Die erweiterte Auswertung gibt die Zwillinge und alle Werte bis 2·10¹¹ unverändert wieder (hier geprüft).", ""]
 with open(os.path.join(ORDNER, "ergebnis.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(text))

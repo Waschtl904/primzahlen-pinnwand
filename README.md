@@ -100,12 +100,19 @@ Cousins und Sechser-Paare sind dort bis 2·10¹¹ ausgewertet.
 
 **Erweiterung bis 5·10¹¹ (nach der Gesamtausgabe, nicht auf den Blättern).** Der Ordner `ausgabe/quadratpartner/paare_bis_5e11`
 enthält die Auswertung der Cousins und Sechser-Paare bis 5·10¹¹: `vorhersage.md` (Festlegung vor der Auswertung), `ergebnis.md`
-(Tabellen), `ergebnis.json` und die CSV-Tabellen. Die Daten der Blätter bleiben unberührt.
+(Tabellen), `ergebnis.json`, die CSV-Tabellen, `zeichensummen.npz` (rohe Zeichensummen aller 42.654 Muster, alle drei Abstände
+bis 5·10¹¹) und **Blatt Z7** (`Z7_gegenprobe_bis_5e11.pdf` und `.png`). Blatt Z7 setzt Blatt Z3 fort und zeigt den Stand bis
+2·10¹¹, den neuen Abschnitt allein und den Gesamtstand getrennt. Blatt Z3, die Gesamtausgabe und die Daten der Blätter bleiben unberührt.
 
 ```
 python3 quadratpartner_auswerten.py ROHDATENORDNER 5e11 ausgabe/quadratpartner/paare_bis_5e11
+python3 quadratpartner_export.py ROHDATENORDNER 5e11 ausgabe/quadratpartner/paare_bis_5e11
 python3 paare_bis_5e11.py
+python3 paare_bis_5e11_blatt.py
 ```
+
+Ohne Rohdaten laufen die letzten beiden Zeilen aus den beigelegten Dateien. `paare_bis_5e11.py` prüft dabei, dass die Ausgaben
+des zweiten Siebs zum Zuwachs der Zeichensummen passen (198 Vergleiche).
 
 Gegenprobe der Zähldaten mit einem zweiten Sieb (`gegencheck_paare.c`, etwa 10 Minuten je Abschnitt):
 

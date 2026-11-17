@@ -15,7 +15,9 @@ Ausgabe:
     ausgabe/quadratpartner/daten/zeichensummen.npz    (Felder siehe unten)
     ausgabe/quadratpartner/daten/musterfamilie.csv    (Liste aller 42.654 Muster)
 
-Aufruf:  python3 quadratpartner_export.py [ROHDATENORDNER]        (ca. 5 Minuten, 2 GB Arbeitsspeicher)
+Aufruf:  python3 quadratpartner_export.py [ROHDATENORDNER [GRENZE_ABSTAND_4_UND_6 [AUSGABEORDNER]]]   (ca. 5 Minuten, 2 GB)
+Ohne das zweite und dritte Argument entsteht genau der Stand der Blätter. Mit "5e11 ausgabe/quadratpartner/paare_bis_5e11"
+entstehen die Zeichensummen der Erweiterung (Blatt Z7) in einem eigenen Ordner; die Musterliste wird dann nicht neu geschrieben.
 Nachrechnen ohne Rohdaten:  python3 formeln_pruefen.py
 """
 import math
@@ -26,7 +28,8 @@ import numpy as np
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, "rohdaten")
-DATEN = os.path.join(HIER, "ausgabe", "quadratpartner", "daten")
+EIGENER_ORDNER = len(sys.argv) > 3
+DATEN = sys.argv[3] if EIGENER_ORDNER else os.path.join(HIER, "ausgabe", "quadratpartner", "daten")
 
 K = 21
 L = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83]
@@ -36,7 +39,7 @@ PSI_FUEHRER = {-4: 4, 8: 8, -8: 8}
 FELD = {2: (0, 1), 4: (3, 4), 6: (5, 6)}                 # (größere Zahl, kleinere Zahl) in der Fachdatei
 FELD_PRIM = 2
 GRENZE_LOG = 8.0                                         # Führer bis 10^8
-GEGENPROBE_BIS = 2 * 10 ** 11                            # wie in quadratpartner_auswerten.py: Cousins, Sechser-Paare bis hier
+GEGENPROBE_BIS = int(float(sys.argv[2])) if len(sys.argv) > 2 else 2 * 10 ** 11   # wie in quadratpartner_auswerten.py: Cousins, Sechser-Paare bis hier
 
 
 def wht(v):
@@ -72,7 +75,7 @@ for psi in PSI:
 masken, psis, fuehrer, diskr = map(np.array, (masken, psis, fuehrer, diskr))
 assert int((fuehrer <= 10 ** 6).sum()) == 6222 and int((fuehrer > 10 ** 6).sum()) == 36432 and (np.abs(diskr) == fuehrer).all()
 
-with open(os.path.join(DATEN, "musterfamilie.csv"), "w", encoding="utf-8") as f:
+with open(os.devnull if EIGENER_ORDNER else os.path.join(DATEN, "musterfamilie.csv"), "w", encoding="utf-8") as f:
     f.write("nr;familie;psi;primfaktoren_von_m;fuehrer;d_kronecker\n")
     for i in range(len(masken)):
         teiler = "·".join(str(L[j]) for j in range(K) if masken[i] >> j & 1) or "1"

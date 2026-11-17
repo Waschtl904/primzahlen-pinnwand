@@ -41,7 +41,7 @@ Festlegungen: `vorhersage.md`. Erzeugt von `paare_bis_5e11.py` aus `ergebnis.jso
 
 ## Lesart
 
-- Größere Cousin-Zahl: bleibt bei null (weniger als 2 Standardabweichungen im Münzwurf-Modell, bis 5·10¹¹ und im neuen Abschnitt allein). So sagt es die Vermutung voraus, weil q² − 4 = (q − 2)(q + 2) nie prim ist.
+- Größere Cousin-Zahl: bleibt bei null (weniger als 2 Standardabweichungen im Münzwurf-Modell, bis 5·10¹¹ und im neuen Abschnitt allein). Bewiesen ist nur K = 0: q² − 4 = (q − 2)(q + 2) ist für q > 3 nie prim (q = 3 gibt 5, das liegt unter 100). Vorhergesagt ist damit ein Mittel von null, kein Messwert von genau null.
 - Die drei übrigen Fälle liegen bis 5·10¹¹ jeweils weniger als 1,2 Standardabweichungen neben der Vorhersage.
 - Der neue Abschnitt allein trennt nur die kleinere Cousin-Zahl deutlich von null. Bei den Sechser-Paaren ist er mit der Vorhersage vereinbar, entscheidet aber für sich genommen wenig.
 - Alle Angaben in Standardabweichungen gelten im Münzwurf-Modell (F4.1). Die vier Fälle sind untereinander und mit den Zwillingen nicht unabhängig: Es sind dieselben Primzahlen.
@@ -50,4 +50,5 @@ Festlegungen: `vorhersage.md`. Erzeugt von `paare_bis_5e11.py` aus `ergebnis.jso
 ## Gegenprobe der Zähldaten
 
 Vor dem Lesen der Ergebnisse hat `gegencheck_paare.c` (zweites Sieb, Kronecker-Symbol direkt aus einer Tafel) die Abschnitte von 2·10¹¹ bis 3,5·10¹¹ und von 3,5·10¹¹ bis 5·10¹¹ neu gezählt. `gegencheck_paare.py` vergleicht mit den Fächern von `quadratpartner.c`: 6 Paarzahlen und 396 Zeichensummen (je Abschnitt 33 Muster, drei Abstände, größere und kleinere Zahl) stimmen Zahl für Zahl überein. Die Ausgaben des zweiten Siebs liegen in diesem Ordner.
+Aus den beigelegten Dateien nachrechenbar (dieses Programm tut es): Für alle 33 Muster und alle drei Abstände ist die Summe der beiden Sieb-Ausgaben gleich dem Zuwachs der Zeichensummen in `zeichensummen.npz` zwischen 2·10¹¹ und 5·10¹¹ (198 Vergleiche). Das zeigt, dass die Dateien zueinander passen. Unabhängig bestätigt wird die Zählung erst, wenn jemand `gegencheck_paare.c` selbst laufen lässt (etwa 10 Minuten je Abschnitt).
 Die erweiterte Auswertung gibt die Zwillinge und alle Werte bis 2·10¹¹ unverändert wieder (hier geprüft).
