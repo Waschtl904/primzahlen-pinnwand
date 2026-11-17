@@ -1,0 +1,5 @@
+Spalten;Zerlegung;helle_Spalten;Anteil;Kandidaten_bis_1e6;davon_prim;Trefferquote;Primzahlen_je_Spalte_min;Primzahlen_je_Spalte_max;Spurversatz_7;Spurversatz_11;Spurversatz_13;Spurversatz_17;Spurversatz_19
+30;2·3·5;8;0.266667;266666;78495;0.294357;9788;9840;-2;3;-4;4;8
+60;2²·3·5;16;0.266667;266666;78495;0.294357;4864;4943;3;-5;5;8;-3
+360;2³·3²·5;96;0.266667;266666;78495;0.294357;785;842;-3;3;4;-3;1
+210;2·3·5·7;48;0.228571;228571;78494;0.343412;1603;1664;0;-1;-2;-6;-1

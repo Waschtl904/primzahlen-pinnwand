@@ -1,2 +1,3 @@
 ausgabe/vorschau/
 __pycache__/
+*.err
