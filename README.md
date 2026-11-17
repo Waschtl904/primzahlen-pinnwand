@@ -109,6 +109,8 @@ Gegenchecks:
 - Zwillingszahlen mod 4 gegen die veröffentlichte Tabelle in arXiv:2111.09053 (10⁸, 10⁹, 10¹⁰)
 - Schwerpunkt-Vorhersage gegen Messung für alle 46 Teiler von 2520
 - 31 reelle Charaktere mod 840: Mittel von Σχ(p)/π(√x) muss nahe −0,5 liegen
+- `gegencheck_nachlese.c`: zweites, eigenständiges Sieb bis 10¹¹ (ca. 11 Minuten); bestätigt die Zählwerte der Blätter E7 und E9
+  (−3.354 je Quadratspalte, Verhältnisse 2,6665 / 2,6666 / 2,6666 / 3,1999, Zwillingswettläufe, Wiederholung 3,6 / 5,2 / 6,3 %)
 
 ## Versuch 2: Zwillings-Schlagseite (Blätter Z1 bis Z6)
 
