@@ -19,6 +19,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+
+from zahlenformat import deutsche_achsen
 from matplotlib.patches import Rectangle
 
 BASIS = os.path.dirname(os.path.abspath(__file__))
@@ -303,7 +305,7 @@ ax.spines["polar"].set_color(RAND)
 ax2 = fig.add_axes([0.13, 0.15, 0.80, 0.18])
 ax2.axhline(0, color=GRAU, lw=.7)
 ax2.plot(X, RENNEN, color=TINTE, lw=1.1, label="gemessen: Quadratspalten minus übrige Spalten")
-ax2.plot(X, FAUSTREGEL, color=GOLD, lw=1.6, ls="--", label="Faustregel: −π(√x) / 12")
+ax2.plot(X, FAUSTREGEL, color=GOLD, lw=1.6, ls="--", label="Faustregel: −(π(√x) − 3) / 12")
 ax2.set_xscale("log")
 ax2.set_yscale("symlog", linthresh=20)
 ax2.set_xlim(10 ** 4, X_MAX)
@@ -512,6 +514,7 @@ BLAETTER.append(("E9_laborprotokoll", fig))
 
 with PdfPages(os.path.join(OUT, "Experiment-1_Nachlese.pdf")) as pdf:
     for name, f in BLAETTER:
+        deutsche_achsen(f)
         f.savefig(os.path.join(OUT, "blaetter", f"{name}.png"), dpi=200)
         pdf.savefig(f)
         plt.close(f)

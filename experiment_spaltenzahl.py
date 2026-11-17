@@ -18,6 +18,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+
+from zahlenformat import deutsche_achsen
 from matplotlib.colors import ListedColormap, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
@@ -326,7 +328,7 @@ legende = [("■ Primzahl", TINTE, 0.07)] + \
           [("blass = übrige Vielfache derselben Zahl", GRAU, 0.71)]
 for t, f, x in legende:
     fig.text(x, 0.118, t, color=f, fontsize=8.5, weight="bold")
-kopf(fig, "Raster mit 360 Spalten", "Zahlen 1 bis 36 000 · 360 = 2³·3²·5 · jedes Kästchen ist eine Zahl, 100 Zeilen",
+kopf(fig, "Raster mit 360 Spalten", "Zahlen 1 bis 36.000 · 360 = 2³·3²·5 · jedes Kästchen ist eine Zahl, 100 Zeilen",
      "BEOBACHTUNG",
      "Oben: Leere Spalten enthalten nur Zahlen, die durch 2, 3 oder 5 teilbar sind. Ist das Spaltenmuster in allen 12 Blöcken gleich?\n"
      "Unten: Jede Farbe bildet ein eigenes Gitter aus schrägen Linien. Folge einer Farbe von Zeile zu Zeile.\n"
@@ -358,7 +360,7 @@ ax.grid(color="#d9cfb6", lw=.5)
 ax.spines["polar"].set_color(RAND)
 kopf(fig, "Der Gradkreis", "Das 360er-Raster aufgerollt · Winkel = Rest bei Division durch 360, jede Zeile ein Ring",
      "BEOBACHTUNG",
-     "Schwarz = Primzahl (1 bis 36 000, innen die kleinen). Blauer Innenring = Winkel, die Primzahlen > 5 offenstehen.\n"
+     "Schwarz = Primzahl (1 bis 36.000, innen die kleinen). Blauer Innenring = Winkel, die Primzahlen > 5 offenstehen.\n"
      "Orange = Vielfache von 19 (blass: alle, kräftig: die Kandidaten). Aus den Diagonalen von Blatt E4 werden Spiralarme.\n"
      "Zähle die blauen Punkte zwischen 0° und 30°. Wie viele sind es auf dem ganzen Kreis?")
 BLAETTER.append(("E5_gradkreis_360", fig))
@@ -435,6 +437,7 @@ BLAETTER.append(("E6_aufloesung", fig))
 # ======================================================================
 with PdfPages(os.path.join(OUT, "Experiment-1_Spaltenzahl.pdf")) as pdf:
     for name, f in BLAETTER:
+        deutsche_achsen(f)
         f.savefig(os.path.join(OUT, "blaetter", f"{name}.png"), dpi=200)
         pdf.savefig(f)
         plt.close(f)

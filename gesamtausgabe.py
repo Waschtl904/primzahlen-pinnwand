@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Gesamtausgabe der Primzahlen-Pinnwand: alle Blätter in einer PDF-Datei, dazu ein Korrekturblatt.
+Gesamtausgabe der Primzahlen-Pinnwand: alle Blätter in einer PDF-Datei, dazu Formelblätter und ein Korrekturblatt.
 
-Das Skript rechnet nichts neu. Es hängt die vier vorhandenen Sammel-PDFs aneinander
-(Grundstock, Experiment 1, Nachlese, Versuch 2) und setzt drei Seiten „Korrekturblatt“ dahinter,
-die jeden Punkt des Prüfberichts vom 17.11.2026 und der zweiten Prüfrunde mit früherem und korrigiertem Stand nennen.
+Das Skript rechnet nichts neu. Es hängt die fünf vorhandenen Sammel-PDFs aneinander
+(Grundstock, Experiment 1, Nachlese, Versuch 2, Formelblätter) und setzt vier Seiten „Korrekturblatt“ und ein
+„Paketblatt“ dahinter. Die Korrekturblätter nennen jeden Punkt des Prüfberichts vom 17.11.2026, der zweiten Prüfrunde
+und der eigenen dritten Durchsicht mit früherem und korrigiertem Stand. Das Paketblatt sagt, was im Gesamtpaket liegt.
 
-Vorher laufen lassen: erzeuge_pinwand.py, experiment_spaltenzahl.py, erkundung_auswerten.py, quadratpartner_blaetter.py
+Vorher laufen lassen: erzeuge_pinwand.py, experiment_spaltenzahl.py, erkundung_auswerten.py, quadratpartner_blaetter.py,
+formeln_pruefen.py, formelblaetter.py
 
 Aufruf: python3 gesamtausgabe.py
 """
@@ -32,6 +34,7 @@ TEILE = [
     ("Experiment 1 (Blätter E1 bis E6)", os.path.join(AUS, "experiment_spaltenzahl", "Experiment-1_Spaltenzahl.pdf"), 6),
     ("Nachlese (Blätter E7 bis E9)", os.path.join(AUS, "erkundung", "Experiment-1_Nachlese.pdf"), 3),
     ("Versuch 2 (Blätter Z1 bis Z6)", os.path.join(AUS, "quadratpartner", "Versuch-2_Zwillings-Schlagseite.pdf"), 6),
+    ("Formelblätter (Formeln F1.1 bis F5.9)", os.path.join(AUS, "formeln", "Formelblaetter.pdf"), 8),
 ]
 
 PAPIER, TINTE, GRAU = "#f6f0e1", "#1f1d1a", "#8a8478"
@@ -46,7 +49,7 @@ STIL = dict(fontsize=8.3, va="top", linespacing=1.5)
 ZEILE = STIL["fontsize"] * STIL["linespacing"] / (A4_HOCH[1] * 72)
 
 # (Kennung im Prüfbericht, Blatt, Urteil, früherer Stand, korrigierter Stand)
-FEHLER, GENAUER = "eigener Fehler", "zu ungenau formuliert"
+FEHLER, GENAUER, FORM, UEBERHOLT = "eigener Fehler", "zu ungenau formuliert", "Schreibweise", "überholt"
 SEITE_1 = [
     ("G1", "Blatt 08", GENAUER,
      "Titel „Goldene Spirale und Fibonacci-Zahlen“.",
@@ -111,6 +114,39 @@ SEITE_2 = [
      "Eichung: „bekannt ist −π(√x)/2 = −28.540“. Die Formel ergibt −28.542.",
      "„−(π(√x) − 4)/2 = −28.540“. Die vier Primzahlquadrate unter 100 zählen nicht mit."),
 ]
+SEITE_4 = [
+    ("D1", "alle Blätter", FORM,
+     "Dezimalpunkte auf Achsen und in den Tabellen von Blatt 08 und 12 (1.618034; 1.0845). Große Zahlen teils mit Leerzeichen "
+     "(3 628 800), teils ohne Trennung (30031).",
+     "Überall Dezimalkomma und Tausenderpunkt (1,618034; 3.628.800; 30.031). Der Punkt steht ab fünf Stellen, in Tabellen und "
+     "auf Achsen immer."),
+    ("D2", "Blatt 04", FORM,
+     "Achse „Abstand“ mit 2.5, 5.0, 7.5 … beschriftet. Abstände zwischen Primzahlen sind ganze Zahlen.",
+     "Achse mit 0, 2, 4, … 18."),
+    ("D3", "Blatt 15", UEBERHOLT,
+     "Karte „Unsere Wandfrage“, Status OFFEN, „nächster Test: Raster mit 210 Spalten zeichnen“. Experiment 1 hat die Frage "
+     "beantwortet.",
+     "Karte „Unsere Wandfrage – beantwortet in Experiment 1“, Status BEWIESEN, mit Verweis auf Blatt E6."),
+    ("D4", "Blatt E7", GENAUER,
+     "Legende „Faustregel: −π(√x) / 12“. Gerechnet und gezeichnet war −(π(√x) − 3) / 12.",
+     "Legende „−(π(√x) − 3) / 12“: Die Quadrate 4, 9 und 25 zählen nicht mit. Kurve und Zahlen sind unverändert."),
+    ("D5", "Blatt Z2, Z3", FEHLER,
+     "Z2: „Fehlerbalken: eine Standardabweichung im Münzwurf-Modell“. Für die graue Eichkurve stimmt das nicht. "
+     "Z3: „Standardabweichungen“ ohne Hinweis auf das Modell.",
+     "Z2: „Rot und Blau: Münzwurf-Modell; Grau: Streuung über die Muster“ (Formel F5.4). Z3: „Standardabweichungen "
+     "(Münzwurf-Modell, Blatt Z6)“. Die Zeichnungen sind unverändert."),
+    ("D6", "Blatt Z4", FEHLER,
+     "„Drei getrennte Drittel der Muster“. Die drei Teile sind nicht gleich groß.",
+     "„Drei getrennte Teilfamilien nach dem Muster mod 8“ mit 2.548, 1.837 und 1.837 Mustern. Die drei Messwerte sind unverändert."),
+    ("D7", "Blatt Z4", GENAUER,
+     "„Hauptauswertung, vor dem Lauf festgelegt“. Verschwiegen war, dass die Schätzformel nach einer ersten Auswertung bis "
+     "10¹¹ geändert wurde.",
+     "Die Reihenfolge steht auf dem Blatt und als F5.9: Familie vorab, Schätzformel danach ersetzt, 2·10¹¹ und 5·10¹¹ erst "
+     "später, kein Zeitstempel von außen. Das einfache Mittel der ersten Auswertung ergibt −4.328, das gewichtete −4.352."),
+    ("D8", "Blatt Z4", GENAUER,
+     "Zweite Familie: nur „20,7 Standardabweichungen neben null“.",
+     "Dazu „1,7 neben der Vorhersage“: gemessen −3.648 ± 176, vorhergesagt −3.950."),
+]
 
 
 def umbruch(fig, x, y, text, rechts, stil=STIL, **kw):
@@ -137,11 +173,11 @@ def umbruch(fig, x, y, text, rechts, stil=STIL, **kw):
     return len(zeilen)
 
 
-def kopf(fig, titel, untertitel, notiz):
+def kopf(fig, titel, untertitel, notiz, marke="KORREKTUR", farbe=GOLD):
     fig.text(0.05, 0.965, titel, fontsize=20, weight="bold", va="top")
     fig.text(0.05, 0.928, untertitel, fontsize=11, va="top", color=GRAU)
-    fig.text(0.95, 0.965, "KORREKTUR", fontsize=10, weight="bold", va="top", ha="right", color=PAPIER,
-             bbox=dict(boxstyle="round,pad=0.4", fc=GOLD, ec="none"))
+    fig.text(0.95, 0.965, marke, fontsize=10, weight="bold", va="top", ha="right", color=PAPIER,
+             bbox=dict(boxstyle="round,pad=0.4", fc=farbe, ec="none"))
     renderer = fig.canvas.get_renderer()
     for breite in range(130, 60, -2):
         t = fig.text(0.05, 0.022, textwrap.fill(notiz, breite, break_long_words=False, break_on_hyphens=False),
@@ -166,7 +202,7 @@ def kasten(fig, y1, marke, farbe, text):
 def liste(fig, y, eintraege):
     """Zeichnet die Einträge untereinander: links Kennung und Blatt, rechts früherer und korrigierter Stand."""
     for kennung, blatt, urteil, vorher, jetzt in eintraege:
-        farbe = ROT if urteil == FEHLER else BLAU
+        farbe = ROT if urteil == FEHLER else GRAU if urteil in (FORM, UEBERHOLT) else BLAU
         fig.text(0.05, y, kennung, fontsize=10.5, weight="bold", va="top", color=farbe)
         fig.text(0.05, y - 1.25 * ZEILE, blatt, fontsize=7.6, va="top", color=GRAU)
         fig.text(0.05, y - 2.25 * ZEILE, urteil, fontsize=7.0, va="top", color=farbe)
@@ -256,24 +292,86 @@ def korrekturblatt():
                "Familien, hier nachgerechnet.")
     y = kasten(fig, y - 0.012, "WAS VON AUSSEN WEITER UNGEPRÜFT IST", ROT,
                "a) Der Sieblauf über 10⁸ hinaus (Versuch 2) und die Zählungen bis 10¹¹ der Nachlese, darunter die 3.354 auf Blatt E7 "
-               "und die Wiederholungswerte auf Blatt E9.\n"
+               "und die Wiederholungswerte auf Blatt E9. Ein zweites, eigenes Sieb bestätigt die Werte der Nachlese "
+               "(Paketblatt); eine Prüfung von außen ist das nicht.\n"
                "b) Die Fehlerrechnung selbst: Zufallsmodell, Entkopplung der Muster, Gewichte, Kovarianzen.\n"
                "c) Die Neuheit der Formel. Drei Suchrunden fanden sie nicht; das belegt nichts.\n"
-               "Den Prüfrunden lagen nur die PDFs vor. Sieb (quadratpartner.c), Auswertung, Gegencheck und die Ergebnisdatei liegen im "
-               "Repository github.com/Waschtl904/primzahlen-pinnwand. Es ist privat; Einsicht gibt es nur auf Einladung. Die rohen "
-               "Zähldateien (mehrere Gigabyte) liegen nicht dort, sie lassen sich mit dem Sieb neu erzeugen.")
+               "Den Prüfrunden lagen nur die PDFs vor. Programme, Formeln und Zeichensummen liegen im Gesamtpaket und im Repository "
+               "github.com/Waschtl904/primzahlen-pinnwand (privat, Einsicht nur auf Einladung). Die rohen Zähldateien (mehrere "
+               "Gigabyte) liegen nicht dort, sie lassen sich mit dem Sieb neu erzeugen.")
     y = kasten(fig, y - 0.012, "EINSTUFUNG", GRAU,
                "Blätter Z1 bis Z6: Hypothese mit berichteter Messung, von außen erst teilweise nachvollzogen. "
                "Die elementaren Ausschlüsse auf Blatt Z3 („für q > 3“) sind bewiesen. Kein Beweis der Vermutung, kein Urteil aus der Fachwelt.")
     assert y > 0.06, f"Korrekturblatt 3 läuft unten über ({y:.3f})"
     print(f"K3 Unterkante {y:.3f}")
     kopf(fig, "Korrekturblatt 3", "Die neue Probe und der offene Rest",
-         "Alle Blätter dieser Gesamtausgabe tragen den Stand vom 17.11.2026 nach der zweiten Prüfrunde. Frühere Fassungen sind überholt.")
+         "Weiter auf Korrekturblatt 4: die eigene dritte Durchsicht. Was sich mit dem Gesamtpaket nachrechnen lässt, steht auf dem "
+         "Paketblatt.")
+    seiten.append(fig)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = kasten(fig, 0.885, "DRITTE DURCHSICHT  ·  ohne Anstoß von außen", GOLD,
+               "Nach den beiden Prüfrunden wurde jede Seite noch einmal gegen Programm und Daten gelesen. Gefunden wurden acht Punkte: "
+               "zwei falsche Beschriftungen (rot), drei zu ungenaue Angaben (blau), drei Punkte zu Schreibweise und Aktualität (grau). "
+               "Kein Messwert hat sich geändert.")
+    y = liste(fig, y - 0.022, SEITE_4)
+    assert y > 0.06, f"Korrekturblatt 4 läuft unten über ({y:.3f})"
+    print(f"K4 Unterkante {y:.3f}")
+    kopf(fig, "Korrekturblatt 4", "Dritte Durchsicht: Beschriftungen, Schreibweise, Offenlegung",
+         "Rot = eigener Fehler, blau = zu ungenau formuliert, grau = Schreibweise oder überholt. Alle Blätter dieser Gesamtausgabe "
+         "tragen den Stand vom 17.11.2026 nach der dritten Durchsicht. Frühere Fassungen sind überholt.")
+    seiten.append(fig)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = kasten(fig, 0.885, "WAS IM GESAMTPAKET LIEGT", GRAU,
+               "Blätter: diese Gesamtausgabe als PDF, dazu jedes Blatt einzeln als PNG im Ordner ausgabe.\n"
+               "Formeln: FORMELN.md und die Formelblätter (32 Formeln, F1.1 bis F5.9), jede mit Status, Programm und Prüfung.\n"
+               "Programme der Blätter: erzeuge_pinwand.py (Grundstock), experiment_spaltenzahl.py (E1 bis E6), erkundung_rechnen.py "
+               "und erkundung_auswerten.py (E7 bis E9), quadratpartner_blaetter.py (Z1 bis Z6), formelblaetter.py, gesamtausgabe.py.\n"
+               "Zählwerke: quadratpartner.c (Sieb von Versuch 2), gegencheck_nachlese.c (zweites Sieb zur Nachlese).\n"
+               "Auswertung von Versuch 2: quadratpartner_auswerten.py (Zeichensummen, Entkopplung, Gewichte, Fehler), "
+               "quadratpartner_gegencheck.py, quadratpartner_export.py.\n"
+               "Daten: zeichensummen.npz (rohe Zeichensummen aller 42.654 Muster an allen Zählständen), musterfamilie.csv (die "
+               "Musterliste), ergebnis.json (alle gedruckten Messwerte), zaehlung_bis_1e11.npz (Zählung der Nachlese), CSV-Tabellen.\n"
+               "Nicht im Paket: die rohen Fächerdateien des Siebs (3 Gigabyte). Sie entstehen mit quadratpartner.c neu; der Weg "
+               "steht in README.md.")
+    y = kasten(fig, y - 0.012, "NACHRECHNEN IN DREI STUFEN", BLAU,
+               "Stufe 1, eine halbe Minute: python3 formeln_pruefen.py. Braucht nur Python mit numpy und die beigelegten Daten.\n"
+               "Stufe 2, wenige Minuten: alle Blätter neu zeichnen. Die Reihenfolge der sieben Programme steht in README.md.\n"
+               "Stufe 3, einige Stunden: die Zählwerke neu laufen lassen (quadratpartner.c, erkundung_rechnen.py, "
+               "gegencheck_nachlese.c) und die Zeichensummen neu erzeugen. Erst diese Stufe prüft die Zählung selbst.\n"
+               "Am 17.11.2026 einmal durchlaufen für den Abschnitt von 2·10¹¹ bis 5·10¹¹, den zuerst eine frühere Fassung des "
+               "Zählwerks gezählt hatte (nur Zwillinge und Primzahlen; deshalb enden Cousins und Sechser-Paare bei 2·10¹¹): Alle "
+               "25.165.824 Fächer stimmen überein, und die Auswertung ergibt dieselben Zahlen wie gedruckt.")
+    y = kasten(fig, y - 0.012, "WAS STUFE 1 PRÜFT", GRUEN,
+               "33 Prüfungen, jede mit der Nummer ihrer Formel. Das Protokoll liegt bei (formeln_geprueft.txt).\n"
+               "Messwert, Fehler und Streuung sind an allen 34 Zählständen aus den rohen Zeichensummen neu gerechnet, auf einem "
+               "zweiten Rechenweg (Summe über Teilmengen statt Transformation), und stimmen mit den gedruckten Zahlen überein.\n"
+               "Die Musterfamilie ist neu aufgezählt (6.222 und 36.432 Muster), K(x) neu gezählt, das Münzwurf-Modell für die "
+               "Primzahlen 5, 7 und 11 vollständig durchgezählt: Die entkoppelten Muster haben dort Mittel 0, Streuung 1 und sind "
+               "unkorreliert.\n"
+               "606 Zeichensummen der Zwillinge bis 10⁸ sind mit einem eigenen Sieb nachgezählt und stimmen Zahl für Zahl.\n"
+               "Zur Nachlese: Ein zweites Sieb bis 10¹¹ (gegencheck_nachlese.c) bestätigt die Zählwerte der Blätter E7 und E9, "
+               "darunter −3.353,7 und die Wiederholungswerte 3,57 %, 5,15 % und 6,27 %.\n"
+               "Blatt Z6: Die gedruckten 11,8 und 9,0 sind gerundet aus 11,774 und 8,996.")
+    y = kasten(fig, y - 0.012, "WAS KEINE DER STUFEN LEISTET", ROT,
+               "Alle Prüfungen stammen von derselben Hand wie die Blätter. Sie zeigen, dass Formeln, Programme und gedruckte "
+               "Zahlen zueinander passen.\n"
+               "Sie zeigen nicht, dass das Münzwurf-Modell zutrifft (Formel F4.1); davon hängt jede Angabe in Standardabweichungen ab.\n"
+               "Sie beweisen die Vermutung nicht, und sie belegen nicht, dass die Formel neu ist.\n"
+               "Fehlerfreiheit lässt sich nicht garantieren. Zugesagt ist nur: Kein bekannter Fehler steht mehr auf den Blättern, "
+               "und jeder gefundene ist auf den Korrekturblättern 1 bis 4 mit früherem und jetzigem Stand genannt.")
+    assert y > 0.06, f"Paketblatt läuft unten über ({y:.3f})"
+    print(f"Paketblatt Unterkante {y:.3f}")
+    kopf(fig, "Paketblatt", "Was im Gesamtpaket liegt und wie man nachrechnet",
+         "Repository: github.com/Waschtl904/primzahlen-pinnwand (privat, Einsicht nur auf Einladung). "
+         "Stand: 17.11.2026.", marke="PAKET", farbe=GRAU)
     seiten.append(fig)
 
     with PdfPages(KORREKTUR) as pdf:
         for nr, f in enumerate(seiten, 1):
-            f.savefig(os.path.join(AUS, "korrekturblatt", f"K{nr}_korrekturblatt.png"), dpi=200)
+            name = f"K{nr}_korrekturblatt.png" if nr < len(seiten) else "P_paketblatt.png"
+            f.savefig(os.path.join(AUS, "korrekturblatt", name), dpi=200)
             pdf.savefig(f)
             plt.close(f)
 
@@ -282,7 +380,7 @@ def main():
     korrekturblatt()
     aus = PdfWriter()
     seite = 0
-    for titel, pfad, soll in TEILE + [("Korrekturblatt (K1 bis K3)", KORREKTUR, 3)]:
+    for titel, pfad, soll in TEILE + [("Korrekturblatt (K1 bis K4) und Paketblatt", KORREKTUR, 5)]:
         leser = PdfReader(pfad)
         assert len(leser.pages) == soll, f"{pfad}: {len(leser.pages)} Seiten statt {soll}"
         for blatt in leser.pages:

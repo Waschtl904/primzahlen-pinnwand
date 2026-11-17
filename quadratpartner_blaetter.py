@@ -17,6 +17,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+
+from zahlenformat import deutsche_achsen
 from matplotlib.patches import Rectangle
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -285,7 +287,8 @@ ax.text(1.32, -0.62, "sehr feine Muster: keine Schlagseite", fontsize=8, color=G
 ax.set_title("Wie fein darf das Muster sein? (dünne Linien: frühere Zählstände)", fontsize=10, loc="left", pad=6)
 kopf(fig, "Der Test", f"Zwillings-Schlagseite, gezählt bis {hoch10(X_MAX)}", "BEOBACHTUNG",
      "Oben: Rot und Blau sind durch dieselbe Zahl −K/2 geteilt. Rot liegt bei 1, wenn die Vermutung stimmt, und bei 0 ohne "
-     "Schlagseite. Blau muss bei 0 liegen, Grau bei 1. Fehlerbalken: eine Standardabweichung im Münzwurf-Modell (Blatt Z6). "
+     "Schlagseite. Blau muss bei 0 liegen, Grau bei 1. Fehlerbalken Rot und Blau: eine Standardabweichung im Münzwurf-Modell "
+     "(Blatt Z6); Grau: Streuung über die Muster. "
      + (f"Blau liegt zuletzt bei {komma(ENDE['klein_schaetzung'] / ENDE['gross_vorhersage'])}: Die Kontrolle neigt sich um "
         f"{komma(abs(ENDE['klein_schaetzung'] / ENDE['klein_fehler']), 1)} Standardabweichungen in die Richtung des Effekts "
         "(Blatt Z4, Punkt 4f). " if abs(ENDE["klein_schaetzung"] / ENDE["klein_fehler"]) > 1.5 else "")
@@ -379,10 +382,10 @@ if CO and SE:
     treffer = [abs(z[f"{s}_sigma_gegen_vorhersage"]) for _, z in gruppen for s in ("klein", "gross")]
     treffer.sort()
     if treffer[-1] > 1.5 >= treffer[-2]:
-        urteil = (f"Fünf Messwerte liegen höchstens {komma(treffer[-2], 1)} Standardabweichungen neben ihrer Vorhersage, einer liegt "
+        urteil = (f"Fünf Messwerte liegen höchstens {komma(treffer[-2], 1)} Standardabweichungen (Münzwurf-Modell, Blatt Z6) neben ihrer Vorhersage, einer liegt "
                   f"{komma(treffer[-1], 1)} daneben (Blatt Z4, Punkt 4f). ")
     else:
-        urteil = f"Die sechs Messwerte liegen höchstens {komma(treffer[-1], 1)} Standardabweichungen neben ihrer Vorhersage. "
+        urteil = f"Die sechs Messwerte liegen höchstens {komma(treffer[-1], 1)} Standardabweichungen (Münzwurf-Modell, Blatt Z6) neben ihrer Vorhersage. "
     kopf(fig, "Die Gegenprobe", "Cousins und Sechser-Paare: Wer kann das Quadrat sein?", "BEOBACHTUNG",
          "Sechs Vorhersagen, zwei davon lauten „nichts“. " + urteil
          + f"Gezählt bis {hoch10(xg)}, Mittel über dieselben {de(N_CHAR)} Muster wie auf Blatt Z2, "
@@ -395,9 +398,7 @@ drittel = ", ".join(f"{komma(ENDE[f'gross_schaetzung_psi{p}'], 0)} ± {komma(END
 pruef = E["pruefung"][-1]
 gegenprobe = ""
 if CO and SE:
-    gegenprobe = (f"Gegenprobe bis {hoch10(CO[-1]['x'])} (Blatt Z3): Cousins, kleinere Zahl {komma(CO[-1]['klein_schaetzung'], 0)} ± "
-                  f"{komma(CO[-1]['klein_fehler'], 0)} bei Vorhersage {komma(CO[-1]['klein_vorhersage'], 0)}; größere Zahl "
-                  f"{komma(CO[-1]['gross_schaetzung'], 0)} ± {komma(CO[-1]['gross_fehler'], 0)} bei Vorhersage 0.")
+    gegenprobe = f"Gegenprobe mit Cousins und Sechser-Paaren bis {hoch10(CO[-1]['x'])}: Blatt Z3."
 kl = [k for k in KLASSEN if k["x"] == X_MAX]
 streu_klein = min(kl, key=lambda k: int(k["fuehrer_von"][2:]))["gross_streuung"]
 fein = [k for k in kl if k["fuehrer_von"] in ("1e6", "1e7")]         # Führer 10^6..10^7 und 10^7..10^8
@@ -446,7 +447,9 @@ y = kastentext(fig, 0.885, "1  SO WURDE GEZÄHLT", GRAU,
                "eine je Muster mit Führer 4m oder 8m (m = Produkt verschiedener Primzahlen aus 5 … 83). Jedes dieser Muster "
                "wechselt schon mod 8 das Zeichen; ohne Quadrate sollten sich Plus und Minus deshalb ausgleichen "
                "(Hardy–Littlewood). Muster mit ungeradem Führer gehören nicht dazu.\n"
-               f"Hauptauswertung, vor dem Lauf festgelegt: alle {de(N_CHAR)} Muster mit Führer bis {hoch10(E['kopf_fuehrer'])}. "
+               f"Hauptauswertung: alle {de(N_CHAR)} Muster mit Führer bis {hoch10(E['kopf_fuehrer'])}. Diese Auswahl stand vor der ersten "
+               "Auswertung fest; ein Zeitstempel von außen fehlt. Die Schätzformel (Entkopplung und Gewichte, Formeln F4.3 und F5.1) "
+               "ersetzte nach einer ersten Auswertung bis 10¹¹ ein einfaches Mittel; die Zählstände 2·10¹¹ und 5·10¹¹ kamen danach.\n"
                "Dieselbe Maschine zählt die kleinere Zahl p, alle Primzahlen (Eichung) und die Paare mit Abstand 4 und 6.",
                stil=TEXT_ENG)
 
@@ -457,12 +460,13 @@ y = kastentext(fig, y - 0.005, "2  ERGEBNIS  ·  passt zur Vermutung" + (", eine
                f"An allen {len(HAUPT)} Zählständen von {hoch10(HAUPT[0]['x'])} bis {hoch10(X_MAX)} liegt der Messwert höchstens "
                f"{komma(max(abs(h['gross_sigma_gegen_vorhersage']) for h in HAUPT), 1)} Standardabweichungen "
                "neben der Vorhersage (Zählstände nicht unabhängig; getrennte Abschnitte: Blatt Z6).\n"
-               f"Drei getrennte Drittel der Muster (dieselben Paare, also keine unabhängigen Versuche): {drittel}.\n"
+               f"Drei getrennte Teilfamilien nach dem Muster mod 8 (dieselben Paare, also keine unabhängigen Versuche): {drittel}.\n"
                f"Kontrolle (kleinere Zahl): {komma(ENDE['klein_schaetzung'], 0)} ± {komma(ENDE['klein_fehler'], 0)}; erwartet ist 0. "
                f"Das sind {komma(abs(sigma_kontrolle), 1)} Standardabweichungen neben null (siehe\u00a04f).\n"
                f"Zweite Familie, nicht vorab festgelegt: die {de(n_fein)} feineren Muster mit Führer 10⁶ bis 10⁸. Größere Zahl "
-               f"{komma(fein_gross[0], 0)} ± {komma(fein_gross[1], 0)}, das sind {komma(abs(fein_gross[0] / fein_gross[1]), 1)} "
-               f"Standardabweichungen neben null; Kontrolle {komma(fein_klein[0], 0)} ± {komma(fein_klein[1], 0)}.\n"
+               f"{komma(fein_gross[0], 0)} ± {komma(fein_gross[1], 0)}: {komma(abs(fein_gross[0] / fein_gross[1]), 1)} "
+               f"Standardabweichungen neben null, {komma(abs((fein_gross[0] - ENDE['gross_vorhersage']) / fein_gross[1]), 1)} neben der "
+               f"Vorhersage; Kontrolle {komma(fein_klein[0], 0)} ± {komma(fein_klein[1], 0)}.\n"
                f"Eichung (alle Primzahlen über 100): {komma(ENDE['C_mittel'], 0)} ± {komma(ENDE['C_fehler'], 0)}; erwartet ist "
                f"−(π(√x) − 4)/2 = {komma(ENDE['C_vorhersage'], 0)}.\n"
                + gegenprobe,
@@ -488,7 +492,7 @@ y = kastentext(fig, y - 0.005, "4  WAS OFFEN IST", ROT,
                "und auch die Kontrolle schlägt dort aus.\n"
                "c) Warum streuen Zwillinge bei groben Mustern weniger als Münzwürfe, und nach welchem Gesetz?\n"
                "d) Gilt dasselbe für größere Abstände, für Drillinge und für Paare wie (p, 2p+1)?\n"
-               "e) Bei einem einzelnen Muster (etwa Rest mod 4) ist der vorhergesagte Effekt bisher viel kleiner als die Schwankung.\n"
+               "e) Bei einem einzelnen Muster ist der vorhergesagte Effekt bisher viel kleiner als die Schwankung (Blatt Z1).\n"
                + (f"f) Die Kontrolle der Hauptauswertung liegt {komma(abs(sigma_kontrolle), 1)} Standardabweichungen unter null; "
                   f"in den letzten {KONTROLLE_SERIE} getrennten Zählabschnitten war ihr Zuwachs jedes Mal negativ (Blatt Z6). Die zweite, "
                   "größere Familie zeigt es nicht. Zufall ist die naheliegende Erklärung, sicher ist sie nicht.\n"
@@ -642,6 +646,7 @@ BLAETTER.append(("Z6_fehlerrechnung_auf_dem_pruefstand", fig))
 
 with PdfPages(os.path.join(AUS, "Versuch-2_Zwillings-Schlagseite.pdf")) as pdf:
     for name, f in BLAETTER:
+        deutsche_achsen(f)
         f.savefig(os.path.join(AUS, "blaetter", f"{name}.png"), dpi=200)
         pdf.savefig(f)
         plt.close(f)
