@@ -333,7 +333,7 @@ if CO and SE:
     y -= 0.185 + 0.045
 
     # Messung beim größten gemeinsamen Zählstand
-    ax = fig.add_axes([0.11, y - 0.215, 0.84, 0.215])
+    ax = fig.add_axes([0.125, y - 0.215, 0.825, 0.215])
     gruppen = [("Zwillinge", zw_g), ("Cousins", CO[-1]), ("Sechser-Paare", SE[-1])]
     ax.axhline(0, color=GRAU, lw=.8)
     for g, (name, z) in enumerate(gruppen):
