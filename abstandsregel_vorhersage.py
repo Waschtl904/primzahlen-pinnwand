@@ -10,13 +10,17 @@ Die Vermutung "Quadratpartner" (F3.5) sagt für jedes gerade h:
     größere Zahl:  Mittel der Zeichensummen = -1/2 * K+_h(x),  K+_h(x) = #{q prim : q² - h prim, 100 < q² - h <= x}
     kleinere Zahl: Mittel der Zeichensummen = -1/2 * K-_h(x),  K-_h(x) = #{q prim : q² + h prim, 100 < q² <= x}
 
-Regel (bewiesen, soweit sie "null" sagt; für Primzahlen q > 3 und Paare über 100):
+Regel (bewiesen, soweit sie "null" oder "höchstens eins" sagt; für Primzahlen q > 3):
     h = 1 mod 3        ->  3 teilt q² - h            ->  K+ = 0, größere Zahl ohne Schlagseite
     h = 2 mod 3        ->  3 teilt q² + h            ->  K- = 0, kleinere Zahl ohne Schlagseite
-    h = a² (Quadrat)   ->  q² - h = (q - a)(q + a)   ->  K+ = 0, größere Zahl ohne Schlagseite
+    h = a² (Quadrat)   ->  q² - h = (q - a)(q + a)   ->  K+ <= 1: prim nur für q = a + 1, und nur wenn auch 2a + 1 prim ist
     sonst              ->  kein Hindernis; dass es dann unendlich viele Fast-Paare gibt, ist unbewiesen (Bateman–Horn)
 Für gerades h heißt das: h = 2 mod 6 nur die größere Zahl, h = 4 mod 6 nur die kleinere, h = 0 mod 6 beide –
-außer h ist eine Quadratzahl (36, 144, 324, ...), dann nur die kleinere.
+außer h ist eine Quadratzahl (36, 144, 324, ...), dann die kleinere und bei der größeren höchstens ein einziges Fast-Paar.
+
+Berichtigung nach Prüfung von außen (17.11.2026): Die erste Fassung sagte für h = a² pauschal K+ = 0 und behauptete, die
+Ausnahme q = a + 1 liege immer unter 100. Das stimmt nur für a < 50. Gegenbeispiel: h = 78² = 6084, q = 79, q² − h = 157;
+das Fast-Paar (157, 6241) liegt über 100. Für die Abstände bis 36 ändert sich nichts; vorhersage.json ist unverändert.
 
 Dieses Programm braucht keine Zählung von Primzahlpaaren. Es zählt nur die Fast-Paare (q² -+ h prim) und rechnet daraus
 die Vorhersage für den gewichteten Messwert F5.1 in der Hauptfamilie (6.222 Muster, Führer bis 10^6), einschließlich der
@@ -67,17 +71,19 @@ def ist_prim(n):
 
 
 def regel(h):
-    """Welche Seite kann nach der Regel keine Schlagseite haben? Liefert (größere Zahl null?, kleinere Zahl null?, Grund)."""
-    quadrat = math.isqrt(h) ** 2 == h
+    """Auf welcher Seite gibt es nach der Regel kein Fast-Paar über 100? Liefert (größere Zahl, kleinere Zahl, Grund)."""
+    a = math.isqrt(h)
+    quadrat = a * a == h
     gruende = []
     if h % 3 == 1:
         gruende.append("3 teilt q² − h")
     if quadrat:
-        a = math.isqrt(h)
         gruende.append(f"q² − h = (q − {a})(q + {a})")
     if h % 3 == 2:
         gruende.append("3 teilt q² + h")
-    return h % 3 == 1 or quadrat, h % 3 == 2, "; ".join(gruende)
+    # Einzige mögliche Ausnahme bei h = a²: q = a + 1 mit q und 2a + 1 prim; sie zählt, wenn 2a + 1 über 100 liegt.
+    ausnahme = quadrat and h % 3 != 1 and ist_prim(a + 1) and ist_prim(2 * a + 1) and 2 * a + 1 > 100
+    return h % 3 == 1 or (quadrat and not ausnahme), h % 3 == 2, "; ".join(gruende)
 
 
 def legendre(a, l):
@@ -144,6 +150,26 @@ assert [z["K"] for z in ergebnis["4"]["klein"]] == [180, 238, 330, 424]
 assert [(a["K"], b["K"]) for a, b in zip(ergebnis["6"]["gross"], ergebnis["6"]["klein"])] == [(200, 124), (253, 155), (369, 226), (490, 286)]
 assert abs(ergebnis["2"]["gross"][0]["vorhersage"] + 255 / 2 - 0.570275) < 1e-6
 
+# Die Regel gegen Auszählen für alle geraden Abstände bis 40.000 (alle Primzahlen q bis 1.000)
+GROSS_SIEB = np.ones(1000 * 1000 + 40002, dtype=bool)
+GROSS_SIEB[:2] = False
+for i in range(2, math.isqrt(len(GROSS_SIEB)) + 1):
+    if GROSS_SIEB[i]:
+        GROSS_SIEB[i * i::i] = False
+Q2 = np.array([q * q for q in Q if q <= 1000], dtype=np.int64)
+ausnahmen = []
+for h in range(2, 40001, 2):
+    null_gross, null_klein, _ = regel(h)
+    unten = Q2[Q2 - h > 100] - h
+    n_gross = int(GROSS_SIEB[unten].sum())
+    n_klein = int(GROSS_SIEB[Q2[Q2 > 100] + h].sum())
+    assert (n_gross == 0) == null_gross and (n_klein == 0) == null_klein, f"Regel verletzt bei h = {h}"
+    if math.isqrt(h) ** 2 == h and not null_gross:
+        assert n_gross == 1
+        ausnahmen.append(math.isqrt(h))
+assert ausnahmen[:5] == [78, 96, 138, 156, 198]
+print(f"Regel für alle geraden h bis 40.000 ausgezählt; Quadrate mit genau einem Fast-Paar über 100: a = {ausnahmen[:5]} ...")
+
 with open(os.path.join(AUS, "vorhersage.json"), "w", encoding="utf-8") as f:
     json.dump(dict(abstaende=ABSTAENDE, grenzen=GRENZEN, vorhersage=ergebnis), f, indent=1)
 
@@ -163,6 +189,4 @@ for h in ABSTAENDE:
         null = e[f"null_{seite}"]
         zellen += ["0" if null else de(v0), "0" if null else de(v1 - v0)]
     zeilen.append(f"| {h} | {h % 6} | " + " | ".join(zellen) + f" | {e['grund'] or '–'} |")
-with open(os.path.join(AUS, "tabelle_vorhersage.md"), "w", encoding="utf-8") as f:
-    f.write("\n".join(zeilen) + "\n")
 print("\n".join(zeilen))

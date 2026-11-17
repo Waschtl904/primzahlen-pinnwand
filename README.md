@@ -129,20 +129,49 @@ Ergebnis bis 5·10¹¹ (Hauptfamilie, Münzwurf-Modell): größere Cousin-Zahl �
 
 Frage: Bei welchem Abstand h zeigt welche Zahl eines Primzahlpaares (p, p + h) eine Schlagseite? Aus der Vermutung
 „Quadratpartner“ folgt für gerades h: Rest 2 mod 6 nur die größere Zahl, Rest 4 mod 6 nur die kleinere, Rest 0 mod 6 beide,
-außer h ist eine Quadratzahl (36, 144, …), dann nur die kleinere. Bewiesen ist daran nur, wo es keine Fast-Paare gibt.
+außer h ist eine Quadratzahl a² (36, 144, …), dann nur die kleinere. Genauer: Für h = a² gibt es zur größeren Zahl höchstens
+ein Fast-Paar, nämlich (2a + 1, (a + 1)²), falls a + 1 und 2a + 1 beide prim sind. Für a = 6 ist das (13, 49) und liegt unter 100;
+für a = 78 ist es (157, 6.241). Bewiesen ist daran nur, wo es keine Fast-Paare gibt.
 
 | Datei | Inhalt |
 |---|---|
 | `abstandsregel_vorhersage.py` | Regel und Vorhersagen −K/2 für h = 2 bis 36, ohne Zählung von Paaren (Sekunden) |
 | `abstandsregel_zaehlen.py` | Paare bis 10⁹ für alle 18 Abstände mit einem numpy-Sieb; Abgleich mit Versuch 2 für h = 2, 4, 6 (5 Minuten, 3 GB) |
-| `abstandsregel_auswerten.py` | Vergleich nach der vorab festgelegten Lesart |
-| `ausgabe/abstandsregel/vorhersage.md` | Festlegung vor der Messung (Commit `56465eb`, vor dem Zähllauf hochgeladen) |
+| `abstandsregel_bloecke.py` | dieselbe Zählung in 100 Blöcken von 10⁷, für Fehler mit den Abhängigkeiten zwischen den Seiten |
+| `abstandsregel_auswerten.py` | Vergleich nach der vorab festgelegten Lesart; Berichtigungen |
+| `ausgabe/abstandsregel/vorhersage.md` | Festlegung vor der Messung (Commit `56465eb`, vor dem Zähllauf hochgeladen; bleibt unverändert, Berichtigungen stehen in `ergebnis.md`) |
 | `ausgabe/abstandsregel/ergebnis.md` | Tabellen und Lesart |
 | `ausgabe/abstandsregel/zeichensummen.npz` | rohe Zeichensummen der 6.222 Muster für alle Abstände, Seiten und Zählstände |
 
-Ergebnis für die neuen Daten (10⁸ < p ≤ 10⁹, Münzwurf-Modell): Die 13 Seiten ohne Fast-Paare liegen im Mittel bei 0,4 ± 6,0;
-für die 23 Seiten mit Vorhersage ist die Steigung „gemessen gegen vorhergesagt“ 1,02 ± 0,03. Bis 10⁸ liegt sie bei 0,88 ± 0,02.
-Kein Beweis; die Seiten sind nicht unabhängig voneinander.
+Ergebnis für die neuen Daten (10⁸ < p ≤ 10⁹): Die 13 Seiten ohne Fast-Paare liegen im Mittel bei 0,4; für die 23 Seiten mit
+Vorhersage ist die Steigung „gemessen gegen vorhergesagt“ 1,016. Bis 10⁸ liegt sie bei 0,879; dort ist der Messwert bei 22 von
+23 Seiten im Betrag kleiner als die Vorhersage.
+
+| Größe | Wert | Fehler ohne Kovarianzen zwischen den Seiten | Fehler aus der Streuung der Zählblöcke |
+|---|---|---|---|
+| Mittel der Nullseiten, 10⁸ bis 10⁹ | 0,4 | 6,0 | 7,9 (90 Blöcke) |
+| Steigung, 10⁸ bis 10⁹ | 1,016 | 0,034 | 0,050 (90 Blöcke) |
+| Steigung bis 10⁸ | 0,879 | 0,018 | 0,063 (10 Blöcke) |
+
+Die Seiten stammen aus denselben Primzahlen und sind nicht unabhängig. Für einen Vergleich mit 1 zählt deshalb der Blockfehler:
+Die Steigung bis 10⁸ liegt 1,9 Blockfehler unter 1, nicht 6 Standardabweichungen. Die 2.000 Vertauschungen in `ergebnis.md` sind
+ein anschaulicher Vergleich, kein geeichter Test. Kein Beweis.
+
+## Versuch 4: Wann gilt −K/2?
+
+Frage: In welchem Bereich der Muster gilt die Vorhersage −K/2, und wo schwächt sie sich ab? Erkundung an den alten Daten,
+dann ein eingefrorenes Modell, dann ein Test an einem ungesehenen Abschnitt (10⁹ < p ≤ 2·10⁹, Abstände 12 und 36).
+
+| Datei | Inhalt |
+|---|---|
+| `versuch4_erkunden.py` | alte Zählungen (h = 2, 4, 6 und alle Primzahlen, 11 Abschnitte über 10⁸) nach Führerklassen; braucht die Rohdaten von `quadratpartner.c` |
+| `versuch4_modell.py` | Profil gegen y = x/d, Fernfeld, Vergleich y gegen u, Modell b = Rand − ½·k·Anteil |
+| `versuch4_zaehlen.py` | Testabschnitt in 40 Blöcken, alle 3·2²¹ Muster nach Führerklassen; Abgleich Fach für Fach mit `quadratpartner.c` |
+| `versuch4_auswerten.py` | wendet die festgelegten Kriterien an |
+| `ausgabe/versuch4/erkundung.md` | Befunde der Erkundung (kein Test) |
+| `ausgabe/versuch4/vorhersage.md` | Festlegung vor der Messung: Modell, Kriterien, Schwellen |
+| `ausgabe/versuch4/ergebnis.md` | Ergebnis des Tests |
+
 
 ## Blätter
 
@@ -343,6 +372,8 @@ Die Korrekturblätter 1 bis 5 der Gesamtausgabe nennen jeden Punkt mit früherem
 **Dritte Prüfrunde von außen** (ChatGPT, anhand von Gesamtausgabe und Gesamtpaket): Das Prüfprogramm lief dort selbst durch
 (33 von 33 Prüfungen im damaligen Stand), die Auswertung aus den Zeichensummen ergab die gedruckten Ergebnisse. Beanstandet
 sind fünf Stellen im Formelanhang. Alle fünf treffen zu.
+**Vierte Prüfrunde von außen** (ChatGPT, zu Versuch 3, nach der Gesamtausgabe): drei Punkte – die Ausnahme der Regel für
+Quadratzahlen, Fehler ohne Kovarianzen, „durchgehend kleiner“. Alle drei treffen zu. Die Blätter der Gesamtausgabe sind nicht betroffen.
 
 Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 
@@ -357,6 +388,9 @@ Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 | F1.6 | Zähler π(x) − ω(m) ohne Voraussetzung (m = 210, x = 5 ergäbe −1) | Zahl der Primzahlen bis x, die m nicht teilen; π(x) − ω(m) nur für x ab dem größten Primfaktor von m |
 | F2.5 | A als „Grenzwert von M“ | M hat keinen Grenzwert; A ist der Wert, um den M im logarithmischen Mittel liegen sollte (unter GRH und LI) |
 | F5.7 | Verschiebung 0,575 und 0,840 ohne Angabe des Mittels | einfaches Mittel 0,575 und 0,840; gewichteter Messwert 0,570275 und 0,837477 |
+| Versuch 3, Regel | für h = a²: „einzelne Ausnahmen mit q = a + 1 liegen unter 100“ | höchstens ein Fast-Paar, (2a + 1, (a + 1)²), wenn a + 1 und 2a + 1 prim sind; über 100 zuerst bei a = 78: (157, 6.241) |
+| Versuch 3, Ergebnis | Steigung „1,02 ± 0,03“ und „0,88 ± 0,02“, Fehler ohne Kovarianzen zwischen den Seiten | 1,016 mit Blockfehler 0,050; 0,879 mit Blockfehler 0,063 |
+| Versuch 3, Ergebnis | „bis 10⁸ durchgehend kleiner als die Vorhersage“ | 22 von 23; bei h = 30, größere Zahl, 111,63 gegen 110,43 |
 
 Zu ungenau oder überholt waren außerdem: Blatt Z4 „vor dem Lauf festgelegt“ (jetzt die Reihenfolge oben), Blatt Z4 zweite Familie
 ohne Abstand zur Vorhersage, Blatt E7 Legende der Faustregel ohne „− 3“, Blatt 15 Karte „Unsere Wandfrage“ noch als offen,

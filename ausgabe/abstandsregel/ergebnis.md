@@ -46,13 +46,13 @@ Regel, Vorhersagen und Lesart: `vorhersage.md` (vor der Messung festgelegt). Erz
 
 **Alle 18 Abstände**
 
-- Nullseiten (13): Mittel 0,4 ± 6,0; Quadratsumme gegen null 8,0 bei 13 Werten; größte Abweichung 1,4 σ.
-- Seiten mit Vorhersage (23): Steigung s = 1,02 ± 0,03; Quadratsumme gegen die Vorhersage 15,3, gegen null 906,0; 23 von 23 Messwerten negativ.
+- Nullseiten (13): Mittel 0,4. Fehler ohne Kovarianzen zwischen den Seiten: 6,0; aus der Streuung von 90 Zählblöcken: 7,9. Quadratsumme gegen null 8,0 bei 13 Werten; größte Abweichung 1,4 σ.
+- Seiten mit Vorhersage (23): Steigung s = 1,016. Fehler ohne Kovarianzen zwischen den Seiten: 0,034; aus der Streuung von 90 Zählblöcken: 0,050. Quadratsumme gegen die Vorhersage 15,3, gegen null 906,0; 23 von 23 Messwerten negativ.
 
 **Nur die 15 Abstände, die in diesem Bereich vorher niemand angesehen hat (ohne h = 2, 4, 6)**
 
-- Nullseiten (11): Mittel 0,5 ± 6,7; Quadratsumme gegen null 7,6 bei 11 Werten; größte Abweichung 1,4 σ.
-- Seiten mit Vorhersage (19): Steigung s = 1,02 ± 0,04; Quadratsumme gegen die Vorhersage 13,7, gegen null 759,8; 19 von 19 Messwerten negativ.
+- Nullseiten (11): Mittel 0,5. Fehler ohne Kovarianzen zwischen den Seiten: 6,7; aus der Streuung von 90 Zählblöcken: 9,0. Quadratsumme gegen null 7,6 bei 11 Werten; größte Abweichung 1,4 σ.
+- Seiten mit Vorhersage (19): Steigung s = 1,018. Fehler ohne Kovarianzen zwischen den Seiten: 0,037; aus der Streuung von 90 Zählblöcken: 0,054. Quadratsumme gegen die Vorhersage 13,7, gegen null 759,8; 19 von 19 Messwerten negativ.
 
 ## Bereich bis 10⁸
 
@@ -97,8 +97,8 @@ Regel, Vorhersagen und Lesart: `vorhersage.md` (vor der Messung festgelegt). Erz
 
 **Nur die 13 Abstände, die hier vorher niemand angesehen hat (h = 8, 10, 14 bis 34)**
 
-- Nullseiten (10): Mittel −4,2 ± 2,7; Quadratsumme gegen null 8,4 bei 10 Werten; größte Abweichung 1,6 σ.
-- Seiten mit Vorhersage (16): Steigung s = 0,87 ± 0,02; Quadratsumme gegen die Vorhersage 43,2, gegen null 1.720,6; 16 von 16 Messwerten negativ.
+- Nullseiten (10): Mittel −4,2. Fehler ohne Kovarianzen zwischen den Seiten: 2,7; aus der Streuung von 10 Zählblöcken: 6,1. Quadratsumme gegen null 8,4 bei 10 Werten; größte Abweichung 1,6 σ.
+- Seiten mit Vorhersage (16): Steigung s = 0,874. Fehler ohne Kovarianzen zwischen den Seiten: 0,021; aus der Streuung von 10 Zählblöcken: 0,064. Quadratsumme gegen die Vorhersage 43,2, gegen null 1.720,6; 16 von 16 Messwerten negativ.
 
 ## Abgleich mit der Rechnung von außen (h = 12 und 36 bis 10⁸)
 
@@ -115,17 +115,26 @@ Abgleich des Zählwegs mit Versuch 2: 72 Werte für h = 2, 4, 6 an vier Zählst�
 
 **Teilbereiche.** Dieselbe Lesart für jeden Zählabschnitt einzeln, alle 18 Abstände:
 
-| Bereich | Steigung s | Quadratsumme gegen die Vorhersage (23 Werte) | Mittel der Nullseiten | Quadratsumme gegen null (13 Werte) |
-|---|---|---|---|---|
-| bis 10⁸ | 0,88 ± 0,02 | 53,4 | −3,8 ± 2,3 | 9,6 |
-| 10⁸ bis 2·10⁸ | 0,99 ± 0,06 | 18,8 | 1,6 ± 2,1 | 9,8 |
-| 2·10⁸ bis 5·10⁸ | 0,96 ± 0,05 | 11,8 | 3,9 ± 3,5 | 7,6 |
-| 5·10⁸ bis 10⁹ | 1,07 ± 0,06 | 14,9 | −5,1 ± 4,4 | 9,4 |
+| Bereich | Blöcke | Steigung s | Fehler ohne Kovarianzen | Fehler aus Blöcken | Mittel der Nullseiten | Fehler ohne Kovarianzen | Fehler aus Blöcken |
+|---|---|---|---|---|---|---|---|
+| bis 10⁸ | 10 | 0,879 | 0,018 | 0,063 | −3,8 | 2,3 | 5,8 |
+| 10⁸ bis 2·10⁸ | 10 | 0,987 | 0,057 | 0,067 | 1,6 | 2,1 | 1,4 |
+| 2·10⁸ bis 5·10⁸ | 30 | 0,964 | 0,051 | 0,072 | 3,9 | 3,5 | 4,8 |
+| 5·10⁸ bis 10⁹ | 50 | 1,073 | 0,062 | 0,098 | −5,1 | 4,4 | 6,0 |
 
-Bis 10⁸ liegt die Steigung bei 0,88 ± 0,02: Die Messwerte sind dort im Betrag durchgehend kleiner als −K/2. Das passt zur Übergangskurve von Blatt Z2 (bei x = 10⁸ liegt der Führer der meisten Muster zwischen x hoch 0,6 und x hoch 0,75, wo die Kurve schon abknickt). Das ist eine Erklärung im Nachhinein, kein Test. In den drei Abschnitten darüber ist die Steigung mit 1 vereinbar.
+Bis 10⁸ liegt die Steigung bei 0,879: Bei 22 von 23 Seiten ist der Messwert im Betrag kleiner als die Vorhersage. Wie sicher die Abweichung von 1 ist, hängt am Fehler: Der Wert ohne Kovarianzen unterschätzt ihn, der Wert aus Blöcken stützt sich bis 10⁸ auf nur 10 Blöcke und ist selbst auf etwa ein Viertel unsicher. Die Abschwächung passt zur Übergangskurve von Blatt Z2; das ist eine Erklärung im Nachhinein, kein Test (dazu Versuch 4).
 
 **Erklärt die Vorhersage auch die Unterschiede zwischen den Abständen?** Bereich 10⁸ bis 10⁹, 23 Seiten mit Vorhersage:
 
 - Quadratsumme gegen die Vorhersage: 15,3.
 - Quadratsumme gegen eine gemeinsame Konstante (−150,5 für alle Seiten): 79,9.
 - Vorhersagen zufällig unter den 23 Seiten vertauscht (2.000 Mal): kleinste Quadratsumme 54,7, mittlere 159,1; keine erreicht 15,3.
+- Das ist ein anschaulicher Vergleich, kein geeichter Signifikanztest: Die Seiten sind nicht austauschbar (verschiedene Paarzahlen und Fehler) und nicht unabhängig.
+
+## Berichtigungen nach Prüfung von außen (17.11.2026)
+
+`vorhersage.md` bleibt als Festlegung unverändert. Drei Stellen darin und im ersten Ergebnisstand waren falsch oder zu stark:
+
+1. Regel für h = a². Vorher: „K = 0, einzelne Ausnahmen mit q = a + 1 liegen unter 100.“ Das gilt nur für a < 50. Richtig: q² − a² ist nur für q = a + 1 prim, und nur wenn auch 2a + 1 prim ist; es gibt also höchstens ein Fast-Paar. Gegenbeispiel zur alten Fassung: h = 78² = 6.084, q = 79, Fast-Paar (157, 6.241). Die Abstände bis 36 sind nicht betroffen. `abstandsregel_vorhersage.py` zählt die Regel jetzt für alle geraden h bis 40.000 aus.
+2. Fehler der zusammengefassten Größen. Vorher: „s = 1,02 ± 0,03“ und „0,88 ± 0,02“, zusammengesetzt aus Einzelfehlern ohne Kovarianzen zwischen den Seiten. Jetzt stehen beide Fehler nebeneinander; belastbar für einen Vergleich mit 1 ist nur der Fehler aus den Zählblöcken, und auch er setzt unabhängige Blöcke voraus.
+3. Vorher: „bis 10⁸ durchgehend kleiner“. Richtig: 22 von 23; bei h = 30, größere Zahl, liegt der Betrag knapp über der Vorhersage (111,63 gegen 110,43).
