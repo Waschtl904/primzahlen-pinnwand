@@ -2,7 +2,7 @@
 
 Thema der Wand: **Die Ordnung im Primzahlmuster – welche Struktur kommt vom Raster, und was verraten die Primzahlen selbst?**
 
-Stand: 17.11.2026, nach zwei Prüfrunden von außen und einer eigenen dritten Durchsicht.
+Stand: 17.11.2026, nach drei Prüfrunden von außen und einer eigenen Durchsicht.
 
 Das Paket enthält alle Blätter, alle Programme, alle Formeln und die Daten, aus denen sich die gedruckten Zahlen nachrechnen lassen.
 Was es nicht enthält und nicht leistet, steht im Abschnitt „Grenzen“.
@@ -11,9 +11,9 @@ Was es nicht enthält und nicht leistet, steht im Abschnitt „Grenzen“.
 
 | Datei oder Ordner | Zweck |
 |---|---|
-| `ausgabe/Primzahlen-Pinnwand_Gesamtausgabe.pdf` | alle 43 Seiten: 30 Blätter, 8 Formelblätter, 4 Korrekturblätter, 1 Paketblatt |
+| `ausgabe/Primzahlen-Pinnwand_Gesamtausgabe.pdf` | alle 44 Seiten: 30 Blätter, 8 Formelblätter, 5 Korrekturblätter, 1 Paketblatt |
 | `FORMELN.md` | alle 32 Formeln (F1.1 bis F5.9) mit Status, Programm und Prüfung |
-| `formeln_pruefen.py` | rechnet die Formeln und die gedruckten Zahlen nach (33 Prüfungen, etwa 30 Sekunden) |
+| `formeln_pruefen.py` | rechnet die Formeln und die gedruckten Zahlen nach (35 Prüfungen, etwa 30 Sekunden) |
 | `formelblaetter.py` | erzeugt `FORMELN.md` und die Formelblätter aus derselben Liste |
 | `erzeuge_pinwand.py` | Grundstock, Blätter 01 bis 15 |
 | `experiment_spaltenzahl.py`, `entdeckungen_spaltenzahl.py` | Experiment 1, Blätter E1 bis E6, und die Nachuntersuchung |
@@ -43,7 +43,7 @@ Unter Windows heißt der Aufruf `python` statt `python3`.
 python3 formeln_pruefen.py
 ```
 
-Braucht nur numpy und die beigelegten Daten. Jede der 33 Prüfungen trägt die Nummer ihrer Formel. Geprüft wird unter anderem:
+Braucht nur numpy und die beigelegten Daten. Jede der 35 Prüfungen trägt die Nummer ihrer Formel. Geprüft wird unter anderem:
 
 - Messwert, Fehler und Streuung von Versuch 2 an allen 34 Zählständen, aus den rohen Zeichensummen neu gerechnet. Die Entkopplung
   läuft dabei auf einem zweiten Weg (Summe über Teilmengen statt Transformation). Verlangt ist Gleichheit mit `ergebnis.json` auf 10⁻⁹.
@@ -289,11 +289,14 @@ korrigieren, steht für Goldbach-Summen bei Granville (2007), doi.org/10.7169/fa
 
 ## Korrekturen
 
-Die Korrekturblätter 1 bis 4 der Gesamtausgabe nennen jeden Punkt mit früherem und jetzigem Stand.
+Die Korrekturblätter 1 bis 5 der Gesamtausgabe nennen jeden Punkt mit früherem und jetzigem Stand.
 
 **Erste Prüfrunde** (ChatGPT, anhand der PDFs): 17 nummerierte Punkte und ein Hinweis zur Aktualität. Alle treffen zu.
 **Zweite Prüfrunde:** drei zu starke Schlüsse auf Blatt Z6 (Vorzeichentest, Quadratsumme, Addition der Fehlerquadrate). Alle drei treffen zu.
 **Dritte Durchsicht** (eigene, ohne Anstoß von außen): acht Punkte.
+**Dritte Prüfrunde von außen** (ChatGPT, anhand von Gesamtausgabe und Gesamtpaket): Das Prüfprogramm lief dort selbst durch
+(33 von 33 Prüfungen im damaligen Stand), die Auswertung aus den Zeichensummen ergab die gedruckten Ergebnisse. Beanstandet
+sind fünf Stellen im Formelanhang. Alle fünf treffen zu.
 
 Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 
@@ -305,21 +308,29 @@ Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 | Z2 | „Fehlerbalken: eine Standardabweichung im Münzwurf-Modell“, auch für die graue Eichkurve | Rot und Blau: Münzwurf-Modell; Grau: Streuung über die Muster |
 | Z4 | „drei getrennte Drittel der Muster“ | drei Teilfamilien mit 2.548, 1.837 und 1.837 Mustern |
 | Z6 | drei zu starke Schlüsse aus der Abschnittsprobe | Konsistenzcheck, keine Prüfung des Modells |
+| F1.6 | Zähler π(x) − ω(m) ohne Voraussetzung (m = 210, x = 5 ergäbe −1) | Zahl der Primzahlen bis x, die m nicht teilen; π(x) − ω(m) nur für x ab dem größten Primfaktor von m |
+| F2.5 | A als „Grenzwert von M“ | M hat keinen Grenzwert; A ist der Wert, um den M im logarithmischen Mittel liegen sollte (unter GRH und LI) |
+| F5.7 | Verschiebung 0,575 und 0,840 ohne Angabe des Mittels | einfaches Mittel 0,575 und 0,840; gewichteter Messwert 0,570275 und 0,837477 |
 
 Zu ungenau oder überholt waren außerdem: Blatt Z4 „vor dem Lauf festgelegt“ (jetzt die Reihenfolge oben), Blatt Z4 zweite Familie
 ohne Abstand zur Vorhersage, Blatt E7 Legende der Faustregel ohne „− 3“, Blatt 15 Karte „Unsere Wandfrage“ noch als offen,
 Dezimalpunkte und uneinheitliche Tausendertrennung auf mehreren Blättern, Blatt 04 Achse mit halben Abständen.
+Im Formelanhang: F2.2 als „≈“ geschrieben und nur mit GRH (jetzt: Mittelwert der logarithmischen Grenzverteilung, unter GRH
+und LI wie bei Rubinstein und Sarnak), F2.7 „8 gleich wahrscheinliche Spalten“ (jetzt: unabhängig und gleichverteilt),
+F3.1 Legendre-Symbol ohne den Fall 0.
 Die übrigen Änderungen der ersten Runde schränken Aussagen ein, die zu weit gefasst waren (Ausnahmen für kleine Primzahlen,
 Untergrenze in K(x), Geltungsbereich der Formel, „Überschlagsrechnung“ statt Herleitung, Fehlerangaben „im Münzwurf-Modell“).
-Kein Messwert hat sich in einer der drei Runden geändert.
+Kein Messwert hat sich in einer der vier Runden geändert.
 
 ## Grenzen
 
 - Fehlerfreiheit lässt sich nicht garantieren. Zugesagt ist: Kein bekannter Fehler steht mehr auf den Blättern, und jeder
   gefundene ist genannt.
 - Alle Prüfungen in diesem Paket stammen von derselben Hand wie die Blätter. Sie zeigen, dass Formeln, Programme und gedruckte
-  Zahlen zueinander passen.
-- Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, das Münzwurf-Modell samt Entkopplung, Gewichten und
-  Kovarianzen, und die Neuheit der Formel.
+  Zahlen zueinander passen. Ein bestandenes Protokoll sagt nur etwas über das, was die Prüfung rechnet: Die Verschiebung
+  von F5.7 war zuerst nur für das einfache Mittel geprüft, nicht für den gewichteten Messwert.
+- Von außen nachvollzogen (dritte Prüfrunde): `formeln_pruefen.py` samt Nachzählung der 606 Zeichensummen bis 10⁸ und die
+  Auswertung aus den Zeichensummen.
+- Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, ob das Münzwurf-Modell zutrifft, und die Neuheit der Formel.
 - Die Vermutung ist unbewiesen.
 - Das Repository ist privat; Einsicht gibt es nur auf Einladung.

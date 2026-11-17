@@ -67,11 +67,12 @@ FORMELN = {
          "Für p = 359 ist s = −1.",
          "Blatt E6 · experiment_spaltenzahl.py · Prüfung F1.5 (alle 20 Tabelleneinträge)"),
         ("F1.6", "Trefferquote", "DEFINITION",
-         [r"R_m(x) = \dfrac{\pi(x) - \omega(m)}{\#\{n \leq x : \mathrm{ggT}(n, m) = 1\}}"],
-         "Anteil der Primzahlen unter den Kandidaten. ω(m) ist die Zahl der verschiedenen Primfaktoren von m; sie sind prim, "
-         "aber keine Kandidaten. Bis 10⁶: 78.495 / 266.666 = 29,44 % für 30, 60 und 360. Wegen F1.2 geht R für wachsendes x "
-         "gegen 0.",
-         "Blatt E6 · experiment_spaltenzahl.py · Prüfung F1.6"),
+         [r"R_m(x) = \dfrac{\#\{p \leq x : p\ \mathrm{prim},\ p \nmid m\}}{\#\{n \leq x : \mathrm{ggT}(n, m) = 1\}}"],
+         "Anteil der Primzahlen unter den Kandidaten. Die Primfaktoren von m sind prim, aber keine Kandidaten; sie zählen "
+         "oben nicht mit. Ist x mindestens so groß wie der größte Primfaktor von m, steht im Zähler π(x) − ω(m), mit ω(m) als "
+         "Zahl der verschiedenen Primfaktoren von m; für kleinere x zieht man nur die Primfaktoren bis x ab. "
+         "Bis 10⁶: 78.495 / 266.666 = 29,44 % für 30, 60 und 360. Wegen F1.2 geht R für wachsendes x gegen 0.",
+         "Blatt E6 · experiment_spaltenzahl.py · Prüfung F1.6 (zweimal)"),
     ],
     "F2  Schlagseiten  ·  Nachlese zu Experiment 1": [
         ("F2.1", "Primzahlquadrate auf sechs Strahlen", "BEWIESEN",
@@ -80,11 +81,14 @@ FORMELN = {
          "wegen 360 = 8 · 9 · 5 gehört zu jeder genau ein Rest mod 360.",
          "Blatt E7 · erkundung_auswerten.py · Prüfung F2.1"),
         ("F2.2", "Tschebyschow-Schlagseite", "BEKANNT · UNTER ANNAHMEN",
-         [r"\sum_{p \leq x} \chi(p) \ \approx \ -\dfrac{1}{2}\, \pi(\sqrt{x})"],
-         "χ ist ein reelles Plus-Minus-Muster der Reste (reeller Charakter, nicht „alles plus“). Grund: Mit dem Gewicht aus "
-         "F3.6 gezählt halten sich Plus und Minus über alle Primzahlpotenzen die Waage; die Quadrate tragen aber immer Plus "
-         "bei, also fehlt den Primzahlen selbst etwas. „≈“ heißt: im Mittel über log x, bis auf kleinere Terme, unter der "
-         "verallgemeinerten Riemannschen Vermutung. Quelle: Rubinstein, Sarnak (1994).",
+         [r"\mathrm{M}_{\log} \left[\ \dfrac{1}{\pi(\sqrt{x})} \sum_{p \leq x} \chi(p)\ \right] = -\dfrac{1}{2}"],
+         "χ ist ein reelles Plus-Minus-Muster der Reste (reeller Charakter, nicht „alles plus“). Die Summe, geteilt durch "
+         "π(√x), hat keinen Grenzwert: Sie schwankt für immer. $\\mathrm{M}_{\\log}$ ist der Mittelwert ihrer logarithmischen "
+         "Grenzverteilung, also der Mittelwert, wenn man x gleichmäßig in log x gewichtet. Voraussetzungen wie bei "
+         "Rubinstein und Sarnak (1994; Blatt Z5, Quelle c): die verallgemeinerte Riemannsche Vermutung (GRH) und die lineare "
+         "Unabhängigkeit der Nullstellen (LI). Beide sind unbewiesen. Anschaulich: Mit dem Gewicht aus F3.6 gezählt halten "
+         "sich Plus und Minus über alle Primzahlpotenzen die Waage; die Quadrate tragen aber immer Plus bei, also fehlt den "
+         "Primzahlen selbst etwas. Gemessen bis 10¹¹ über 31 Muster (Blatt E9): −0,51.",
          "Blatt 11, E7, E9 · Eichung auf Blatt Z2 · Prüfung F5.4"),
         ("F2.3", "Faustregel für die Quadratspalten", "ÜBERSCHLAG",
          [r"\overline{\pi}_{Q}(x) - \overline{\pi}_{N}(x) \ \approx \ -\dfrac{\pi(\sqrt{x}) - 3}{12}"],
@@ -101,9 +105,11 @@ FORMELN = {
          "Blatt E8 · erkundung_auswerten.py, Funktion schwerpunkt · Prüfung F2.4"),
         ("F2.5", "Vorhersage für den Schwerpunkt", "ÜBERSCHLAG",
          [r"A_w = \dfrac{1}{2\,\varphi(w)} \left( \mu(w) \ - \sum_{b\ \mathrm{mod}\ w,\ \mathrm{ggT}(b,w)=1} e^{2\pi i\, b^2/w} \right)"],
-         "Grenzwert von $M_w$, wenn jedes Primzahlquadrat seine Spalte eine halbe Primzahl kostet (F2.2). Werte: 0,279508 bei "
-         "180° (w = 5, Betrag √5/8), 0,193484 bei 136,245° (w = 30), 0,404508 bei 150° (w = 60, Betrag φ/4 mit dem goldenen "
-         "Schnitt φ), 0,197449 bei 48,365° (w = 210), exakt 0 für w = 360.",
+         "$A_w$ ist kein Grenzwert von $M_w$: $M_w(x)$ schwankt für immer. $A_w$ ist der Wert, um den $M_w$ im "
+         "logarithmischen Mittel (wie in F2.2) liegen sollte, wenn jedes Primzahlquadrat seine Spalte im Mittel eine halbe "
+         "Primzahl kostet. Das gilt unter denselben Annahmen wie F2.2 (GRH und LI); das Zusammenzählen über die Spalten ist "
+         "eine eigene Rechnung. Werte: 0,279508 bei 180° (w = 5, Betrag √5/8), 0,193484 bei 136,245° (w = 30), 0,404508 bei "
+         "150° (w = 60, Betrag φ/4 mit dem goldenen Schnitt φ), 0,197449 bei 48,365° (w = 210), exakt 0 für w = 360.",
          "Blatt E8 · erkundung_auswerten.py · Prüfung F2.5"),
         ("F2.6", "Zeilennachbarn", "VERMUTUNG",
          [r"\dfrac{\#\{n \leq x : n\ \mathrm{und}\ n + w\ \mathrm{prim}\}}{\#\{n \leq x : n\ \mathrm{und}\ n + 2\ \mathrm{prim}\}}"
@@ -114,7 +120,8 @@ FORMELN = {
          "Blatt E9 · erkundung_auswerten.py · Prüfung F2.6 (zweimal) · Zählwerte zusätzlich: gegencheck_nachlese.c"),
         ("F2.7", "Wiederholung derselben Spalte", "MESSGRÖSSE",
          [r"W(x) = \dfrac{\#\{k : p_k \leq x,\ \ p_{k+1} \equiv p_k\ (\mathrm{mod}\ 30)\}}{\pi(x)}"],
-         "$p_k$ ist die k-te Primzahl, $p_{k+1}$ ihre Nachfolgerin. Bei 8 gleich wahrscheinlichen Spalten wäre W = 12,5 %. "
+         "$p_k$ ist die k-te Primzahl, $p_{k+1}$ ihre Nachfolgerin. Wären die Spalten aufeinanderfolgender Primzahlen "
+         "unabhängig voneinander und gleichverteilt auf die 8 Spalten gewählt, wäre W = 12,5 %. "
          "Gezählt: 3,6 % bis 10⁷, 5,2 % bis 10⁹, 6,3 % bis 10¹¹. Bekannt seit Lemke Oliver und Soundararajan (2016).",
          "Blatt E9 · erkundung_rechnen.py · Prüfung F2.7 · Zählwerte zusätzlich: gegencheck_nachlese.c"),
     ],
@@ -123,8 +130,9 @@ FORMELN = {
          [r"\chi(n) = \psi(n) \cdot \prod_{l \mid m} \left(\dfrac{n}{l}\right), \qquad "
           r"\psi \in \left\{ \left(\dfrac{-4}{n}\right),\ \left(\dfrac{8}{n}\right),\ \left(\dfrac{-8}{n}\right) \right\}"],
          "m ist ein Produkt verschiedener Primzahlen aus 5, 7, 11, …, 83 (21 Stück; m = 1 ist erlaubt). (n/l) ist das "
-         "Legendre-Symbol: +1, wenn n ein Quadratrest mod l ist, sonst −1. Die drei ψ haben bei n ≡ 1, 3, 5, 7 mod 8 die "
-         "Werte (+ − + −), (+ − − +), (+ + − −). Der Führer ist 4m beim ersten ψ und 8m bei den beiden anderen. "
+         "Legendre-Symbol: 0, wenn l die Zahl n teilt; sonst +1, wenn n ein Quadratrest mod l ist, und −1, wenn nicht. "
+         "Die drei ψ haben bei n ≡ 1, 3, 5, 7 mod 8 die Werte (+ − + −), (+ − − +), (+ + − −) und sind 0 für gerades n. "
+         "Der Führer ist 4m beim ersten ψ und 8m bei den beiden anderen. "
          "Hauptfamilie: Führer bis 10⁶, das sind 6.222 Muster. Zweite Familie: Führer über 10⁶ bis 10⁸, 36.432 Muster.",
          "Blatt Z4 · quadratpartner_auswerten.py · Liste: daten/musterfamilie.csv · Prüfung F3.1"),
         ("F3.2", "Zeichensummen", "MESSGRÖSSE",
@@ -234,11 +242,16 @@ FORMELN = {
          "angenommenen Fehlergrößen, keine Prüfung des Modells.",
          "Blatt Z6 · quadratpartner_blaetter.py, Funktion abschnitte · Prüfung F5.6"),
         ("F5.7", "Wenn q den Führer teilt", "BEWIESEN",
-         [r"q \mid m \quad \Rightarrow \quad \chi(q^2) = 0 \qquad \mathrm{statt} \quad +1"],
-         "Die Auswertung rechnet jedes Quadrat mit +1. Falsch ist das nur für die acht Partner-Primzahlen 13, 19, 29, 37, 43, "
-         "47, 61, 71, und nur bei den Mustern, deren m sie enthält. Die Vorhersage −K/2 verschiebt sich dadurch um 0,575 "
-         "(Hauptfamilie) und 0,840 (zweite Familie) in Richtung null. Die gedruckten Zahlen sind nicht korrigiert.",
-         "Blatt Z4, Punkt g · Prüfung F5.7"),
+         [r"q \mid m \quad \Rightarrow \quad \chi(q^2) = 0 \ \ \mathrm{statt}\ +1, \qquad "
+          r"g_S(q^2) = -\dfrac{\mu_q}{1 - \mu_q}\, a_S \ \ \mathrm{statt}\ \ a_S",
+          r"V_{\mathrm{einfach}} = \dfrac{1}{2} \sum_{q} \dfrac{\#\{S \ni q\}}{|F|}, \qquad "
+          r"V_{\mathrm{gewichtet}} = \dfrac{1}{2} \sum_{q} \dfrac{1}{1 - \mu_q} \cdot \dfrac{\sum_{S \ni q} a_S^2}{\sum_{S} a_S^2}"],
+         "Die Auswertung rechnet jedes Quadrat mit +1. Falsch ist das nur für die acht Partner-Primzahlen q = 13, 19, 29, 37, "
+         "43, 47, 61, 71, und nur bei den Mustern, deren m sie enthält. V ist der Betrag, um den sich die Vorhersage −K/2 "
+         "dadurch in Richtung null verschiebt. Für das einfache Mittel (F3.4): 0,575 (Hauptfamilie) und 0,840 (zweite "
+         "Familie). Für den gewichteten Messwert F5.1, der auf den Blättern steht: 0,570 und 0,837 (genau 0,570275 und "
+         "0,837477). Die gedruckten Zahlen sind nicht korrigiert.",
+         "Blatt Z4, Punkt g · Prüfung F5.7 (zweimal)"),
         ("F5.8", "Vorzeichentest", "IM MODELL",
          [r"P\left(12\ \mathrm{von}\ 12\ \mathrm{negativ}\right) = 2^{-12} = \dfrac{1}{4096}"],
          "Gilt nur, wenn die 12 Vorzeichen unabhängig sind und ohne Effekt Plus und Minus gleich wahrscheinlich wären. "

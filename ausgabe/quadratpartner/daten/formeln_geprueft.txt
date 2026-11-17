@@ -4,6 +4,7 @@ F1.3	Li(10⁵) = 9.628,7638 und Li(10⁶) = 78.626,5040 auf zwei Wegen (Reihe, I
 F1.4	Anteil heller Spalten: 4/15 für 30, 60, 360 und 8/35 für 210
 F1.5	Spurversatz: alle 20 Einträge der Tabelle auf Blatt E6
 F1.6	Trefferquote bis 10⁶: 78.495 Primzahlen unter 266.666 Kandidaten = 29,44 % für 30, 60 und 360
+F1.6	Zähler der Trefferquote: π(x) − ω(m) gilt genau dann, wenn x ≥ größter Primfaktor von m (geprüft für x < 60)
 F2.1	Primzahlquadrate mod 360: sechs Reste, Abstände 48° und 72°
 F2.3	Quadratspalten bis 10¹¹: Faustregel −(27.293 − 3)/12 = −2.274,2; gezählt −3.353,7
 F2.4	Schwerpunkt, Mittel über 201 Zählstände von 10⁶ bis 10¹¹, neu gerechnet = schwerpunkt.csv: 0,1966 bei 133,1° (30er-Rad), 0,4471 bei 145,6° (60er-Rad)
@@ -30,5 +31,6 @@ F5.3	Streuung der Muster um den Mittelwert, geteilt durch die Münzwurf-Varianz:
 F5.4	Eichung: −28.336 ± 1.029 bei Vorhersage −(π(√x) − 4)/2 = −28.540 mit π(√x) = 57.084
 F5.5	Blatt Z2, letzter Punkt: Rot 1,102, Blau +0,239 (beide geteilt durch −K/2 = −3.950)
 F5.6	Blatt Z6: 12 von 12 Zuwächsen negativ; Quadratsummen 11,774 (gegen Vorhersage), 386,3 (gegen null), 8,996 (Kontrolle); alle sechs Fälle 42,8 bei 68 Werten
-F5.7	Führer-Teiler: Die Vorhersage −K/2 verschiebt sich um 0,575 (Hauptfamilie) und 0,840 (zweite Familie)
+F5.7	Führer-Teiler, einfaches Mittel (F3.4): Die Vorhersage −K/2 verschiebt sich um 0,575 (Hauptfamilie) und 0,840 (zweite Familie)
+F5.7	Führer-Teiler, gewichteter Messwert (F5.1): Verschiebung 0,570275 (Hauptfamilie) und 0,837477 (zweite Familie), direkt aus F4.3 und über die Formel
 F5.8	Vorzeichentest: 2⁻¹² = 1/4.096 – gilt nur für unabhängige Vorzeichen mit gleicher Wahrscheinlichkeit

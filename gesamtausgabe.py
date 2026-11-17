@@ -4,9 +4,9 @@
 Gesamtausgabe der Primzahlen-Pinnwand: alle Blätter in einer PDF-Datei, dazu Formelblätter und ein Korrekturblatt.
 
 Das Skript rechnet nichts neu. Es hängt die fünf vorhandenen Sammel-PDFs aneinander
-(Grundstock, Experiment 1, Nachlese, Versuch 2, Formelblätter) und setzt vier Seiten „Korrekturblatt“ und ein
-„Paketblatt“ dahinter. Die Korrekturblätter nennen jeden Punkt des Prüfberichts vom 17.11.2026, der zweiten Prüfrunde
-und der eigenen dritten Durchsicht mit früherem und korrigiertem Stand. Das Paketblatt sagt, was im Gesamtpaket liegt.
+(Grundstock, Experiment 1, Nachlese, Versuch 2, Formelblätter) und setzt fünf Seiten „Korrekturblatt“ und ein
+„Paketblatt“ dahinter. Die Korrekturblätter nennen jeden Punkt des Prüfberichts vom 17.11.2026, der zweiten Prüfrunde,
+der eigenen dritten Durchsicht und der dritten Prüfrunde von außen mit früherem und korrigiertem Stand. Das Paketblatt sagt, was im Gesamtpaket liegt.
 
 Vorher laufen lassen: erzeuge_pinwand.py, experiment_spaltenzahl.py, erkundung_auswerten.py, quadratpartner_blaetter.py,
 formeln_pruefen.py, formelblaetter.py
@@ -36,6 +36,9 @@ TEILE = [
     ("Versuch 2 (Blätter Z1 bis Z6)", os.path.join(AUS, "quadratpartner", "Versuch-2_Zwillings-Schlagseite.pdf"), 6),
     ("Formelblätter (Formeln F1.1 bis F5.9)", os.path.join(AUS, "formeln", "Formelblaetter.pdf"), 8),
 ]
+
+with open(os.path.join(AUS, "quadratpartner", "daten", "formeln_geprueft.txt"), encoding="utf-8") as _f:
+    PRUEFUNGEN = len(_f.read().splitlines()) - 1         # Zahl der bestandenen Prüfungen im letzten Protokoll
 
 PAPIER, TINTE, GRAU = "#f6f0e1", "#1f1d1a", "#8a8478"
 ROT, BLAU, GOLD, GRUEN = "#b8322a", "#2b5d8c", "#c9962b", "#4f7a3a"
@@ -146,6 +149,32 @@ SEITE_4 = [
     ("D8", "Blatt Z4", GENAUER,
      "Zweite Familie: nur „20,7 Standardabweichungen neben null“.",
      "Dazu „1,7 neben der Vorhersage“: gemessen −3.648 ± 176, vorhergesagt −3.950."),
+]
+SEITE_5 = [
+    ("F1.6", "Formelblatt 2", FEHLER,
+     "Zähler π(x) − ω(m) ohne Voraussetzung. Für x unter dem größten Primfaktor von m ist das falsch: m = 210 und x = 5 "
+     "ergäbe −1.",
+     "Zähler: Zahl der Primzahlen bis x, die m nicht teilen. π(x) − ω(m) steht nur noch für x ab dem größten Primfaktor von m."),
+    ("F2.2", "Formelblatt 2", GENAUER,
+     "Formel „Σ χ(p) ≈ −½ π(√x)“, im Text „im Mittel über log x … unter der verallgemeinerten Riemannschen Vermutung“. "
+     "Die Formel las sich wie eine Näherung Punkt für Punkt, und die zweite Annahme fehlte.",
+     "Die Formel nennt den Mittelwert der logarithmischen Grenzverteilung der normierten Summe; die Summe selbst schwankt für "
+     "immer. Annahmen GRH und LI wie bei Rubinstein und Sarnak, beide unbewiesen."),
+    ("F2.5", "Formelblatt 3", FEHLER,
+     "„Grenzwert von M“. M hat keinen Grenzwert.",
+     "A ist der Wert, um den M im logarithmischen Mittel liegen sollte, unter denselben Annahmen. "
+     "Blatt E8 meint mit „Grenzwert der Rechnung“ die Formel für A, nicht M."),
+    ("F2.7", "Formelblatt 4", GENAUER,
+     "„Bei 8 gleich wahrscheinlichen Spalten wäre W = 12,5 %.“ Gleiche Häufigkeit allein reicht dafür nicht.",
+     "„Wären die Spalten aufeinanderfolgender Primzahlen unabhängig voneinander und gleichverteilt gewählt …“"),
+    ("F3.1", "Formelblatt 4", GENAUER,
+     "Legendre-Symbol nur mit den Werten +1 und −1 erklärt.",
+     "Dritter Fall ergänzt: 0, wenn l die Zahl n teilt; dazu ψ(n) = 0 für gerades n. Das Programm rechnete schon so."),
+    ("F5.7", "Formelblatt 8, K3", FEHLER,
+     "Verschiebung 0,575 und 0,840, ohne zu sagen, für welches Mittel. Die Werte gelten für das einfache Mittel, nicht für "
+     "den gewichteten Messwert, der auf den Blättern steht.",
+     "Beide angegeben: einfaches Mittel 0,575 und 0,840; gewichteter Messwert 0,570 und 0,837 (genau 0,570275 und 0,837477). "
+     "„Weniger als 1“ auf Blatt Z4 bleibt richtig."),
 ]
 
 
@@ -289,7 +318,7 @@ def korrekturblatt():
                "Vorher auf beiden Blättern: „Geprüft ist damit die Fehlerangabe.“ Jetzt steht dort der Satz vom Konsistenzcheck (oben).\n"
                "Zu N2 hält die zweite Runde fest: Die früheren 135° waren kein Rechenfehler, sondern der Wert der endlichen Mittelung "
                "(134,74°) ohne Kennzeichnung; der Grenzwert ist 136,245°. Zu Blatt Z4, Punkt g: Verschiebung 0,575 und 0,840 für die beiden "
-               "Familien, hier nachgerechnet.")
+               "Familien, hier nachgerechnet. Nachtrag: Diese Werte gelten für das einfache Mittel (Korrekturblatt 5).")
     y = kasten(fig, y - 0.012, "WAS VON AUSSEN WEITER UNGEPRÜFT IST", ROT,
                "a) Der Sieblauf über 10⁸ hinaus (Versuch 2) und die Zählungen bis 10¹¹ der Nachlese, darunter die 3.354 auf Blatt E7 "
                "und die Wiederholungswerte auf Blatt E9. Ein zweites, eigenes Sieb bestätigt die Werte der Nachlese "
@@ -298,7 +327,8 @@ def korrekturblatt():
                "c) Die Neuheit der Formel. Drei Suchrunden fanden sie nicht; das belegt nichts.\n"
                "Den Prüfrunden lagen nur die PDFs vor. Programme, Formeln und Zeichensummen liegen im Gesamtpaket und im Repository "
                "github.com/Waschtl904/primzahlen-pinnwand (privat, Einsicht nur auf Einladung). Die rohen Zähldateien (mehrere "
-               "Gigabyte) liegen nicht dort, sie lassen sich mit dem Sieb neu erzeugen.")
+               "Gigabyte) liegen nicht dort, sie lassen sich mit dem Sieb neu erzeugen.\n"
+               "Das ist der Stand nach der zweiten Prüfrunde. Was die dritte Prüfrunde nachvollzogen hat, steht auf Korrekturblatt 5.")
     y = kasten(fig, y - 0.012, "EINSTUFUNG", GRAU,
                "Blätter Z1 bis Z6: Hypothese mit berichteter Messung, von außen erst teilweise nachvollzogen. "
                "Die elementaren Ausschlüsse auf Blatt Z3 („für q > 3“) sind bewiesen. Kein Beweis der Vermutung, kein Urteil aus der Fachwelt.")
@@ -318,8 +348,33 @@ def korrekturblatt():
     assert y > 0.06, f"Korrekturblatt 4 läuft unten über ({y:.3f})"
     print(f"K4 Unterkante {y:.3f}")
     kopf(fig, "Korrekturblatt 4", "Dritte Durchsicht: Beschriftungen, Schreibweise, Offenlegung",
-         "Rot = eigener Fehler, blau = zu ungenau formuliert, grau = Schreibweise oder überholt. Alle Blätter dieser Gesamtausgabe "
-         "tragen den Stand vom 17.11.2026 nach der dritten Durchsicht. Frühere Fassungen sind überholt.")
+         "Rot = eigener Fehler, blau = zu ungenau formuliert, grau = Schreibweise oder überholt. "
+         "Weiter auf Korrekturblatt 5: die dritte Prüfrunde von außen.")
+    seiten.append(fig)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = kasten(fig, 0.885, "DRITTE PRÜFRUNDE VON AUSSEN  ·  Formelanhang", GRUEN,
+               "Eine dritte Prüfrunde (ChatGPT, anhand der Gesamtausgabe und des Gesamtpakets) meldet: Die früheren Kritikpunkte "
+               "sind behoben. Das Prüfprogramm wurde dort selbst ausgeführt und bestand alle 33 Prüfungen; die Auswertung aus den "
+               "mitgelieferten Zeichensummen ergab die gedruckten Ergebnisse.\n"
+               "Beanstandet sind fünf Stellen im neuen Formelanhang. Alle fünf treffen zu. Sie stammen aus der dritten "
+               "Durchsicht, nicht aus den Blättern davor. Kein Messwert hat sich geändert.")
+    y = liste(fig, y - 0.022, SEITE_5)
+    y = kasten(fig, y - 0.006, "WAS DIESE RUNDE ÜBER DAS PRÜFPROGRAMM ZEIGT", BLAU,
+               "Das Prüfprogramm hatte F5.7 nur für das einfache Mittel gerechnet und als bestanden gemeldet; die Übertragung auf "
+               "den gewichteten Messwert prüfte es nicht. Ein bestandenes Protokoll sagt nur etwas über das, was die Prüfung rechnet.\n"
+               f"Jetzt sind es {PRUEFUNGEN} Prüfungen. Die Verschiebung des gewichteten Messwerts wird auf zwei Wegen gerechnet, "
+               "direkt aus F4.3 und über die Formel F5.7; beide ergeben die Werte der Prüfrunde auf sechs Stellen. Das Quadrat dort "
+               "einfach null zu setzen ergäbe 0,550 und 0,810 und wäre falsch: Das entkoppelte Muster ist dort nicht null.")
+    y = kasten(fig, y - 0.012, "STAND DER PRÜFUNG VON AUSSEN", ROT,
+               "Nachvollzogen laut dritter Prüfrunde: das Prüfprogramm mit der Nachzählung von 606 Zeichensummen bis 10⁸ und die "
+               "Auswertung aus den Zeichensummen. Nicht wiederholt: die Siebläufe bis 5·10¹¹.\n"
+               "Unverändert offen: ob das Münzwurf-Modell zutrifft, ein Beweis der Vermutung, die Neuheit der Formel.")
+    assert y > 0.06, f"Korrekturblatt 5 läuft unten über ({y:.3f})"
+    print(f"K5 Unterkante {y:.3f}")
+    kopf(fig, "Korrekturblatt 5", "Dritte Prüfrunde von außen: fünf Stellen im Formelanhang",
+         "Rot = eigener Fehler, blau = zu ungenau formuliert. Alle Blätter dieser Gesamtausgabe tragen den Stand vom 17.11.2026 "
+         "nach der dritten Prüfrunde. Frühere Fassungen sind überholt.")
     seiten.append(fig)
 
     fig = plt.figure(figsize=A4_HOCH)
@@ -344,7 +399,7 @@ def korrekturblatt():
                "Zählwerks gezählt hatte (nur Zwillinge und Primzahlen; deshalb enden Cousins und Sechser-Paare bei 2·10¹¹): Alle "
                "25.165.824 Fächer stimmen überein, und die Auswertung ergibt dieselben Zahlen wie gedruckt.")
     y = kasten(fig, y - 0.012, "WAS STUFE 1 PRÜFT", GRUEN,
-               "33 Prüfungen, jede mit der Nummer ihrer Formel. Das Protokoll liegt bei (formeln_geprueft.txt).\n"
+               f"{PRUEFUNGEN} Prüfungen, jede mit der Nummer ihrer Formel. Das Protokoll liegt bei (formeln_geprueft.txt).\n"
                "Messwert, Fehler und Streuung sind an allen 34 Zählständen aus den rohen Zeichensummen neu gerechnet, auf einem "
                "zweiten Rechenweg (Summe über Teilmengen statt Transformation), und stimmen mit den gedruckten Zahlen überein.\n"
                "Die Musterfamilie ist neu aufgezählt (6.222 und 36.432 Muster), K(x) neu gezählt, das Münzwurf-Modell für die "
@@ -360,7 +415,7 @@ def korrekturblatt():
                "Sie zeigen nicht, dass das Münzwurf-Modell zutrifft (Formel F4.1); davon hängt jede Angabe in Standardabweichungen ab.\n"
                "Sie beweisen die Vermutung nicht, und sie belegen nicht, dass die Formel neu ist.\n"
                "Fehlerfreiheit lässt sich nicht garantieren. Zugesagt ist nur: Kein bekannter Fehler steht mehr auf den Blättern, "
-               "und jeder gefundene ist auf den Korrekturblättern 1 bis 4 mit früherem und jetzigem Stand genannt.")
+               "und jeder gefundene ist auf den Korrekturblättern 1 bis 5 mit früherem und jetzigem Stand genannt.")
     assert y > 0.06, f"Paketblatt läuft unten über ({y:.3f})"
     print(f"Paketblatt Unterkante {y:.3f}")
     kopf(fig, "Paketblatt", "Was im Gesamtpaket liegt und wie man nachrechnet",
@@ -380,7 +435,7 @@ def main():
     korrekturblatt()
     aus = PdfWriter()
     seite = 0
-    for titel, pfad, soll in TEILE + [("Korrekturblatt (K1 bis K4) und Paketblatt", KORREKTUR, 5)]:
+    for titel, pfad, soll in TEILE + [("Korrekturblatt (K1 bis K5) und Paketblatt", KORREKTUR, 6)]:
         leser = PdfReader(pfad)
         assert len(leser.pages) == soll, f"{pfad}: {len(leser.pages)} Seiten statt {soll}"
         for blatt in leser.pages:

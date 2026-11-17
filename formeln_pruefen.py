@@ -143,6 +143,16 @@ kandidaten = sum(1 for n in range(1, 10 ** 6 + 1) if math.gcd(n, 30) == 1)
 assert kandidaten == 266666 and len(P6) - 3 == 78495 and round(100 * 78495 / 266666, 2) == 29.44
 assert all(sum(1 for n in range(1, 10 ** 6 + 1) if math.gcd(n, m) == 1) == kandidaten for m in (60, 360))
 ok("F1.6", "Trefferquote bis 10⁶: 78.495 Primzahlen unter 266.666 Kandidaten = 29,44 % für 30, 60 und 360")
+# Der Zähler ist allgemein die Zahl der Primzahlen bis x, die m nicht teilen. π(x) − ω(m) stimmt erst, wenn x alle
+# Primfaktoren von m erreicht hat (Hinweis der dritten Prüfrunde).
+for m in (30, 60, 360, 210):
+    teiler = [int(q) for q in P6[:10] if m % q == 0]
+    for x in range(1, 60):
+        zaehler = sum(1 for q in P6[:20] if q <= x and m % q)
+        pi_x = sum(1 for q in P6[:20] if q <= x)
+        assert zaehler == pi_x - sum(1 for q in teiler if q <= x)
+        assert (zaehler == pi_x - len(teiler)) == (x >= max(teiler))
+ok("F1.6", "Zähler der Trefferquote: π(x) − ω(m) gilt genau dann, wenn x ≥ größter Primfaktor von m (geprüft für x < 60)")
 
 # ====================================================================== F2: Nachlese
 # Zählung bis 10^11 aus erkundung_rechnen.py: Primzahlen je Rest mod 2520 an 321 Zählständen
@@ -484,7 +494,39 @@ verschiebung = []
 for familie in (HAUPT, ZWEITE):
     verschiebung.append(sum(0.5 * float(((MASKE[familie] >> L.index(q)) & 1).mean()) for q in partner))
 assert [round(s, 3) for s in verschiebung] == [0.575, 0.840]
-ok("F5.7", "Führer-Teiler: Die Vorhersage −K/2 verschiebt sich um 0,575 (Hauptfamilie) und 0,840 (zweite Familie)")
+ok("F5.7", "Führer-Teiler, einfaches Mittel (F3.4): Die Vorhersage −K/2 verschiebt sich um 0,575 (Hauptfamilie) und "
+           "0,840 (zweite Familie)")
+
+
+# Dasselbe für den gewichteten Messwert F5.1 (Hinweis der dritten Prüfrunde). Direkt aus der Definition F4.3:
+# g_S(q²) mit dem Legendre-Symbol (q²/l) = 0 für l = q, sonst +1; ψ(q²) = +1.
+def g_auf_quadrat(maske, q):
+    g = 1.0
+    for j, l in enumerate(L):
+        if maske >> j & 1:
+            m_ = mu(l, 2)
+            g *= (legendre(q * q, l) - m_) / math.sqrt(1 - m_ * m_)
+    return g
+
+
+a_gross = g["a"]
+verschiebung_gewichtet, verschiebung_formel = [], []
+for familie in (HAUPT, ZWEITE):
+    nummern = np.nonzero(familie)[0]
+    saa = float((a_gross[nummern] ** 2).sum())
+    direkt = sum(0.5 * float(a_gross[i]) * (float(a_gross[i]) - g_auf_quadrat(int(MASKE[i]), q))
+                 for i in nummern for q in partner if int(MASKE[i]) >> L.index(q) & 1) / saa
+    formel = sum(0.5 / (1 - mu(q, 2)) * float((a_gross[nummern][(MASKE[nummern] >> L.index(q)) & 1 == 1] ** 2).sum()) / saa
+                 for q in partner)
+    verschiebung_gewichtet.append(direkt)
+    verschiebung_formel.append(formel)
+assert all(nahe(d, f) for d, f in zip(verschiebung_gewichtet, verschiebung_formel))
+assert [round(v, 6) for v in verschiebung_gewichtet] == [0.570275, 0.837477]
+for q in partner:                                        # g_S(q²) = −μ_q/(1 − μ_q) · a_S, wenn q in S liegt
+    maske = 1 << L.index(q) | 0b1
+    assert nahe(g_auf_quadrat(maske, q), -mu(q, 2) / (1 - mu(q, 2)) * gewicht(maske, 2, "gross"))
+ok("F5.7", "Führer-Teiler, gewichteter Messwert (F5.1): Verschiebung 0,570275 (Hauptfamilie) und 0,837477 (zweite Familie), "
+           "direkt aus F4.3 und über die Formel")
 
 assert 2 ** 12 == 4096
 ok("F5.8", "Vorzeichentest: 2⁻¹² = 1/4.096 – gilt nur für unabhängige Vorzeichen mit gleicher Wahrscheinlichkeit")
