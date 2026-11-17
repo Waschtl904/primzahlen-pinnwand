@@ -159,9 +159,19 @@ python3 quadratpartner_blaetter.py
 | Z5 | Einordnung und Quellen: was bekannt ist, was nicht gefunden wurde, nächste Schritte, Stand der Prüfung von außen | Labor |
 | Z6 | Die Fehlerrechnung auf dem Prüfstand: 12 getrennte Zählabschnitte, alle sechs Fälle von Blatt Z3 | Labor |
 
-Die Fehlerangaben („Standardabweichungen“) beruhen auf einem Münzwurf-Modell. Blatt Z6 prüft sie an Zählabschnitten, die sich
-nicht überlappen: Bei der größeren Zwillingszahl ist der Zuwachs in 12 von 12 Abschnitten negativ; die Quadratsumme der
+Die Fehlerangaben („Standardabweichungen“) beruhen auf einem Münzwurf-Modell. Blatt Z6 stellt ihnen Zählabschnitte gegenüber,
+die sich nicht überlappen: Bei der größeren Zwillingszahl ist der Zuwachs in 12 von 12 Abschnitten negativ; die Quadratsumme der
 Abweichungen von der Vorhersage ist 11,8 bei 12 Abschnitten (über alle sechs Fälle 42,8 bei 68 Werten).
+
+Was das trägt und was nicht: Die Abschnittsprüfung liefert einen zusätzlichen Konsistenzcheck für die angenommenen Fehlergrößen.
+Sie ersetzt keine unabhängige Prüfung des Zufallsmodells, der Gewichte und der Kovarianzen. Die Angabe von 10,3
+Standardabweichungen bleibt modellabhängig. Im Einzelnen:
+
+- „1 von 4.096“ für 12 negative Zuwächse gilt nur, wenn die Vorzeichen unabhängig sind und Plus und Minus ohne Effekt gleich
+  wahrscheinlich; getrennte Abschnitte garantieren das nicht.
+- Die Fehler der Abschnitte sind als Wurzel aus der Differenz der Fehlerquadrate angesetzt. Das setzt unkorrelierte Abschnitte
+  voraus, wie das Münzwurf-Modell sie annimmt.
+- Aus 42,8 bei 68 Werten folgt nicht, dass die Fehler zu groß angesetzt sind: Die sechs Fälle teilen sich Primzahlen.
 
 Hauptauswertung, vor dem Lauf festgelegt: Mittel über alle 6.222 Muster mit Führer bis 10⁶.
 
@@ -207,4 +217,8 @@ Die übrigen Änderungen schränken Aussagen ein, die zu weit gefasst waren (Aus
 Geltungsbereich der Formel, „Überschlagsrechnung“ statt Herleitung, Fehlerangaben „im Münzwurf-Modell“). Messwerte haben sich
 nicht geändert. Blatt 08 heißt jetzt „Fibonacci-Spirale“ (`08_fibonacci_spirale.png`, vorher `08_goldene_spirale.png`).
 
-Von außen weiter ungeprüft: der Sieblauf über 10⁸ hinaus, die Zählungen der Nachlese bis 10¹¹ und die Fehlerrechnung selbst.
+Eine zweite Prüfrunde am selben Tag bestätigte die Korrekturen und beanstandete drei zu starke Schlüsse auf Blatt Z6
+(Vorzeichentest, Quadratsumme, Addition der Fehlerquadrate). Alle drei treffen zu; Blatt Z6 und Korrekturblatt 3 sind angepasst.
+
+Von außen weiter ungeprüft: der Sieblauf über 10⁸ hinaus, die Zählungen der Nachlese bis 10¹¹ und die Fehlerrechnung selbst
+(Zufallsmodell, Entkopplung, Gewichte, Kovarianzen).

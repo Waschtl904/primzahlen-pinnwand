@@ -5,7 +5,7 @@ Gesamtausgabe der Primzahlen-Pinnwand: alle Blätter in einer PDF-Datei, dazu ei
 
 Das Skript rechnet nichts neu. Es hängt die vier vorhandenen Sammel-PDFs aneinander
 (Grundstock, Experiment 1, Nachlese, Versuch 2) und setzt drei Seiten „Korrekturblatt“ dahinter,
-die jeden Punkt des Prüfberichts vom 17.11.2026 mit früherem und korrigiertem Stand nennen.
+die jeden Punkt des Prüfberichts vom 17.11.2026 und der zweiten Prüfrunde mit früherem und korrigiertem Stand nennen.
 
 Vorher laufen lassen: erzeuge_pinwand.py, experiment_spaltenzahl.py, erkundung_auswerten.py, quadratpartner_blaetter.py
 
@@ -118,7 +118,7 @@ def umbruch(fig, x, y, text, rechts, stil=STIL, **kw):
     renderer = fig.canvas.get_renderer()
     for a, n in ((" ± ", "\u00a0±\u00a0"), (" / (", "\u00a0/\u00a0("), (") = ", ")\u00a0=\u00a0"), ("(5, 9)", "(5,\u00a09)"),
                  ("(9, 11)", "(9,\u00a011)"), ("(3, 5)", "(3,\u00a05)"), ("(5, 7)", "(5,\u00a07)"), ("p > 5", "p\u00a0>\u00a05"),
-                 ("q > 3", "q\u00a0>\u00a03"), ("q ≥ 11", "q\u00a0≥\u00a011"), ("t = 2", "t\u00a0=\u00a02"), ("mod 3", "mod\u00a03")):
+                 ("q > 3", "q\u00a0>\u00a03"), ("q ≥ 11", "q\u00a0≥\u00a011"), ("t = 2", "t\u00a0=\u00a02"), ("Punkt g", "Punkt\u00a0g"), ("Blatt Z", "Blatt\u00a0Z"), ("mod 3", "mod\u00a03")):
         text = text.replace(a, n)
     grenze = (rechts - x) * fig.bbox.width
     zeilen, zeile = [], ""
@@ -194,12 +194,18 @@ def korrekturblatt():
                "dieser Punkte recht.\n"
                "Drei Punkte sind eigene Fehler in Zahl oder Zeichnung (rot: G4, N2, Z5). Die übrigen sind Aussagen, die zu weit gefasst "
                "oder zu ungenau beschriftet waren (blau). Kein Messwert der Versuche hat sich geändert.")
-    y -= 0.026
+    y -= 0.020
     fig.text(0.05, y, "Grundstock", fontsize=10.5, weight="bold", va="top")
     y = liste(fig, y - 0.030, grundstock)
-    y -= 0.016
+    y -= 0.010
     fig.text(0.05, y, "Experiment 1", fontsize=10.5, weight="bold", va="top")
     y = liste(fig, y - 0.030, experiment)
+    y = kasten(fig, y - 0.010, "WIE GEPRÜFT WURDE", GRUEN,
+               "Li(x): über eine Reihe und über numerische Integration mit 25 Stellen gerechnet; beide ergeben 9.628,7638 und "
+               "78.626,5040.\n"
+               "Neu gerechnet und in Übereinstimmung mit dem Prüfbericht: die Grenzwerte auf Blatt E8, die Paarzahlen bis 10⁶ zu "
+               "Blatt E9, K(x) mit und ohne Untergrenze (7.900 und 7.904) und der blaue Endpunkt auf Blatt Z2 (+0,239).\n"
+               "Blatt 13: beide Preprints an der Quelle nachgesehen.")
     assert y > 0.06, f"Korrekturblatt 1 läuft unten über ({y:.3f})"
     print(f"K1 Unterkante {y:.3f}")
     kopf(fig, "Korrekturblatt 1", "Was der Prüfbericht vom 17.11.2026 fand und was geändert wurde",
@@ -224,34 +230,45 @@ def korrekturblatt():
     fig = plt.figure(figsize=A4_HOCH)
     y = kasten(fig, 0.885, "WAS DIE NEUE PROBE AUF BLATT Z6 ERGIBT", BLAU,
                "Der Prüfbericht hält fest, dass „10,3 Standardabweichungen“ nur so viel wert sind wie das Fehlermodell dahinter. "
-               "Dazu jetzt eine Probe an 12 Zählabschnitten, die sich nicht überlappen (Rechnung: Blatt Z6).\n"
-               "Größere Zwillingszahl: Der Zuwachs ist in 12 von 12 Abschnitten negativ (bei reinem Zufall um null: 1 Fall in 4.096). "
-               "Quadratsumme der Abweichungen von der Vorhersage: 11,8 bei 12 Abschnitten; gegen null wären es 386,3.\n"
-               "Über alle sechs Fälle von Blatt Z3: 42,8 bei 68 Werten. Die Fehlerangabe ist demnach eher zu groß als zu klein.\n"
+               "Dazu eine Probe an 12 Zählabschnitten, die sich nicht überlappen (Rechnung: Blatt Z6).\n"
+               "Größere Zwillingszahl: Der Zuwachs ist in 12 von 12 Abschnitten negativ. Wären die 12 Vorzeichen unabhängig und Plus und "
+               "Minus ohne Effekt gleich wahrscheinlich, käme das in 1 von 4.096 Fällen vor; beides ist angenommen, nicht nachgewiesen.\n"
+               "Quadratsumme der Abweichungen von der Vorhersage: 11,8 bei 12 Abschnitten; gegen null wären es 386,3. Über alle sechs "
+               "Fälle von Blatt Z3: 42,8 bei 68 Werten. Weil die Fälle zusammenhängen, sagt diese Zahl nicht, ob die Fehler zu groß oder "
+               "zu klein angesetzt sind.\n"
                "Kontrolle (kleinere Zwillingszahl, Soll null): 9 von 12 Zuwächsen negativ, die letzten 6 alle; zusammen 2,1 "
                "Standardabweichungen unter null. Das bleibt als offener Punkt stehen (Blatt Z4, Punkt 4f).\n"
-               "Grenze: Geprüft ist damit die Fehlerangabe, nicht die Erklärung durch Quadratpartner.")
-    y = kasten(fig, y - 0.014, "WAS VON AUSSEN WEITER UNGEPRÜFT IST", ROT,
+               "Die Abschnittsprüfung liefert einen zusätzlichen Konsistenzcheck für die angenommenen Fehlergrößen. Sie ersetzt keine "
+               "unabhängige Prüfung des Zufallsmodells, der Gewichte und der Kovarianzen. Die Angabe von 10,3 Standardabweichungen "
+               "bleibt modellabhängig.")
+    y = kasten(fig, y - 0.012, "NACHTRAG  ·  ZWEITE PRÜFRUNDE", GOLD,
+               "Eine zweite Durchsicht (ChatGPT, anhand der vorigen Fassung dieser Ausgabe) bestätigt die Korrekturen und rechnet 11,8 und 9,0 auf "
+               "Blatt Z6 nach. Sie beanstandet drei zu starke Schlüsse auf Blatt Z6 und auf diesem Blatt. Alle drei treffen zu.\n"
+               "1) Vorher: „1 von 4.096 … Diese Probe braucht kein Fehlermodell.“ Jetzt: Die Zahl gilt nur für unabhängige Vorzeichen "
+               "mit gleicher Wahrscheinlichkeit für Plus und Minus; das ist ein Modell der Vorzeichen.\n"
+               "2) Vorher: „Die Fehlerangabe ist demnach eher zu groß als zu klein.“ Jetzt: Dieser Schluss ist gestrichen. Die "
+               "Quadratsumme zeigt nur, dass Abschnitte und angenommene Fehlergrößen zusammenpassen.\n"
+               "3) Vorher: „Die Schätzung ist linear, also … addieren sich die Fehlerquadrate.“ Jetzt: Das gilt nur für unkorrelierte "
+               "Abschnitte, wie das Münzwurf-Modell sie annimmt; sonst kämen Kovarianzen hinzu.\n"
+               "Vorher auf beiden Blättern: „Geprüft ist damit die Fehlerangabe.“ Jetzt steht dort der Satz vom Konsistenzcheck (oben).\n"
+               "Zu N2 hält die zweite Runde fest: Die früheren 135° waren kein Rechenfehler, sondern der Wert der endlichen Mittelung "
+               "(134,74°) ohne Kennzeichnung; der Grenzwert ist 136,245°. Zu Blatt Z4, Punkt g: Verschiebung 0,575 und 0,840 für die beiden "
+               "Familien, hier nachgerechnet.")
+    y = kasten(fig, y - 0.012, "WAS VON AUSSEN WEITER UNGEPRÜFT IST", ROT,
                "a) Der Sieblauf über 10⁸ hinaus (Versuch 2) und die Zählungen bis 10¹¹ der Nachlese, darunter die 3.354 auf Blatt E7 "
                "und die Wiederholungswerte auf Blatt E9.\n"
-               "b) Die Fehlerrechnung selbst: Entkopplung der Muster, Gewichte, Kovarianzen.\n"
+               "b) Die Fehlerrechnung selbst: Zufallsmodell, Entkopplung der Muster, Gewichte, Kovarianzen.\n"
                "c) Die Neuheit der Formel. Drei Suchrunden fanden sie nicht; das belegt nichts.\n"
-               "Dem Prüfer lagen nur die PDFs vor. Sieb (quadratpartner.c), Auswertung, Gegencheck und die Ergebnisdatei liegen im "
-               "Repository; die rohen Zähldateien (mehrere Gigabyte) nicht, sie lassen sich mit dem Sieb neu erzeugen.")
-    y = kasten(fig, y - 0.014, "EINSTUFUNG", GRAU,
+               "Den Prüfrunden lagen nur die PDFs vor. Sieb (quadratpartner.c), Auswertung, Gegencheck und die Ergebnisdatei liegen im "
+               "Repository github.com/Waschtl904/primzahlen-pinnwand. Es ist privat; Einsicht gibt es nur auf Einladung. Die rohen "
+               "Zähldateien (mehrere Gigabyte) liegen nicht dort, sie lassen sich mit dem Sieb neu erzeugen.")
+    y = kasten(fig, y - 0.012, "EINSTUFUNG", GRAU,
                "Blätter Z1 bis Z6: Hypothese mit berichteter Messung, von außen erst teilweise nachvollzogen. "
                "Die elementaren Ausschlüsse auf Blatt Z3 („für q > 3“) sind bewiesen. Kein Beweis der Vermutung, kein Urteil aus der Fachwelt.")
-    y = kasten(fig, y - 0.014, "WIE GEPRÜFT WURDE", GRUEN,
-               "Li(x): auf zwei Wegen gerechnet, über eine Reihe und über numerische Integration mit 25 Stellen; beide ergeben "
-               "9.628,7638 und 78.626,5040.\n"
-               "Blatt E8: Grenzwert für die Räder 5, 30, 60, 210 und 360 neu gerechnet; er stimmt mit der Tabelle des Prüfberichts überein.\n"
-               "Blatt E9: Paare mit Abstand 30, 60, 360 und 210 bis 10⁶ nachgezählt.\n"
-               "Blatt Z2: K(x) mit und ohne Untergrenze nachgezählt (7.900 und 7.904); blauen Endpunkt nachgerechnet: "
-               "−943,7 / (−3.950) = +0,239.\n"
-               "Blatt 13: beide Preprints an der Quelle nachgesehen.")
+    assert y > 0.06, f"Korrekturblatt 3 läuft unten über ({y:.3f})"
     print(f"K3 Unterkante {y:.3f}")
     kopf(fig, "Korrekturblatt 3", "Die neue Probe und der offene Rest",
-         "Alle Blätter dieser Gesamtausgabe tragen den Stand vom 17.11.2026. Frühere Einzel-PDFs sind damit überholt.")
+         "Alle Blätter dieser Gesamtausgabe tragen den Stand vom 17.11.2026 nach der zweiten Prüfrunde. Frühere Fassungen sind überholt.")
     seiten.append(fig)
 
     with PdfPages(KORREKTUR) as pdf:

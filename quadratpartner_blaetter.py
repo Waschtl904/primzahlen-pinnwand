@@ -419,7 +419,8 @@ def abschnitte(haupt, seite):
     """Zerlegt die aufsummierten Schätzungen in die Zuwächse der getrennten Zählabschnitte.
 
     Die Schätzung ist linear in den Zählungen und ihre Gewichte hängen nicht von x ab; deshalb ist der Zuwachs
-    zwischen zwei Zählständen genau die Schätzung aus den Paaren dazwischen, und die Varianzen addieren sich.
+    zwischen zwei Zählständen genau die Schätzung aus den Paaren dazwischen. Der Fehler des Zuwachses wird als
+    Wurzel aus der Differenz der Fehlerquadrate angesetzt; das setzt unkorrelierte Abschnitte voraus (Münzwurf-Modell).
     """
     liste, lo, b0, f0, v0 = [], 0, 0.0, 0.0, 0.0
     for z in haupt:
@@ -452,7 +453,7 @@ y = kastentext(fig, 0.885, "1  SO WURDE GEZÄHLT", GRAU,
 y = kastentext(fig, y - 0.005, "2  ERGEBNIS  ·  passt zur Vermutung" + (", eine Kontrolle auffällig" if abs(sigma_kontrolle) > 1.5 else ""), BLAU,
                f"Bis {hoch10(X_MAX)}: gemessen {komma(ENDE['gross_schaetzung'], 0)} ± {komma(ENDE['gross_fehler'], 0)}, vorhergesagt "
                f"−K/2 = {komma(ENDE['gross_vorhersage'], 0)}. Abstand von null: {komma(abs(SIGMA0), 1)} Standardabweichungen "
-               "im Münzwurf-Modell; was das wert ist, prüft Blatt Z6.\n"
+               "im Münzwurf-Modell; wie weit das trägt, steht auf Blatt Z6.\n"
                f"An allen {len(HAUPT)} Zählständen von {hoch10(HAUPT[0]['x'])} bis {hoch10(X_MAX)} liegt der Messwert höchstens "
                f"{komma(max(abs(h['gross_sigma_gegen_vorhersage']) for h in HAUPT), 1)} Standardabweichungen "
                "neben der Vorhersage (Zählstände nicht unabhängig; getrennte Abschnitte: Blatt Z6).\n"
@@ -474,8 +475,9 @@ y = kastentext(fig, y - 0.005, "3  GEGENCHECKS", GRUEN,
                + ". "
                f"Der Wettlauf mod 4 stimmt an {len(E['sahoo_geprueft'])} Stellen mit der Tabelle von Sahoo überein (Blatt Z5, Quelle a).\n"
                "Die Zeichensummen hängen zusammen, weil p+2 nie den Rest 2 mod r hat (r prim); gerechnet wird deshalb mit "
-               "entkoppelten Mustern. Die Fehlerangabe ist eher zu groß: Bei den gröbsten Mustern (Führer unter 1000) "
-               f"streuen Zwillinge nur etwa {komma(streu_klein, 1)}-mal so stark wie Münzwürfe (Varianz).",
+               "entkoppelten Mustern. Bei den gröbsten Mustern (Führer unter 1000) "
+               f"streuen Zwillinge nur etwa {komma(streu_klein, 1)}-mal so stark wie Münzwürfe (Varianz). Das spricht dagegen, dass "
+               "die Fehler der einzelnen Muster zu klein angesetzt sind. Ob die Muster gemeinsam schwanken, misst es nicht.",
                stil=TEXT_ENG)
 
 y = kastentext(fig, y - 0.005, "4  WAS OFFEN IST", ROT,
@@ -570,11 +572,11 @@ y = kastentext(fig, 0.885, "1  WORAUF DIE FEHLERANGABE BERUHT", GRAU,
                f"{komma(ENDE['gross_fehler'], 0)}. Die {komma(ENDE['gross_fehler'], 0)} sind nicht gemessen, sondern folgen aus einer "
                "Annahme: Ohne Schlagseite fällt jedes Paar wie ein Münzwurf in eine der erlaubten Spalten, unabhängig von allen "
                "anderen. Dann schwankt jedes entkoppelte Muster um die Wurzel aus der Zahl der Paare. Entkoppelt heißt hier "
-               "unkorreliert, nicht unabhängig. Schwanken alle Muster gemeinsam, ist die Angabe zu klein. Das lässt sich prüfen.")
+               "unkorreliert, nicht unabhängig. Schwanken alle Muster gemeinsam, ist die Angabe zu klein. Die Probe unten prüft das nur zum Teil.")
 y -= 0.012
 fig.text(0.05, y, f"Probe: {len(AB_GROSS)} getrennte Zählabschnitte, Zwillingspaare, Mittel über {de(N_CHAR)} Muster",
          fontsize=10.5, weight="bold", va="top")
-hoehe = 0.0172 * (len(AB_GROSS) + 1)
+hoehe = 0.0150 * (len(AB_GROSS) + 1)
 axt = fig.add_axes([0.05, y - 0.024 - hoehe, 0.90, hoehe])
 axt.axis("off")
 tz = [[("0" if a["lo"] == 0 else hoch10(a["lo"])) + " bis " + hoch10(a["hi"]),
@@ -590,9 +592,9 @@ for (r, c), zelle in tab.get_celld().items():
     zelle.set_facecolor(HELL if r == 0 else KARTE)
     if r > 0 and c == 1:
         zelle.get_text().set_color(ROT)
-y -= 0.024 + hoehe + 0.022
+y -= 0.024 + hoehe + 0.015
 fig.text(0.05, y, "Alle sechs Fälle von Blatt Z3", fontsize=10.5, weight="bold", va="top")
-hoehe = 0.0172 * (len(faelle) + 1.7)
+hoehe = 0.0150 * (len(faelle) + 1.7)
 axt = fig.add_axes([0.05, y - 0.024 - hoehe, 0.90, hoehe])
 axt.axis("off")
 tz = [[name, wort + " Zahl", str(len(ab)), f"{sum(1 for a in ab if a['zuwachs'] < 0)} von {len(ab)}",
@@ -609,27 +611,33 @@ for (r, c), zelle in tab.get_celld().items():
     zelle.set_facecolor(HELL if r == 0 else KARTE)
     if r == 0:
         zelle.set_height(zelle.get_height() * 1.7)
-y -= 0.024 + hoehe + 0.022
+y -= 0.024 + hoehe + 0.015
 y = kastentext(fig, y, "2  WAS DIE PROBE ZEIGT – UND WAS NICHT", BLAU,
                f"Vorzeichen: Bei der größeren Zwillingszahl ist der Zuwachs in {negativ_gross} von {len(AB_GROSS)} Abschnitten negativ. "
-               + (f"Schwankte er ohne Effekt zufällig um null, käme das in 1 von {de(2 ** len(AB_GROSS))} Fällen vor. " if negativ_gross == len(AB_GROSS) else "")
-               + "Diese Probe braucht kein Fehlermodell, nur getrennte Abschnitte, die unabhängig voneinander schwanken.\n"
-               "Fehlerangabe: „Abweichung in σ“ ist (Zuwachs − Vorhersage) / Fehler. Stimmt die Fehlerangabe, liegt die Summe der "
-               f"Quadrate nahe der Zahl der Abschnitte. Gemessen: {komma(chi_gross, 1)} bei {len(AB_GROSS)} Abschnitten; über alle Fälle "
-               f"{komma(sum(z * z for z in alle_z), 1)} bei {len(alle_z)} Werten. Die Angabe ist demnach eher zu groß als zu klein.\n"
+               + (f"Wären die {len(AB_GROSS)} Vorzeichen unabhängig und Plus und Minus ohne Effekt gleich wahrscheinlich, käme das in "
+                  f"1 von {de(2 ** len(AB_GROSS))} Fällen vor. " if negativ_gross == len(AB_GROSS) else "")
+               + "Beides ist angenommen, nicht nachgewiesen: Getrennte Abschnitte garantieren keine Unabhängigkeit. "
+               "Die Probe braucht kein Modell der Fehlergrößen, wohl aber dieses Modell der Vorzeichen.\n"
+               "Quadratsumme: „Abweichung in σ“ ist (Zuwachs − Vorhersage) / Fehler. Passen die angenommenen Fehlergrößen, liegt die "
+               f"Summe der Quadrate nahe der Zahl der Abschnitte. Gemessen: {komma(chi_gross, 1)} bei {len(AB_GROSS)} Abschnitten. "
+               f"Das passt zusammen, mehr folgt daraus nicht. Über alle sechs Fälle: {komma(sum(z * z for z in alle_z), 1)} bei "
+               f"{len(alle_z)} Werten. Weil die Fälle zusammenhängen, sagt diese Zahl nicht, ob die Fehler zu groß oder zu klein "
+               "angesetzt sind.\n"
                f"Kontrolle: {negativ_klein} von {len(AB_KLEIN)} Zuwächsen negativ, die letzten {KONTROLLE_SERIE} alle. Jeder einzelne ist "
                f"unauffällig (höchstens {komma(max(abs(a['z']) for a in AB_KLEIN), 1)} σ); zusammen ergeben sie die "
                f"{komma(sigma_kontrolle, 1)} σ von Blatt Z4.\n"
-               "Grenzen: Es sind wenige Abschnitte, und sie sind sehr verschieden groß. Zwillinge, Cousins und Sechser-Paare "
-               "teilen sich Primzahlen; die sechs Fälle sind nicht unabhängig. Geprüft ist damit die Fehlerangabe, nicht die "
-               "Erklärung: Ein anderer Grund für dieselbe Schlagseite wäre so nicht zu erkennen.",
+               "Grenzen: Es sind wenige Abschnitte, und sie sind sehr verschieden groß. Ihre Fehler stammen aus demselben "
+               "Münzwurf-Modell wie die Gesamtangabe. Die Abschnittsprüfung liefert einen zusätzlichen Konsistenzcheck für die "
+               "angenommenen Fehlergrößen. Sie ersetzt keine unabhängige Prüfung des Zufallsmodells, der Gewichte und der "
+               f"Kovarianzen. Die Angabe von {komma(abs(SIGMA0), 1)} Standardabweichungen bleibt modellabhängig. Ein anderer Grund "
+               "für dieselbe Schlagseite wäre so ebenfalls nicht zu erkennen.",
                stil=TEXT_ENG)
 print(f"Z6 Unterkante {y:.3f}")
-assert y > 0.058, f"Blatt Z6 läuft unten über ({y:.3f})"
+assert y > 0.068, f"Blatt Z6 läuft unten über ({y:.3f})"
 kopf(fig, "Die Fehlerrechnung auf dem Prüfstand", "Was sind „10,3 Standardabweichungen“ wert?", "LABOR",
-     "Zuwachs = Messwert aus den Paaren eines Zählabschnitts allein. Die Abschnitte überlappen nicht, anders als die Zählstände "
-     "auf Blatt Z2. Rechnung: Die Schätzung ist linear in den Zählungen, also ist der Zuwachs die Differenz zweier Zählstände; "
-     "die Fehlerquadrate addieren sich.")
+     "Zuwachs = Messwert aus den Paaren eines Zählabschnitts allein, gerechnet als Differenz zweier Zählstände. Sein Fehler ist "
+     "die Wurzel aus der Differenz der Fehlerquadrate. Das gilt nur, wenn getrennte Abschnitte unkorreliert schwanken (im "
+     "Münzwurf-Modell erfüllt); sonst kämen Kovarianzen hinzu.")
 BLAETTER.append(("Z6_fehlerrechnung_auf_dem_pruefstand", fig))
 
 with PdfPages(os.path.join(AUS, "Versuch-2_Zwillings-Schlagseite.pdf")) as pdf:
