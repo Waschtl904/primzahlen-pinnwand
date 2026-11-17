@@ -170,7 +170,49 @@ dann ein eingefrorenes Modell, dann ein Test an einem ungesehenen Abschnitt (10�
 | `versuch4_auswerten.py` | wendet die festgelegten Kriterien an |
 | `ausgabe/versuch4/erkundung.md` | Befunde der Erkundung (kein Test) |
 | `ausgabe/versuch4/vorhersage.md` | Festlegung vor der Messung: Modell, Kriterien, Schwellen |
-| `ausgabe/versuch4/ergebnis.md` | Ergebnis des Tests |
+| `ausgabe/versuch4/ergebnis.md` | Ergebnis des Tests nach den festgelegten Kriterien |
+| `ausgabe/versuch4/bloecke_1e9.json`, `hauptfamilie_1e9.npz` | Zählblöcke des Tests: je Block, Seite und Führerklasse die Summe Σ a·C; rohe Zeichensummen der Hauptfamilie je Block |
+| `ausgabe/versuch4/probe_h6/` | Probe der Auswertung an Abstand 6 im selben Abschnitt (alte Daten, vor dem Test) |
+| `versuch4_nachlese.py`, `ausgabe/versuch4/nachlese.md` | nachträgliche Proben zum Testergebnis (nicht vorab festgelegt) |
+| `versuch4_bild.py`, `ausgabe/versuch4/profil.png` | Bild: Messwerte der vier Seiten gegen y, mit Vorhersage und Modell |
+
+Reihenfolge: Erkundung, Modell, Programme und Festlegung sind als Commit `4cef30b` hochgeladen worden, bevor der Testabschnitt
+gezählt wurde. Zähl- und Auswerteprogramm sind seither unverändert.
+
+Größen: y = x/d (Zählgrenze durch Führer des Musters), Einheit E = N/√x, b = Messwert einer Führerklasse / E, k = ΔK/E.
+
+**Erkundung (alte Daten, kein Test).** Für Muster mit d bis etwa x/25 („Fernfeld“) ist das Verhältnis Messwert / (−ΔK/2) mit 1
+vereinbar (0,96 bis 1,01 bei Fehlern von 0,02 bis 0,05). Zwischen d ≈ x/8 und d ≈ 400·x weicht der Messwert stark von −K/2 ab,
+auch auf Seiten ohne Fast-Paare: Bei d ≈ x steht ein Ausschlag von etwa −1,1 E, danach wechselt das Vorzeichen. Die Profile
+verschiedener Zählabschnitte fallen in y zusammen, in u = log d / log x schlechter (Quadratsumme 446 gegen 59 bei 48 Werten).
+
+**Test (10⁹ < p ≤ 2·10⁹, Abstände 12 und 36).**
+
+| Aussage | Ergebnis | Urteil nach festgelegtem Kriterium |
+|---|---|---|
+| Fernfeld, 12 größere Zahl: Verhältnis 1 | 0,943 ± 0,116 (Blockfehler) | vereinbar |
+| Fernfeld, 12 kleinere Zahl: Verhältnis 1 | 0,954 ± 0,137 | vereinbar |
+| Fernfeld, 36 kleinere Zahl: Verhältnis 1 | 0,796 ± 0,150 | vereinbar |
+| Fernfeld, drei Seiten zusammen: Steigung 1 | 0,915 ± 0,079 | vereinbar |
+| Fernfeld, 36 größere Zahl (keine Fast-Paare): b = 0 | −0,045 ± 0,042 | vereinbar |
+| Übergang, 12 größere Zahl | Quadratsumme 19,8 bei 8 Werten (Schwelle 20,09) | vereinbar, knapp |
+| Übergang, 12 kleinere Zahl | 15,0 | vereinbar |
+| Übergang, 36 kleinere Zahl | 5,0 | vereinbar |
+| Übergang, 36 größere Zahl (keine Fast-Paare) | 31,6 (Schwelle für „dagegen“ 26,12) | spricht dagegen |
+
+Damit ist die Aussage „der Übergang hängt nur von y und k ab, für jeden durch 3 teilbaren Abstand gleich“ nach dem vorab
+genannten Maßstab widerlegt. Bestanden hat die schärfste Einzelvorhersage: Auch die Seite ohne Fast-Paare zeigt bei d ≈ x den
+Ausschlag (vorhergesagt −1,09 ± 0,10, gemessen −0,99 ± 0,05). Die beiden einfachen Lesarten passen im Übergang gar nicht:
+„−k/2 überall“ ergibt Quadratsummen von 533 bis 1.760, „b = 0“ 364 bis 533.
+
+Nachlese (nachträglich): Die Abweichung der Nullseite sitzt in einer Klasse, Führer zwischen 10^8,5 und 10⁹ (20,2 von 31,6).
+Dort liegen die Abstände 6, 12 und 36 auf verschiedenen Höhen; b hängt dort offenbar auch vom Abstand selbst ab. Woran, ist offen.
+
+Grenzen: Der Test im Fernfeld trennt 1 von 0, aber nicht 1 von 0,88. Ein Abschnitt, zwei Abstände. Die vier Seiten sind nicht
+unabhängig. Kriterium 2 stützt sich auf das Münzwurf-Modell; dessen Fehler sind im Übergang im Mittel um den Faktor 1,11 kleiner
+als die Blockfehler. Verwandte Mathematik: Conrey, Farmer und Soundararajan, „Transition mean values of real characters“
+(https://arxiv.org/abs/math/9903197), für Summen über alle ungeraden Zahlen; ob sich das Profil hier daraus herleiten lässt,
+ist nicht geprüft.
 
 
 ## Blätter
@@ -412,5 +454,7 @@ Kein Messwert hat sich in einer der vier Runden geändert.
 - Von außen nachvollzogen (dritte Prüfrunde): `formeln_pruefen.py` samt Nachzählung der 606 Zeichensummen bis 10⁸ und die
   Auswertung aus den Zeichensummen.
 - Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, ob das Münzwurf-Modell zutrifft, und die Neuheit der Formel.
+- Versuch 3 und Versuch 4 stehen nicht in der Gesamtausgabe und sind von `formeln_pruefen.py` nicht erfasst. Von außen
+  nachgerechnet sind aus Versuch 3 die vier Werte für h = 12 und 36 bis 10⁸ und die Steigungen; Versuch 4 ist von außen ungeprüft.
 - Die Vermutung ist unbewiesen.
 - Das Repository ist privat; Einsicht gibt es nur auf Einladung.
