@@ -118,6 +118,25 @@ python3 gegencheck_paare.py ROHDATENORDNER/faecher_350000000000.bin "20000000000
 Ergebnis bis 5·10¹¹ (Hauptfamilie, Münzwurf-Modell): größere Cousin-Zahl −27,7 ± 290,4 bei Vorhersage 0; kleinere Cousin-Zahl
 −2.890,2 ± 366,5 bei −2.597; Sechser-Paare −2.677,8 ± 533,3 bei −3.013 (größere Zahl) und −2.379,1 ± 469,2 bei −1.864 (kleinere Zahl).
 
+## Versuch 3: die Abstandsregel (nach der Gesamtausgabe, nicht auf den Blättern)
+
+Frage: Bei welchem Abstand h zeigt welche Zahl eines Primzahlpaares (p, p + h) eine Schlagseite? Aus der Vermutung
+„Quadratpartner“ folgt für gerades h: Rest 2 mod 6 nur die größere Zahl, Rest 4 mod 6 nur die kleinere, Rest 0 mod 6 beide,
+außer h ist eine Quadratzahl (36, 144, …), dann nur die kleinere. Bewiesen ist daran nur, wo es keine Fast-Paare gibt.
+
+| Datei | Inhalt |
+|---|---|
+| `abstandsregel_vorhersage.py` | Regel und Vorhersagen −K/2 für h = 2 bis 36, ohne Zählung von Paaren (Sekunden) |
+| `abstandsregel_zaehlen.py` | Paare bis 10⁹ für alle 18 Abstände mit einem numpy-Sieb; Abgleich mit Versuch 2 für h = 2, 4, 6 (5 Minuten, 3 GB) |
+| `abstandsregel_auswerten.py` | Vergleich nach der vorab festgelegten Lesart |
+| `ausgabe/abstandsregel/vorhersage.md` | Festlegung vor der Messung (Commit `56465eb`, vor dem Zähllauf hochgeladen) |
+| `ausgabe/abstandsregel/ergebnis.md` | Tabellen und Lesart |
+| `ausgabe/abstandsregel/zeichensummen.npz` | rohe Zeichensummen der 6.222 Muster für alle Abstände, Seiten und Zählstände |
+
+Ergebnis für die neuen Daten (10⁸ < p ≤ 10⁹, Münzwurf-Modell): Die 13 Seiten ohne Fast-Paare liegen im Mittel bei 0,4 ± 6,0;
+für die 23 Seiten mit Vorhersage ist die Steigung „gemessen gegen vorhergesagt“ 1,02 ± 0,03. Bis 10⁸ liegt sie bei 0,88 ± 0,02.
+Kein Beweis; die Seiten sind nicht unabhängig voneinander.
+
 ## Blätter
 
 ### Grundstock
