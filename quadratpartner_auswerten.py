@@ -34,8 +34,10 @@ um seinen Mittelwert verschoben und auf Streuung 1 gebracht). Unter der Nullanna
 verteilen sich wie Münzwürfe auf die erlaubten Restklassen" hat dann jeder Koeffizient Mittel 0
 und Varianz N (Zahl der Paare); unter der Vermutung hat er das Mittel -K/2 * a_S mit bekanntem a_S.
 
-Aufruf:  python3 quadratpartner_auswerten.py [ROHDATENORDNER]
+Aufruf:  python3 quadratpartner_auswerten.py [ROHDATENORDNER [GRENZE_ABSTAND_4_UND_6 [AUSGABEORDNER]]]
 Ergebnis: ausgabe/quadratpartner/daten/*.csv und ergebnis.json
+Ohne das zweite und dritte Argument entsteht genau der Stand der Blätter (Cousins und Sechser-Paare bis 2·10^11).
+Mit "5e11 ausgabe/quadratpartner/paare_bis_5e11" entsteht die Erweiterung, ohne die Daten der Blätter zu überschreiben.
 """
 import json
 import math
@@ -47,7 +49,7 @@ import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, "rohdaten")
 AUS = os.path.join(HIER, "ausgabe", "quadratpartner")
-DATEN = os.path.join(AUS, "daten")
+DATEN = sys.argv[3] if len(sys.argv) > 3 else os.path.join(AUS, "daten")
 os.makedirs(DATEN, exist_ok=True)
 
 K = 21
@@ -226,7 +228,7 @@ alle_felder = True                                       # bleibt wahr, solange 
 # Stand der Blätter: Cousins und Sechser-Paare sind bis 2·10^11 ausgewertet, Zwillinge bis zum letzten Zählstand.
 # Der Abschnitt darüber wurde zuerst mit einer früheren Fassung des Zählwerks gezählt, die nur Zwillinge und Primzahlen
 # sortierte. Die heutige Fassung zählt alle drei Abstände; ein höherer Wert hier wertet sie auch darüber aus.
-GEGENPROBE_BIS = 2 * 10 ** 11
+GEGENPROBE_BIS = int(float(sys.argv[2])) if len(sys.argv) > 2 else 2 * 10 ** 11
 
 for lauf in laeufe:
     lo, hi = lauf[:2]

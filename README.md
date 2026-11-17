@@ -96,7 +96,27 @@ Zwillinge und Primzahlen sortierte; sie liegt nicht im Repository. Deshalb enden
 - Die Auswertung der neu gezählten Fächer ergibt dieselbe `ergebnis.json`, dieselben CSV-Tabellen und dieselbe `zeichensummen.npz`.
 
 Die Konstante `GEGENPROBE_BIS` in `quadratpartner_auswerten.py` und `quadratpartner_export.py` hält den Stand der Blätter fest:
-Cousins und Sechser-Paare sind bis 2·10¹¹ ausgewertet. Gezählt sind sie seit dem neuen Lauf bis 5·10¹¹; ausgewertet ist das noch nicht.
+Cousins und Sechser-Paare sind dort bis 2·10¹¹ ausgewertet.
+
+**Erweiterung bis 5·10¹¹ (nach der Gesamtausgabe, nicht auf den Blättern).** Der Ordner `ausgabe/quadratpartner/paare_bis_5e11`
+enthält die Auswertung der Cousins und Sechser-Paare bis 5·10¹¹: `vorhersage.md` (Festlegung vor der Auswertung), `ergebnis.md`
+(Tabellen), `ergebnis.json` und die CSV-Tabellen. Die Daten der Blätter bleiben unberührt.
+
+```
+python3 quadratpartner_auswerten.py ROHDATENORDNER 5e11 ausgabe/quadratpartner/paare_bis_5e11
+python3 paare_bis_5e11.py
+```
+
+Gegenprobe der Zähldaten mit einem zweiten Sieb (`gegencheck_paare.c`, etwa 10 Minuten je Abschnitt):
+
+```
+gcc -O2 -o gegencheck_paare gegencheck_paare.c -lm
+./gegencheck_paare 200000000000 350000000000 > a.txt
+python3 gegencheck_paare.py ROHDATENORDNER/faecher_350000000000.bin "200000000000 350000000000 5697701251 285772140 285767489 571555171" a.txt
+```
+
+Ergebnis bis 5·10¹¹ (Hauptfamilie, Münzwurf-Modell): größere Cousin-Zahl −27,7 ± 290,4 bei Vorhersage 0; kleinere Cousin-Zahl
+−2.890,2 ± 366,5 bei −2.597; Sechser-Paare −2.677,8 ± 533,3 bei −3.013 (größere Zahl) und −2.379,1 ± 469,2 bei −1.864 (kleinere Zahl).
 
 ## Blätter
 
