@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Gesamtausgabe der Primzahlen-Pinnwand: alle Blätter in einer PDF-Datei, dazu ein Korrekturblatt.
+
+Das Skript rechnet nichts neu. Es hängt die vier vorhandenen Sammel-PDFs aneinander
+(Grundstock, Experiment 1, Nachlese, Versuch 2) und setzt drei Seiten „Korrekturblatt“ dahinter,
+die jeden Punkt des Prüfberichts vom 17.11.2026 mit früherem und korrigiertem Stand nennen.
+
+Vorher laufen lassen: erzeuge_pinwand.py, experiment_spaltenzahl.py, erkundung_auswerten.py, quadratpartner_blaetter.py
+
+Aufruf: python3 gesamtausgabe.py
+"""
+import os
+import textwrap
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.patches import Rectangle
+from pypdf import PdfReader, PdfWriter
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+AUS = os.path.join(HIER, "ausgabe")
+ZIEL = os.path.join(AUS, "Primzahlen-Pinnwand_Gesamtausgabe.pdf")
+KORREKTUR = os.path.join(AUS, "korrekturblatt", "Korrekturblatt.pdf")
+os.makedirs(os.path.join(AUS, "korrekturblatt"), exist_ok=True)
+
+TEILE = [
+    ("Grundstock (Blätter 01 bis 15)", os.path.join(AUS, "Primzahlen-Pinnwand_Grundstock.pdf"), 15),
+    ("Experiment 1 (Blätter E1 bis E6)", os.path.join(AUS, "experiment_spaltenzahl", "Experiment-1_Spaltenzahl.pdf"), 6),
+    ("Nachlese (Blätter E7 bis E9)", os.path.join(AUS, "erkundung", "Experiment-1_Nachlese.pdf"), 3),
+    ("Versuch 2 (Blätter Z1 bis Z6)", os.path.join(AUS, "quadratpartner", "Versuch-2_Zwillings-Schlagseite.pdf"), 6),
+]
+
+PAPIER, TINTE, GRAU = "#f6f0e1", "#1f1d1a", "#8a8478"
+ROT, BLAU, GOLD, GRUEN = "#b8322a", "#2b5d8c", "#c9962b", "#4f7a3a"
+KARTE, RAND = "#fbf7ec", "#b9ad8e"
+plt.rcParams.update({
+    "font.family": "DejaVu Serif", "text.color": TINTE, "figure.facecolor": PAPIER, "savefig.facecolor": PAPIER,
+    "figure.dpi": 200,
+})
+A4_HOCH = (8.27, 11.69)
+STIL = dict(fontsize=8.3, va="top", linespacing=1.5)
+ZEILE = STIL["fontsize"] * STIL["linespacing"] / (A4_HOCH[1] * 72)
+
+# (Kennung im Prüfbericht, Blatt, Urteil, früherer Stand, korrigierter Stand)
+FEHLER, GENAUER = "eigener Fehler", "zu ungenau formuliert"
+SEITE_1 = [
+    ("G1", "Blatt 08", GENAUER,
+     "Titel „Goldene Spirale und Fibonacci-Zahlen“.",
+     "„Fibonacci-Spirale und Fibonacci-Zahlen“. Die Viertelkreise nähern die goldene Spirale nur an; das steht jetzt auf dem Blatt."),
+    ("G2", "Blatt 09", GENAUER,
+     "„Die n-te Hypotenuse hat die Länge √n“. Die erste Hypotenuse ist aber √2.",
+     "„Speichenlängen √1, √2, √3, …“."),
+    ("G3", "Blatt 11, 13", GENAUER,
+     "Gleichverteilung „Dirichlet“ zugeschrieben; „Rest 3 mod 4 führt fast immer“; drei Zwillings-Spaltenpaare ohne Einschränkung.",
+     "„Primzahlsatz in Restklassen, 1896“; „führt meistens, aber nicht immer“, dazu 99,59 % als logarithmisches Maß unter zwei "
+     "unbewiesenen Annahmen; Spaltenpaare „für p > 5“, Ausnahmen (3, 5) und (5, 7)."),
+    ("G4", "Blatt 12", FEHLER,
+     "Li(10⁵) = 9.635 und Li(10⁶) = 78.719. Ursache: Simpson-Regel mit nur 4.000 gleich breiten Streifen, nahe t = 2 zu grob.",
+     "9.629 und 78.627 (genau 9.628,7638 und 78.626,5040). Gerechnet über eine Reihe, mit vier Prüfwerten und einer unabhängigen "
+     "Probe im Programm. Die übrigen Tabellenwerte waren richtig."),
+    ("S. 13", "Blatt 13", GENAUER,
+     "Nur der Preprint mit Schranke 240 genannt.",
+     "240 (Stadlmann, 31.8.2026) und 212 (Charton u. a., 3.9.2026), beide ohne Begutachtung. Bewiesen bleibt 246."),
+    ("E1", "Blatt E1, E6", GENAUER,
+     "„Im 360er-Raster läuft eine Spur genau diagonal.“ Das gilt auch für die 359.",
+     "Die Frage nennt die drei gefärbten Spuren (7, 13, 19). Blatt E6 erwähnt die 359 als Diagonale, die rückwärts läuft."),
+    ("E2", "Blatt E6", GENAUER,
+     "„Die Trefferquote sinkt, je weiter man zählt.“ Gegenbeispiel: bis 36 sind 8 von 9 Kandidaten prim, bis 37 sind es 9 von 10.",
+     "„Die Trefferquote schwankt und geht auf lange Sicht gegen 0.“"),
+    ("N1", "Blatt E7", GENAUER,
+     "„Alle Quadrate liegen auf sechs Strahlen.“",
+     "„Für jede Primzahl p > 5 liegt p² auf einem von sechs Strahlen (nicht für 2, 3, 5).“ Die sechs Strahlen selbst waren richtig."),
+    ("N2", "Blatt E8", FEHLER,
+     "Spalte „Vorhersage“ für das 30er-Rad: 0,19 bei 135°. Das war der Mittelwert der Rechnung mit den bis 10¹¹ vorhandenen "
+     "Quadraten (0,191 bei 134,7°), ohne dass das Blatt das sagte.",
+     "Grenzwert 0,19 bei 136° (genau 0,193484 bei 136,245°). 360er-Rad: „0 (exakt)“, mit dem Hinweis, dass die Schwankung bleibt."),
+    ("N3", "Blatt E8", GENAUER,
+     "„gemittelt“, ohne zu sagen worüber.",
+     "201 Zählstände von 10⁶ bis 10¹¹, gleichmäßig in log x verteilt. Rubinstein–Sarnak: „unter zwei unbewiesenen Annahmen“."),
+    ("N4", "Blatt E9", GENAUER,
+     "„30, 60 und 360 liefern gleich viele Paare.“",
+     "Gleich ist nur das Verhältnis 8/3 auf lange Sicht. Die Anzahlen sind verschieden (bis 10⁶: 21.990, 21.830 und 21.843)."),
+]
+SEITE_2 = [
+    ("Z1", "Blatt Z1, Z3", GENAUER,
+     "„Das Quadrat einer Primzahl hat Rest 1 mod 4“; Regeln auf Blatt Z3 ohne Einschränkung.",
+     "„ungerade Primzahl“; sechs Reste „ab 7²“; Blatt Z3: „für q > 3“, Ausnahmen (9, 11) und (5, 9), beide unter 100."),
+    ("Z2", "Blatt Z1, Z2", GENAUER,
+     "K(x) ohne Untergrenze erklärt. Wörtlich genommen wären es 7.904 statt 7.900.",
+     "K(x) zählt die Primzahlen q ≥ 11, also Fast-Zwillinge über 100. Die gedruckten Zahlen waren richtig und bleiben."),
+    ("Z3", "Blatt Z1, Z4", GENAUER,
+     "Formel für „ein Plus-Minus-Muster“ ganz allgemein.",
+     "Nur für die Familie von Blatt Z4 (gerader Führer 4m oder 8m). Das Gegenbeispiel „Rest mod 3“ steht auf Blatt Z1. "
+     "Blatt Z4, Punkt g: Teilt q den Führer, wäre null statt Plus richtig; das verschiebt die Vorhersage um weniger als 1."),
+    ("Z4", "Blatt Z1", GENAUER,
+     "Die Begründung „ein halbes Paar je Fast-Zwilling“ las sich wie eine Herleitung.",
+     "„Überschlagsrechnung, kein Beweis“. Die beiden unbewiesenen Schritte sind genannt."),
+    ("Z5", "Blatt Z2", FEHLER,
+     "Blau (Kontrolle) war durch +K/2 geteilt, Rot durch −K/2. Der letzte blaue Punkt stand bei −0,24.",
+     "Beide durch −K/2 geteilt; der Punkt steht bei +0,24. Die Achse nennt die Normierung. Die Messwerte sind unverändert."),
+    ("Z6", "Blatt Z2, Z4, Z6", GENAUER,
+     "„10,3 Standardabweichungen“ ohne Hinweis auf das Modell; „drei unabhängige Drittel“; "
+     "„Ein einzelnes Muster zeigt den Effekt nie allein“.",
+     "Überall „im Münzwurf-Modell“; „keine unabhängigen Versuche“; „bisher viel kleiner als die Schwankung“. "
+     "Neues Blatt Z6: Probe an 12 getrennten Zählabschnitten."),
+    ("Z7", "Blatt Z4", GENAUER,
+     "Eichung: „bekannt ist −π(√x)/2 = −28.540“. Die Formel ergibt −28.542.",
+     "„−(π(√x) − 4)/2 = −28.540“. Die vier Primzahlquadrate unter 100 zählen nicht mit."),
+]
+
+
+def umbruch(fig, x, y, text, rechts, stil=STIL, **kw):
+    """Setzt Text ab (x, y) und bricht ihn nach gemessener Breite um. Gibt die Zeilenzahl zurück."""
+    renderer = fig.canvas.get_renderer()
+    for a, n in ((" ± ", "\u00a0±\u00a0"), (" / (", "\u00a0/\u00a0("), (") = ", ")\u00a0=\u00a0"), ("(5, 9)", "(5,\u00a09)"),
+                 ("(9, 11)", "(9,\u00a011)"), ("(3, 5)", "(3,\u00a05)"), ("(5, 7)", "(5,\u00a07)"), ("p > 5", "p\u00a0>\u00a05"),
+                 ("q > 3", "q\u00a0>\u00a03"), ("q ≥ 11", "q\u00a0≥\u00a011"), ("t = 2", "t\u00a0=\u00a02"), ("mod 3", "mod\u00a03")):
+        text = text.replace(a, n)
+    grenze = (rechts - x) * fig.bbox.width
+    zeilen, zeile = [], ""
+    for wort in text.split(" "):
+        probe = (zeile + " " + wort) if zeile else wort
+        t = fig.text(0, 0, probe, **dict(stil, **kw))
+        breite = t.get_window_extent(renderer).width
+        t.remove()
+        if breite <= grenze or not zeile:
+            zeile = probe
+        else:
+            zeilen.append(zeile)
+            zeile = wort
+    zeilen.append(zeile)
+    fig.text(x, y, "\n".join(zeilen), **dict(stil, **kw))
+    return len(zeilen)
+
+
+def kopf(fig, titel, untertitel, notiz):
+    fig.text(0.05, 0.965, titel, fontsize=20, weight="bold", va="top")
+    fig.text(0.05, 0.928, untertitel, fontsize=11, va="top", color=GRAU)
+    fig.text(0.95, 0.965, "KORREKTUR", fontsize=10, weight="bold", va="top", ha="right", color=PAPIER,
+             bbox=dict(boxstyle="round,pad=0.4", fc=GOLD, ec="none"))
+    renderer = fig.canvas.get_renderer()
+    for breite in range(130, 60, -2):
+        t = fig.text(0.05, 0.022, textwrap.fill(notiz, breite, break_long_words=False, break_on_hyphens=False),
+                     fontsize=8.5, va="bottom")
+        if t.get_window_extent(renderer).x1 / fig.bbox.width <= 0.95:
+            return
+        t.remove()
+
+
+def kasten(fig, y1, marke, farbe, text):
+    """Kasten mit Überschrift und Fließtext; gibt die Unterkante zurück."""
+    y = y1 - 0.037
+    for teil in text.split("\n"):
+        y -= umbruch(fig, 0.07, y, teil, 0.93) * ZEILE
+    y0 = y - 0.008
+    fig.patches.append(Rectangle((0.05, y0), 0.9, y1 - y0, transform=fig.transFigure, fc=KARTE, ec=RAND, lw=.8))
+    fig.text(0.07, y1 - 0.013, marke, fontsize=8.5, weight="bold", color=PAPIER, va="top",
+             bbox=dict(boxstyle="round,pad=0.3", fc=farbe, ec="none"))
+    return y0
+
+
+def liste(fig, y, eintraege):
+    """Zeichnet die Einträge untereinander: links Kennung und Blatt, rechts früherer und korrigierter Stand."""
+    for kennung, blatt, urteil, vorher, jetzt in eintraege:
+        farbe = ROT if urteil == FEHLER else BLAU
+        fig.text(0.05, y, kennung, fontsize=10.5, weight="bold", va="top", color=farbe)
+        fig.text(0.05, y - 1.25 * ZEILE, blatt, fontsize=7.6, va="top", color=GRAU)
+        fig.text(0.05, y - 2.25 * ZEILE, urteil, fontsize=7.0, va="top", color=farbe)
+        yy = y
+        for marke, text, ton in (("Vorher:", vorher, GRAU), ("Jetzt:", jetzt, TINTE)):
+            fig.text(0.215, yy, marke, weight="bold", color=ton, **STIL)
+            yy -= umbruch(fig, 0.285, yy, text, 0.95, color=ton) * ZEILE
+        y = min(yy, y - 3.3 * ZEILE) - 0.0075
+        fig.add_artist(plt.Line2D([0.05, 0.95], [y + 0.0028, y + 0.0028], color=RAND, lw=.6))
+        y -= 0.0050
+    return y
+
+
+def korrekturblatt():
+    seiten = []
+    grundstock = [e for e in SEITE_1 if e[0][0] in "GS"]
+    experiment = [e for e in SEITE_1 if e[0][0] == "E"]
+    nachlese = [e for e in SEITE_1 if e[0][0] == "N"]
+    assert len(grundstock) + len(experiment) + len(nachlese) == len(SEITE_1)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = kasten(fig, 0.885, "ERGEBNIS DER GEGENPRÜFUNG", GRUEN,
+               "Der Prüfbericht vom 17.11.2026 (ChatGPT, anhand der vier PDFs) nennt 17 nummerierte Punkte und einen Hinweis zur "
+               "Aktualität. Alle 18 wurden hier nachgerechnet oder am Programm und an den Quellen nachgesehen: Der Bericht hat in jedem "
+               "dieser Punkte recht.\n"
+               "Drei Punkte sind eigene Fehler in Zahl oder Zeichnung (rot: G4, N2, Z5). Die übrigen sind Aussagen, die zu weit gefasst "
+               "oder zu ungenau beschriftet waren (blau). Kein Messwert der Versuche hat sich geändert.")
+    y -= 0.026
+    fig.text(0.05, y, "Grundstock", fontsize=10.5, weight="bold", va="top")
+    y = liste(fig, y - 0.030, grundstock)
+    y -= 0.016
+    fig.text(0.05, y, "Experiment 1", fontsize=10.5, weight="bold", va="top")
+    y = liste(fig, y - 0.030, experiment)
+    assert y > 0.06, f"Korrekturblatt 1 läuft unten über ({y:.3f})"
+    print(f"K1 Unterkante {y:.3f}")
+    kopf(fig, "Korrekturblatt 1", "Was der Prüfbericht vom 17.11.2026 fand und was geändert wurde",
+         "Kennung links = Nummer im Prüfbericht. Quellen zu Blatt 13: arxiv.org/abs/2608.31126 (Schranke 240) und "
+         "primegaps.axiommath.ai/bgp212.pdf (Schranke 212). Weiter auf Korrekturblatt 2.")
+    seiten.append(fig)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = 0.885
+    fig.text(0.05, y, "Nachlese", fontsize=10.5, weight="bold", va="top")
+    y = liste(fig, y - 0.030, nachlese)
+    y -= 0.016
+    fig.text(0.05, y, "Versuch 2: Zwillings-Schlagseite", fontsize=10.5, weight="bold", va="top")
+    y = liste(fig, y - 0.030, SEITE_2)
+    assert y > 0.06, f"Korrekturblatt 2 läuft unten über ({y:.3f})"
+    print(f"K2 Unterkante {y:.3f}")
+    kopf(fig, "Korrekturblatt 2", "Nachlese und Versuch 2",
+         "Rot = eigener Fehler in Zahl oder Zeichnung, blau = zu weit gefasst oder zu ungenau beschriftet. "
+         "Weiter auf Korrekturblatt 3: die neue Probe und was von außen noch ungeprüft ist.")
+    seiten.append(fig)
+
+    fig = plt.figure(figsize=A4_HOCH)
+    y = kasten(fig, 0.885, "WAS DIE NEUE PROBE AUF BLATT Z6 ERGIBT", BLAU,
+               "Der Prüfbericht hält fest, dass „10,3 Standardabweichungen“ nur so viel wert sind wie das Fehlermodell dahinter. "
+               "Dazu jetzt eine Probe an 12 Zählabschnitten, die sich nicht überlappen (Rechnung: Blatt Z6).\n"
+               "Größere Zwillingszahl: Der Zuwachs ist in 12 von 12 Abschnitten negativ (bei reinem Zufall um null: 1 Fall in 4.096). "
+               "Quadratsumme der Abweichungen von der Vorhersage: 11,8 bei 12 Abschnitten; gegen null wären es 386,3.\n"
+               "Über alle sechs Fälle von Blatt Z3: 42,8 bei 68 Werten. Die Fehlerangabe ist demnach eher zu groß als zu klein.\n"
+               "Kontrolle (kleinere Zwillingszahl, Soll null): 9 von 12 Zuwächsen negativ, die letzten 6 alle; zusammen 2,1 "
+               "Standardabweichungen unter null. Das bleibt als offener Punkt stehen (Blatt Z4, Punkt 4f).\n"
+               "Grenze: Geprüft ist damit die Fehlerangabe, nicht die Erklärung durch Quadratpartner.")
+    y = kasten(fig, y - 0.014, "WAS VON AUSSEN WEITER UNGEPRÜFT IST", ROT,
+               "a) Der Sieblauf über 10⁸ hinaus (Versuch 2) und die Zählungen bis 10¹¹ der Nachlese, darunter die 3.354 auf Blatt E7 "
+               "und die Wiederholungswerte auf Blatt E9.\n"
+               "b) Die Fehlerrechnung selbst: Entkopplung der Muster, Gewichte, Kovarianzen.\n"
+               "c) Die Neuheit der Formel. Drei Suchrunden fanden sie nicht; das belegt nichts.\n"
+               "Dem Prüfer lagen nur die PDFs vor. Sieb (quadratpartner.c), Auswertung, Gegencheck und die Ergebnisdatei liegen im "
+               "Repository; die rohen Zähldateien (mehrere Gigabyte) nicht, sie lassen sich mit dem Sieb neu erzeugen.")
+    y = kasten(fig, y - 0.014, "EINSTUFUNG", GRAU,
+               "Blätter Z1 bis Z6: Hypothese mit berichteter Messung, von außen erst teilweise nachvollzogen. "
+               "Die elementaren Ausschlüsse auf Blatt Z3 („für q > 3“) sind bewiesen. Kein Beweis der Vermutung, kein Urteil aus der Fachwelt.")
+    y = kasten(fig, y - 0.014, "WIE GEPRÜFT WURDE", GRUEN,
+               "Li(x): auf zwei Wegen gerechnet, über eine Reihe und über numerische Integration mit 25 Stellen; beide ergeben "
+               "9.628,7638 und 78.626,5040.\n"
+               "Blatt E8: Grenzwert für die Räder 5, 30, 60, 210 und 360 neu gerechnet; er stimmt mit der Tabelle des Prüfberichts überein.\n"
+               "Blatt E9: Paare mit Abstand 30, 60, 360 und 210 bis 10⁶ nachgezählt.\n"
+               "Blatt Z2: K(x) mit und ohne Untergrenze nachgezählt (7.900 und 7.904); blauen Endpunkt nachgerechnet: "
+               "−943,7 / (−3.950) = +0,239.\n"
+               "Blatt 13: beide Preprints an der Quelle nachgesehen.")
+    print(f"K3 Unterkante {y:.3f}")
+    kopf(fig, "Korrekturblatt 3", "Die neue Probe und der offene Rest",
+         "Alle Blätter dieser Gesamtausgabe tragen den Stand vom 17.11.2026. Frühere Einzel-PDFs sind damit überholt.")
+    seiten.append(fig)
+
+    with PdfPages(KORREKTUR) as pdf:
+        for nr, f in enumerate(seiten, 1):
+            f.savefig(os.path.join(AUS, "korrekturblatt", f"K{nr}_korrekturblatt.png"), dpi=200)
+            pdf.savefig(f)
+            plt.close(f)
+
+
+def main():
+    korrekturblatt()
+    aus = PdfWriter()
+    seite = 0
+    for titel, pfad, soll in TEILE + [("Korrekturblatt (K1 bis K3)", KORREKTUR, 3)]:
+        leser = PdfReader(pfad)
+        assert len(leser.pages) == soll, f"{pfad}: {len(leser.pages)} Seiten statt {soll}"
+        for blatt in leser.pages:
+            aus.add_page(blatt)
+        aus.add_outline_item(title=titel, page_number=seite)
+        seite += soll
+    aus.add_metadata({"/Title": "Primzahlen-Pinnwand – Gesamtausgabe (korrigiert am 17.11.2026)"})
+    with open(ZIEL, "wb") as f:
+        aus.write(f)
+    print(f"OK – {seite} Seiten in {os.path.relpath(ZIEL, HIER)}")
+
+
+if __name__ == "__main__":
+    main()

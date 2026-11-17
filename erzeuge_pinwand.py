@@ -333,7 +333,7 @@ karte(fig, "Sacks-Spirale",
 ablegen("07_sacks_spirale", fig)
 
 # ======================================================================
-# 08 Goldene Spirale mit Fibonacci-Quadraten
+# 08 Fibonacci-Spirale (Viertelkreise in Fibonacci-Quadraten)
 # ======================================================================
 FIB = [1, 1]
 while len(FIB) < 90:
@@ -439,13 +439,14 @@ for (r_, c), cell in tab.get_celld().items():
     if r_ and c == 2 and zeilen[r_-1][2]:
         cell.get_text().set_color(ROT)
 fp = [(i + 1, FIB[i]) for i in range(len(FIB)) if ist_prim_gross(FIB[i])]
-karte(fig, "Goldene Spirale und Fibonacci-Zahlen",
-      f"Quadrate mit Seitenlängen 1, 1, 2, 3, 5, 8, … · Verhältnis → φ = {phi:.9f}",
+karte(fig, "Fibonacci-Spirale und Fibonacci-Zahlen",
+      f"Viertelkreise in Quadraten mit Seitenlängen 1, 1, 2, 3, 5, 8, … · Verhältnis → φ = {phi:.9f}",
       "BEWIESEN + OFFEN",
       "Hervorgehoben: Fibonacci-Primzahlen. Bewiesen: Ist Fₙ prim (n > 4), dann ist n prim – denn Fₐ teilt Fₐ·ᵦ.\n"
       f"Die Umkehrung gilt nicht: F₁₉ = 4181 = 37·113. Offen: Gibt es unendlich viele Fibonacci-Primzahlen?\n"
-      f"Hier geprüft bis F₉₀: Indizes n = {', '.join(str(i) for i, _ in fp)}.")
-ablegen("08_goldene_spirale", fig)
+      f"Hier geprüft bis F₉₀: Indizes n = {', '.join(str(i) for i, _ in fp)}.\n"
+      "Die gezeichnete Kurve nähert die goldene (logarithmische) Spirale nur an: Sie besteht aus Kreisbögen.")
+ablegen("08_fibonacci_spirale", fig)
 
 # ======================================================================
 # 09 Wurzelschnecke (Spirale des Theodorus)
@@ -471,7 +472,7 @@ for k in range(1, 61):
 ax.set_xlim(-8.6, 8.6); ax.set_ylim(-8.6, 8.6)
 ax.set_aspect("equal"); ax.axis("off")
 karte(fig, "Wurzelschnecke",
-      "Spirale des Theodorus · Dreiecke mit Kathete 1 · Die n-te Hypotenuse hat die Länge √n",
+      "Spirale des Theodorus · Dreiecke mit Kathete 1 · Speichenlängen √1, √2, √3, …",
       "WERKZEUG",
       "Rot: Hypotenuse √p mit p prim. Gold: √n ganzzahlig (n Quadratzahl). Bewiesen: √p ist für jede Primzahl p irrational.\n"
       "Beweisidee: Aus √p = a/b (gekürzt) folgt a² = p·b², also p | a, dann p | b – Widerspruch zur Kürzung.")
@@ -528,20 +529,37 @@ erstes_neg = int(p4[np.argmax(diff < 0)]) if np.any(diff < 0) else None
 karte(fig, "Gleichverteilung – mit kleiner Schlagseite",
       "Links: Primzahlen < 10⁶ je 30er-Spalte (rote Linie = Durchschnitt). Rechts: Wettlauf mod 4.",
       "BEWIESEN + BEOBACHTUNG",
-      "Bewiesen (Dirichlet / Primzahlsatz in Restklassen): Auf lange Sicht bekommt jede der 8 Spalten 1/8 aller Primzahlen.\n"
-      f"Beobachtung (Tschebyschow-Schlagseite): Rest 3 mod 4 führt fast immer. Erste Führung von Rest 1 hier bei p = {erstes_neg}.\n"
+      "Bewiesen (Primzahlsatz in Restklassen, 1896): Auf lange Sicht bekommt jede der 8 Spalten 1/8 aller Primzahlen.\n"
+      f"Beobachtung (Tschebyschow-Schlagseite): Rest 3 mod 4 führt meistens, aber nicht immer. Erste Führung von Rest 1 bei p = {erstes_neg}.\n"
+      "Unter zwei unbewiesenen Annahmen führt Rest 3 in 99,59 % aller x, wenn man logarithmisch misst (Rubinstein, Sarnak 1994).\n"
       "Achtung: Die y-Achse links beginnt nicht bei 0 – die Unterschiede sind in Wahrheit klein (unter 1 %).")
 ablegen("11_restklassen_wettlauf", fig)
 
 # ======================================================================
 # 12 π(x) im Vergleich mit x/ln x und Li(x)
 # ======================================================================
+def ei(u):
+    # Integralexponentialfunktion Ei(u) = γ + ln u + Σ uᵏ/(k·k!) für u > 0 (alle Summanden positiv)
+    summe, glied, k = 0.0, 1.0, 0
+    while True:
+        k += 1
+        glied *= u / k
+        summe += glied / k
+        if glied / k < 1e-17 * summe:
+            return 0.5772156649015329 + math.log(u) + summe
+
+
 def li(x):
-    # Logarithmisches Integral Li(x) = ∫_2^x dt/ln t, numerisch (Simpson)
-    t = np.linspace(2, x, 4001)
-    f = 1 / np.log(t)
-    h = (x - 2) / 4000
-    return h / 3 * (f[0] + f[-1] + 4 * f[1:-1:2].sum() + 2 * f[2:-1:2].sum())
+    # Logarithmisches Integral Li(x) = ∫_2^x dt/ln t = Ei(ln x) − Ei(ln 2)
+    return ei(math.log(x)) - ei(math.log(2))
+
+
+# Gegencheck gegen die bekannten Werte (bis zur Korrektur vom 17.11.2026 stand hier eine Simpson-Regel mit 4000 gleich breiten
+# Streifen; sie war bei 10^5 um 6 und bei 10^6 um 93 zu groß, weil 1/ln t nahe t = 2 zu grob abgetastet wurde)
+for _x, _soll in ((10, 5.120436), (10 ** 3, 176.564494), (10 ** 5, 9628.763837), (10 ** 6, 78626.503996)):
+    assert abs(li(_x) - _soll) < 1e-5, f"Li({_x}) = {li(_x)}, erwartet {_soll}"
+_t = np.linspace(2, 10 ** 4, 2_000_001)                  # unabhängige Probe: Trapezregel mit 2 Millionen Streifen
+assert abs(float(((1 / np.log(_t[1:]) + 1 / np.log(_t[:-1])) / 2 * np.diff(_t)).sum()) - li(10 ** 4)) < 1e-3
 
 
 xs = np.unique(np.logspace(1, 6, 300).astype(int))
@@ -560,8 +578,11 @@ for e in range(1, 7):
     x = 10 ** e
     pv = int(np.searchsorted(PRIMZAHLEN, x, side="right"))
     PI_ZEILEN.append([f"10^{e}", pv, round(x / math.log(x), 1), round(li(x), 1), round(pv / (x / math.log(x)), 4)])
-tab = axt.table(cellText=[[a, f"{b:,}".replace(",", "."), f"{c:,.0f}".replace(",", "."), f"{d:,.0f}".replace(",", "."), f"{e_:.4f}"]
-                          for a, b, c, d, e_ in PI_ZEILEN],
+# ganzzahlig gerundet wird aus dem ungerundeten Wert (78.626,504 → 78.627), nicht aus dem schon gerundeten 78.626,5
+LI_GANZ = [math.floor(li(10 ** e) + 0.5) for e in range(1, 7)]
+assert LI_GANZ[4:] == [9629, 78627]
+tab = axt.table(cellText=[[a, f"{b:,}".replace(",", "."), f"{c:,.0f}".replace(",", "."), f"{LI_GANZ[i]:,}".replace(",", "."), f"{e_:.4f}"]
+                          for i, (a, b, c, d, e_) in enumerate(PI_ZEILEN)],
                 colLabels=["x", "π(x)", "x/ln x", "Li(x)", "π(x)·ln x / x"], loc="center", cellLoc="center")
 tab.auto_set_font_size(False); tab.set_fontsize(9.5); tab.scale(1, 1.8)
 for (r_, c), cell in tab.get_celld().items():
@@ -570,7 +591,8 @@ karte(fig, "Wie viele Primzahlen gibt es bis x?",
       "π(x) gezählt, verglichen mit zwei Näherungen",
       "BEWIESEN",
       "Primzahlsatz (bewiesen 1896, Hadamard und de la Vallée Poussin): π(x)·ln x / x → 1. Die letzte Spalte nähert sich 1 – langsam.\n"
-      "Li(x) = ∫₂ˣ dt/ln t (hier ab 2) ist deutlich genauer. Wie gut genau, hängt an der Riemannschen Vermutung (offen).")
+      "Li(x) = ∫₂ˣ dt/ln t (hier ab 2) ist deutlich genauer. Wie gut genau, hängt an der Riemannschen Vermutung (offen).\n"
+      "Korrigiert am 17.11.2026: Li(10⁵) = 9.629 (vorher 9.635) und Li(10⁶) = 78.627 (vorher 78.719).")
 ablegen("12_primzahlfunktion", fig)
 
 # ======================================================================
@@ -595,9 +617,9 @@ karte(fig, "Zwillingsprimzahlen",
       f"{len(zw):,} Paare unter 10⁶".replace(",", "."),
       "OFFEN",
       "Zwillingsprimzahlvermutung: Es gibt unendlich viele Paare (p, p+2). Unbewiesen.\n"
-      "Bewiesen (Zhang 2013, Maynard, Polymath8b): Unendlich oft liegen zwei aufeinanderfolgende Primzahlen höchstens 246 auseinander.\n"
-      "Neu (Preprint J. Stadlmann, Aug. 2026, noch ohne Begutachtung): Schranke 240.  "
-      "Im 30er-Raster gibt es nur 3 mögliche Spaltenpaare für Zwillinge: (11,13), (17,19), (29,1) – siehe Zählung oben.")
+      "Bewiesen (Zhang 2013, Maynard, Polymath8b): Unendlich oft liegen zwei Nachbar-Primzahlen höchstens 246 auseinander.\n"
+      "Preprints ohne Begutachtung (Stand 17.11.2026): Schranke 240 (Stadlmann, 31.8.2026) und 212 (Charton u. a., 3.9.2026).\n"
+      "Im 30er-Raster gibt es für p > 5 nur 3 mögliche Spaltenpaare: (11,13), (17,19), (29,1). Ausnahmen: (3, 5) und (5, 7).")
 ablegen("13_zwillingsprimzahlen", fig)
 
 # ======================================================================

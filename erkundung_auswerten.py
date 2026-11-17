@@ -316,7 +316,7 @@ ax2.spines[["top", "right"]].set_visible(False)
 ende = STELLE[X_MAX]
 kopf(fig, "Sechs Strahlen", "Wohin fallen die Quadrate der Primzahlen auf dem Gradkreis?", "BEWIESEN + BEOBACHTUNG",
      "Oben: Grau = jede Primzahl p von 7 bis 3000 beim Winkel p mod 360. Rot = ihr Quadrat beim Winkel p² mod 360.\n"
-     "Bewiesen: Alle Quadrate liegen auf sechs Strahlen, die Abstände wechseln zwischen 48° und 72°.\n"
+     "Bewiesen: Für jede Primzahl p > 5 liegt p² auf einem von sechs Strahlen im Abstand 48° oder 72° (nicht für 2, 3, 5).\n"
      f"Unten (Beobachtung bis {hoch10(X_MAX)}): Eine Quadratspalte trägt im Schnitt {komma(-RENNEN[ende], 0)} Primzahlen weniger als eine übrige Spalte.\n"
      f"Die Faustregel „jedes Primzahlquadrat kostet seine Spalte eine halbe Primzahl“ sagt {komma(-FAUSTREGEL[ende], 0)} voraus.")
 BLAETTER.append(("E7_sechs_strahlen", fig))
@@ -397,9 +397,15 @@ korr_klein, korr_gross, korr = korrelation(klein), korrelation(~klein), korrelat
 axt = fig.add_axes([0.685, 0.13, 0.285, 0.725])
 axt.axis("off")
 zeilen = []
+# Bis zur Korrektur vom 17.11.2026 stand in der Spalte "Vorhersage" der Mittelwert der Rechnung mit den bis 10^11
+# tatsächlich vorhandenen Primzahlquadraten (30er-Rad: 0,191 bei 134,7°), ohne dass das Blatt das sagte.
+# Jetzt steht dort der Grenzwert, der sich von Hand nachrechnen lässt (30er-Rad: 0,193 bei 136,2°).
+assert abs(abs(SP[30]["grenzwert"]) - 0.193484) < 1e-6 and abs(math.degrees(cmath.phase(SP[30]["grenzwert"])) - 136.245) < 1e-3
+assert abs(SP[360]["grenzwert"]) < 1e-12 and abs(abs(SP[60]["grenzwert"]) - GOLDEN / 4) < 1e-12
+ABSTAND_ENDLICH = max(abs(SP[w]["vorhergesagt"] - SP[w]["grenzwert"]) for w in (5, 30, 60, 210, 360))
 for w in (5, 30, 60, 210, 360):
-    g, v = SP[w]["gemessen"], SP[w]["vorhergesagt"]
-    zeilen.append([str(w), f"{komma(abs(v))} bei {math.degrees(cmath.phase(v)) % 360:.0f}°" if abs(v) > 0.02 else "0",
+    g, v = SP[w]["gemessen"], SP[w]["grenzwert"]
+    zeilen.append([str(w), f"{komma(abs(v))} bei {math.degrees(cmath.phase(v)) % 360:.0f}°" if abs(v) > 1e-9 else "0 (exakt)",
                    f"{komma(abs(g))} bei {math.degrees(cmath.phase(g)) % 360:.0f}°", komma(SP[w]["streuung"])])
 tab = axt.table(cellText=zeilen, colLabels=["Rad", "Vorhersage", "Messung", "Streuung"], loc="upper center",
                 cellLoc="center", colWidths=[.13, .325, .325, .22])
@@ -416,7 +422,11 @@ axt.text(0, 0.64,
          "zusammen und zieht den gleichmäßigen\n"
          "Anteil ab, bleibt ein kleiner Rest. Er ist\n"
          "durch π(√x) geteilt und über alle Zählstände\n"
-         f"von 10⁶ bis {hoch10(X_MAX)} gemittelt.\n\n"
+         f"von 10⁶ bis {hoch10(X_MAX)} gemittelt ({int(AB.sum())} Stück,\n"
+         "gleichmäßig in log x verteilt).\n\n"
+         "Vorhersage = Grenzwert der Rechnung. Mit\n"
+         "den Primzahlquadraten, die es bis hierher\n"
+         f"gibt, weicht sie um höchstens {komma(ABSTAND_ENDLICH, 3)} ab.\n\n"
          "Goldene Zahlen in der Vorhersage:\n"
          "5er-Rad √5/8 = 0,28 · 60er-Rad φ/4 = 0,40\n\n"
          "Gegencheck, ehrlich gelesen:\n"
@@ -429,8 +439,8 @@ kopf(fig, "Der goldene Schnitt im Primzahlrad", "Wohin zieht es den Schwerpunkt 
      "BEOBACHTUNG",
      "Oben: Gold = Richtungen der Quadratspalten, Rot = ihre Summe. Zwei Pfeile im Abstand 72° ergeben einen Pfeil der Länge φ = 1,618…, im Abstand 216° einen der Länge 1/φ.\n"
      "Quadratspalten tragen etwas weniger Primzahlen. Das drückt den Schwerpunkt vom roten Pfeil weg: im 60er-Rad um φ/4 · π(√x) in Richtung 150°.\n"
-     "Im 360er-Rad heben sich die sechs Richtungen auf; vorhergesagt ist „kein Zug“. In diesen Daten ist das nicht zu erkennen (Streuung zu groß).\n"
-     "Einordnung: Folgerung aus der bekannten Tschebyschow-Schlagseite (Rubinstein–Sarnak 1994, unter unbewiesenen Annahmen). Kein neuer Satz.")
+     "Im 360er-Rad heben sich die sechs Richtungen genau auf: Der vorhergesagte Zug ist im Mittel null. Die Schwankung bleibt und überdeckt hier alles.\n"
+     "Einordnung: Folgerung aus der bekannten Tschebyschow-Schlagseite (Rubinstein–Sarnak 1994; dort unter zwei unbewiesenen Annahmen). Kein neuer Satz.")
 BLAETTER.append(("E8_schwerpunkt_goldener_schnitt", fig))
 
 # ---------- E9: Laborprotokoll ----------
@@ -447,12 +457,12 @@ def winkel(z):
 kasten(fig, 0.725, 0.885, "1  ZEILENNACHBARN  ·  passt zur Vermutung", BLAU)
 fig.text(0.07, 0.848,
          "Frage: Wie oft stehen im Raster zwei Primzahlen direkt untereinander, also n und n + Spaltenzahl?\n"
-         "Vorhersage (Hardy–Littlewood 1923, unbewiesen): 30, 60 und 360 liefern gleich viele Paare, nämlich 8/3-mal\n"
-         "so viele wie es Zwillingspaare gibt; 210 liefert 16/5-mal so viele.\n"
+         "Vorhersage (Hardy–Littlewood 1923, unbewiesen): Auf lange Sicht haben 30, 60 und 360 dasselbe Verhältnis\n"
+         "zu den Zwillingspaaren, nämlich 8/3; bei 210 ist es 16/5. Die Anzahlen selbst sind verschieden.\n"
          f"Ergebnis bis {hoch10(X_MAX)}: Verhältnis zu den {de(zw_end)} Zwillingspaaren = "
          f"{komma(nb[30], 4)} (30), {komma(nb[60], 4)} (60),\n"
          f"{komma(nb[360], 4)} (360) und {komma(nb[210], 4)} (210). Vorhergesagt: {komma(8 / 3, 4)} und {komma(16 / 5, 4)}.\n"
-         "Für die Wand: ein zweites „Das bleibt gleich“ – auch die Nachbarschaften hängen nur an den Primfaktoren.",
+         "Für die Wand: ein zweites „Das bleibt gleich“ – diesmal nur im Grenzwert und nur für das Verhältnis.",
          fontsize=8.9, va="top", linespacing=1.55)
 kasten(fig, 0.52, 0.715, "2  SCHWERPUNKT  ·  Folgerung aus Bekanntem, siehe Blatt E8", BLAU)
 g60, g5, g360 = SP[60], SP[5], SP[360]
@@ -468,7 +478,7 @@ fig.text(0.07, 0.678,
          f"Mittel um {komma(-MUSTER.mean())} · π(√x); erwartet ist 0,50. Spanne der 31 Muster: {komma(-MUSTER.max())} bis {komma(-MUSTER.min())}.\n"
          f"Offen: Im 360er-Rad ist „kein Zug“ vorhergesagt; gemessen sind {komma(abs(g360['gemessen']))} bei Streuung {komma(g360['streuung'])}.",
          fontsize=8.9, va="top", linespacing=1.55)
-kasten(fig, 0.335, 0.51, "3  ZWILLINGSWETTLAUF  ·  eigene Vermutung, nicht bestätigt", ROT)
+kasten(fig, 0.335, 0.51, "3  ZWILLINGSWETTLAUF  ·  eigene Vermutung, hier nicht entscheidbar (weiter: Blätter Z1 bis Z6)", ROT)
 m4, m17, m29, m360 = ZWT["mod4"], ZWT["mod30_17"], ZWT["mod30_29"], ZWT["mod360"]
 fig.text(0.07, 0.473,
          "Vermutung: Ein Zwillingspaar (p, p+2) hat einen „Quadratpartner“, wenn p+2 das Quadrat einer Primzahl sein\n"

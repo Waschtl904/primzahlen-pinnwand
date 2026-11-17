@@ -22,7 +22,7 @@ Ergebnis liegt in `ausgabe/`: 15 A4-Blätter als PNG (200 dpi), ein Sammel-PDF u
 | 05 | Lückenhäufigkeit und Rekordlücken < 10⁶ | Beobachtung |
 | 06 | Ulam-Spirale | Beobachtung |
 | 07 | Sacks-Spirale | Beobachtung |
-| 08 | Goldene Spirale, Fibonacci-Primzahlen | bewiesen + offen |
+| 08 | Fibonacci-Spirale (Näherung der goldenen Spirale), Fibonacci-Primzahlen | bewiesen + offen |
 | 09 | Wurzelschnecke (Theodorus) | Werkzeug |
 | 10 | Primzahlrad mod 30 | bewiesen |
 | 11 | Restklassen mod 30, Wettlauf mod 4 | bewiesen + Beobachtung |
@@ -110,16 +110,20 @@ Gegenchecks:
 - Schwerpunkt-Vorhersage gegen Messung für alle 46 Teiler von 2520
 - 31 reelle Charaktere mod 840: Mittel von Σχ(p)/π(√x) muss nahe −0,5 liegen
 
-## Versuch 2: Zwillings-Schlagseite (Blätter Z1 bis Z5)
+## Versuch 2: Zwillings-Schlagseite (Blätter Z1 bis Z6)
 
-Eigene Vermutung „Quadratpartner“, entstanden aus Erkundung 3 der Nachlese. Für Primzahlpaare (p, p+h) und ein
-Plus-Minus-Muster χ der Spalten (reeller Charakter mit geradem Führer) soll im Mittel über viele Muster gelten:
+Eigene Vermutung „Quadratpartner“, entstanden aus Erkundung 3 der Nachlese. Für Primzahlpaare (p, p+h) über 100 und ein
+Plus-Minus-Muster χ der Spalten aus der untersuchten Familie (reeller Charakter mit Führer 4m oder 8m, m Produkt verschiedener
+Primzahlen aus 5 … 83) soll im Mittel über viele Muster gelten:
 
-- Summe von χ(p+h) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² − h prim ist (q² − h ≤ x)
-- Summe von χ(p) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² + h prim ist (q² ≤ x)
+- Summe von χ(p+h) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² − h prim ist (100 < q² − h ≤ x)
+- Summe von χ(p) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² + h prim ist (100 < q² ≤ x)
+
+Für beliebige reelle Charaktere gilt das nicht: Der Charakter mod 3 gibt jedem Zwillingspaar über 3 ein Plus.
 
 Daraus folgt eine Gegenprobe, die schiefgehen kann: Bei Zwillingen (h = 2) darf nur die größere Zahl Schlagseite zeigen
-(q² + 2 ist durch 3 teilbar), bei Cousins (h = 4) nur die kleinere (q² − 4 = (q − 2)(q + 2)), bei Sechser-Paaren (h = 6) beide.
+(q² + 2 ist für q > 3 durch 3 teilbar), bei Cousins (h = 4) nur die kleinere (q² − 4 = (q − 2)(q + 2)), bei Sechser-Paaren (h = 6) beide.
+Die Ausnahmen (9, 11) und (5, 9) liegen unter 100 und werden nicht gezählt.
 
 Status: Zahlen bis 5·10¹¹ (Zwillinge) und 2·10¹¹ (Cousins, Sechser-Paare) passen zur Vermutung. Eine der beiden
 Null-Vorhersagen (Zwillinge, kleinere Zahl) liegt in der Hauptauswertung rund zwei Standardabweichungen unter null; eine zweite,
@@ -152,7 +156,12 @@ python3 quadratpartner_blaetter.py
 | Z2 | Der Test: gemessen gegen vorhergesagt, Tabelle, Übergangskurve | Beobachtung |
 | Z3 | Die Gegenprobe: Cousins und Sechser-Paare, sechs Vorhersagen | Beobachtung |
 | Z4 | Laborprotokoll 2: Zählweise, Ergebnis, Gegenchecks, offene Fragen | Labor |
-| Z5 | Einordnung und Quellen: was bekannt ist, was nicht gefunden wurde, nächste Schritte | Labor |
+| Z5 | Einordnung und Quellen: was bekannt ist, was nicht gefunden wurde, nächste Schritte, Stand der Prüfung von außen | Labor |
+| Z6 | Die Fehlerrechnung auf dem Prüfstand: 12 getrennte Zählabschnitte, alle sechs Fälle von Blatt Z3 | Labor |
+
+Die Fehlerangaben („Standardabweichungen“) beruhen auf einem Münzwurf-Modell. Blatt Z6 prüft sie an Zählabschnitten, die sich
+nicht überlappen: Bei der größeren Zwillingszahl ist der Zuwachs in 12 von 12 Abschnitten negativ; die Quadratsumme der
+Abweichungen von der Vorhersage ist 11,8 bei 12 Abschnitten (über alle sechs Fälle 42,8 bei 68 Werten).
 
 Hauptauswertung, vor dem Lauf festgelegt: Mittel über alle 6.222 Muster mit Führer bis 10⁶.
 
@@ -162,7 +171,7 @@ Gegenchecks im Skript:
 - π(x) an jeder Zehnerpotenz bis 10¹¹; Zahl der Zwillingspaare zusätzlich bei 2·10¹¹ und 5·10¹¹ (Tabelle von T. R. Nicely)
 - Cousins und Sechser-Paare bei 10⁶, 10⁷, 10⁸ gegen die bekannten Werte
 - Zwillingszahlen mod 4 an 7 Stellen gegen die veröffentlichte Tabelle in arXiv:2111.09053
-- Eichung: dieselbe Auswertung auf alle Primzahlen angewandt muss −π(√x)/2 ergeben (Tschebyschow-Schlagseite)
+- Eichung: dieselbe Auswertung auf alle Primzahlen über 100 angewandt muss −(π(√x) − 4)/2 ergeben (Tschebyschow-Schlagseite)
 - Die zwei Fälle ohne Quadratpartner (Zwillinge kleinere Zahl, Cousins größere Zahl) müssen null ergeben
 
 ## Erkundung: große Räder
@@ -174,3 +183,28 @@ python3 erkundung_grosse_raeder.py
 Prüft die Spur aus Blatt E8, ob der senkrechte Anteil des Schwerpunkts bei großen Spaltenzahlen systematisch negativ ist.
 Ergebnis über 698 Räder (3 bis 700 und 840 Spalten, gezählt bis 3·10⁸): nein. Die Abweichungen liegen symmetrisch um null.
 Tabelle: `ausgabe/erkundung/daten/grosse_raeder.csv`.
+
+## Gesamtausgabe und Korrekturen vom 17.11.2026
+
+```
+python3 gesamtausgabe.py
+```
+
+Benötigt zusätzlich pypdf. Hängt die vier Sammel-PDFs aneinander und setzt drei Seiten Korrekturblatt dahinter:
+`ausgabe/Primzahlen-Pinnwand_Gesamtausgabe.pdf` (33 Seiten; Grundstock quer, alle übrigen Blätter hoch).
+
+Anlass war ein Prüfbericht von außen (ChatGPT, anhand der PDFs) mit 17 nummerierten Punkten und einem Hinweis zur Aktualität.
+Alle Punkte wurden nachgerechnet und treffen zu. Das Korrekturblatt nennt zu jedem den früheren und den korrigierten Stand.
+Eigene Fehler in Zahl oder Zeichnung waren drei:
+
+| Blatt | vorher | jetzt |
+|---|---|---|
+| 12 | Li(10⁵) = 9.635, Li(10⁶) = 78.719 (Simpson-Regel mit 4.000 gleich breiten Streifen) | 9.629 und 78.627 (Reihe für Ei, Prüfwerte im Skript) |
+| E8 | Spalte „Vorhersage“ zeigte ohne Hinweis den Mittelwert bei endlichem x (30er-Rad: 0,19 bei 135°) | Grenzwert (0,19 bei 136°; genau 0,193484 bei 136,245°) |
+| Z2 | Kontrollkurve durch +K/2 geteilt, Messkurve durch −K/2; letzter Kontrollpunkt bei −0,24 | beide durch −K/2; Punkt bei +0,24 |
+
+Die übrigen Änderungen schränken Aussagen ein, die zu weit gefasst waren (Ausnahmen für kleine Primzahlen, Untergrenze in K(x),
+Geltungsbereich der Formel, „Überschlagsrechnung“ statt Herleitung, Fehlerangaben „im Münzwurf-Modell“). Messwerte haben sich
+nicht geändert. Blatt 08 heißt jetzt „Fibonacci-Spirale“ (`08_fibonacci_spirale.png`, vorher `08_goldene_spirale.png`).
+
+Von außen weiter ungeprüft: der Sieblauf über 10⁸ hinaus, die Zählungen der Nachlese bis 10¹¹ und die Fehlerrechnung selbst.
