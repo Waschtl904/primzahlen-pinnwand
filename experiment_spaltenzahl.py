@@ -18,6 +18,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+
+from zahlenformat import deutsche_achsen
 from matplotlib.colors import ListedColormap, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
@@ -182,8 +184,8 @@ ankreuzfeld(fig, 0.10, y - 0.068, "ja")
 ankreuzfeld(fig, 0.21, y - 0.068, "nein, weil")
 schreiblinie(fig, 0.37, 0.92, y - 0.068)
 y = 0.348
-fig.text(0.07, y, "4  Im 360er-Raster läuft eine Spur genau diagonal: ein Kästchen pro Zeile.\n"
-         "    Welche Primzahl gehört dazu – und warum gerade sie?", fontsize=10.5, va="top", linespacing=1.5)
+fig.text(0.07, y, "4  Blatt E4 färbt drei Spuren ein (7, 13, 19). Eine läuft genau diagonal: ein Kästchen pro Zeile.\n"
+         "    Welche der drei Primzahlen gehört dazu – und warum gerade sie?", fontsize=10.5, va="top", linespacing=1.5)
 schreiblinie(fig, 0.10, 0.92, y - 0.063)
 
 kasten(fig, 0.105, 0.25, "TEST")
@@ -326,7 +328,7 @@ legende = [("■ Primzahl", TINTE, 0.07)] + \
           [("blass = übrige Vielfache derselben Zahl", GRAU, 0.71)]
 for t, f, x in legende:
     fig.text(x, 0.118, t, color=f, fontsize=8.5, weight="bold")
-kopf(fig, "Raster mit 360 Spalten", "Zahlen 1 bis 36 000 · 360 = 2³·3²·5 · jedes Kästchen ist eine Zahl, 100 Zeilen",
+kopf(fig, "Raster mit 360 Spalten", "Zahlen 1 bis 36.000 · 360 = 2³·3²·5 · jedes Kästchen ist eine Zahl, 100 Zeilen",
      "BEOBACHTUNG",
      "Oben: Leere Spalten enthalten nur Zahlen, die durch 2, 3 oder 5 teilbar sind. Ist das Spaltenmuster in allen 12 Blöcken gleich?\n"
      "Unten: Jede Farbe bildet ein eigenes Gitter aus schrägen Linien. Folge einer Farbe von Zeile zu Zeile.\n"
@@ -358,7 +360,7 @@ ax.grid(color="#d9cfb6", lw=.5)
 ax.spines["polar"].set_color(RAND)
 kopf(fig, "Der Gradkreis", "Das 360er-Raster aufgerollt · Winkel = Rest bei Division durch 360, jede Zeile ein Ring",
      "BEOBACHTUNG",
-     "Schwarz = Primzahl (1 bis 36 000, innen die kleinen). Blauer Innenring = Winkel, die Primzahlen > 5 offenstehen.\n"
+     "Schwarz = Primzahl (1 bis 36.000, innen die kleinen). Blauer Innenring = Winkel, die Primzahlen > 5 offenstehen.\n"
      "Orange = Vielfache von 19 (blass: alle, kräftig: die Kandidaten). Aus den Diagonalen von Blatt E4 werden Spiralarme.\n"
      "Zähle die blauen Punkte zwischen 0° und 30°. Wie viele sind es auf dem ganzen Kreis?")
 BLAETTER.append(("E5_gradkreis_360", fig))
@@ -413,7 +415,8 @@ fig.text(0.07, 0.388,
          "     Gestrichen werden trotzdem überall dieselben Zahlen.\n"
          f"4  Die 19. Eine Zeile tiefer und ein Kästchen weiter heißt + 361, und 361 = 19·19.",
          fontsize=9.7, va="top", linespacing=1.7)
-fig.text(0.07, 0.272, "     Bei 30 Spalten leisten das die 29 (−1) und die 31 (+1), bei 60 Spalten die 59 und die 61.\n"
+fig.text(0.07, 0.278, "     Auch die 359 läuft im 360er-Raster diagonal, aber rückwärts (359 = 360 − 1); Blatt E4 färbt sie nicht ein.\n"
+         "     Bei 30 Spalten leisten das die 29 (−1) und die 31 (+1), bei 60 Spalten die 59 und die 61.\n"
          "     Kontrollzeile: Versatz 0 heißt senkrecht – 7 teilt 210, die Vielfachen von 7 füllen dort ganze Spalten.",
          fontsize=8.8, va="top", color=GRAU, linespacing=1.55)
 
@@ -425,7 +428,7 @@ fig.text(0.07, 0.173,
          "Erst ein neuer Primfaktor ändert ihn: 210 = 2·3·5·7 ergibt 4/15 · 6/7 = 8/35.",
          fontsize=9.3, va="top", linespacing=1.7)
 kopf(fig, "Auflösung zu Experiment 1", "Erst aufdecken, wenn die Vermutung auf Blatt E1 steht", "BEWIESEN",
-     "Die Zählungen gelten bis 1.000.000; der Beweis gilt für alle Zahlen. Die Trefferquote sinkt, je weiter man zählt.\n"
+     "Gezählt bis 1.000.000; der Beweis gilt für alle Zahlen. Die Trefferquote schwankt und geht auf lange Sicht gegen 0.\n"
      "Nächste Frage für die Wand: Was leistet das 360er-Raster, was das 30er-Raster nicht kann – außer schöner auszusehen?")
 BLAETTER.append(("E6_aufloesung", fig))
 
@@ -434,6 +437,7 @@ BLAETTER.append(("E6_aufloesung", fig))
 # ======================================================================
 with PdfPages(os.path.join(OUT, "Experiment-1_Spaltenzahl.pdf")) as pdf:
     for name, f in BLAETTER:
+        deutsche_achsen(f)
         f.savefig(os.path.join(OUT, "blaetter", f"{name}.png"), dpi=200)
         pdf.savefig(f)
         plt.close(f)

@@ -18,6 +18,8 @@ import matplotlib.ticker
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle, Arc, Polygon
 
+from zahlenformat import deutsche_achsen
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ausgabe")
 os.makedirs(os.path.join(OUT, "blaetter"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "daten"), exist_ok=True)
@@ -225,6 +227,7 @@ farb = [GOLD if g == max(luecken[:i + 1]) and (i == 0 or g > max(luecken[:i])) e
 ax.bar(range(1, 101), luecken, color=farb, width=.8)
 ax.set_xlabel("n  (Abstand zwischen der n-ten und der (n+1)-ten Primzahl)")
 ax.set_ylabel("Abstand")
+ax.set_yticks(range(0, 20, 2))                           # Abstände sind ganze Zahlen
 ax.set_xlim(0, 101)
 ax.spines[["top", "right"]].set_visible(False)
 for i, g in enumerate(luecken):
@@ -264,7 +267,7 @@ tab = axt.table(cellText=zeilen[1:], colLabels=zeilen[0], loc="upper center", ce
 tab.auto_set_font_size(False); tab.set_fontsize(8)
 for (r, c), cell in tab.get_celld().items():
     cell.set_facecolor(PAPIER if r else "#e8dcc0"); cell.set_edgecolor("#b9ad8e")
-axt.set_title("Rekordlücken unter 1 000 000", fontsize=11, loc="left")
+axt.set_title("Rekordlücken unter 1.000.000", fontsize=11, loc="left")
 karte(fig, "Wie oft kommt welche Lücke vor?",
       f"Alle {len(alle_luecken):,} Abstände zwischen Primzahlen unter 10⁶".replace(",", "."),
       "BEOBACHTUNG",
@@ -304,7 +307,7 @@ for (r, c), v in np.ndenumerate(k):
              color=ROT if IST_PRIM[v] else GRAU, weight="bold" if IST_PRIM[v] else "normal")
 axs.set_xlim(-.5, 6.5); axs.set_ylim(6.5, -.5)
 karte(fig, "Ulam-Spirale",
-      "Zahlen 1 bis 90 601 als quadratische Schnecke · Schwarz = Primzahl",
+      "Zahlen 1 bis 90.601 als quadratische Schnecke · Schwarz = Primzahl",
       "BEOBACHTUNG",
       "Rechts oben: der Anfang der Schnecke (1 in der Mitte). Sichtbar werden Diagonalen – das sind Werte quadratischer\n"
       "Polynome wie 4n²+bn+c. Manche dieser Polynome treffen viel öfter Primzahlen als andere. Teilweise erklärt, teils offen\n"
@@ -333,7 +336,7 @@ karte(fig, "Sacks-Spirale",
 ablegen("07_sacks_spirale", fig)
 
 # ======================================================================
-# 08 Goldene Spirale mit Fibonacci-Quadraten
+# 08 Fibonacci-Spirale (Viertelkreise in Fibonacci-Quadraten)
 # ======================================================================
 FIB = [1, 1]
 while len(FIB) < 90:
@@ -429,7 +432,7 @@ ax.set_aspect("equal"); ax.axis("off")
 axt = fig.add_axes([0.62, 0.13, 0.35, 0.75]); axt.axis("off")
 phi = (1 + 5 ** .5) / 2
 zeilen = [[str(i + 1), str(FIB[i]), ("prim" if ist_prim_gross(FIB[i]) else ""),
-           f"{FIB[i+1]/FIB[i]:.6f}"] for i in range(20)]
+           f"{FIB[i+1]/FIB[i]:.6f}".replace(".", ",")] for i in range(20)]
 tab = axt.table(cellText=zeilen, colLabels=["n", "Fₙ", "", "Fₙ₊₁/Fₙ"], loc="upper center", cellLoc="center",
                 colWidths=[.12, .25, .18, .33])
 tab.auto_set_font_size(False); tab.set_fontsize(8.5)
@@ -439,13 +442,14 @@ for (r_, c), cell in tab.get_celld().items():
     if r_ and c == 2 and zeilen[r_-1][2]:
         cell.get_text().set_color(ROT)
 fp = [(i + 1, FIB[i]) for i in range(len(FIB)) if ist_prim_gross(FIB[i])]
-karte(fig, "Goldene Spirale und Fibonacci-Zahlen",
-      f"Quadrate mit Seitenlängen 1, 1, 2, 3, 5, 8, … · Verhältnis → φ = {phi:.9f}",
+karte(fig, "Fibonacci-Spirale und Fibonacci-Zahlen",
+      f"Viertelkreise in Quadraten mit Seitenlängen 1, 1, 2, 3, 5, 8, … · Verhältnis → φ = {phi:.9f}".replace(".", ","),
       "BEWIESEN + OFFEN",
       "Hervorgehoben: Fibonacci-Primzahlen. Bewiesen: Ist Fₙ prim (n > 4), dann ist n prim – denn Fₐ teilt Fₐ·ᵦ.\n"
       f"Die Umkehrung gilt nicht: F₁₉ = 4181 = 37·113. Offen: Gibt es unendlich viele Fibonacci-Primzahlen?\n"
-      f"Hier geprüft bis F₉₀: Indizes n = {', '.join(str(i) for i, _ in fp)}.")
-ablegen("08_goldene_spirale", fig)
+      f"Hier geprüft bis F₉₀: Indizes n = {', '.join(str(i) for i, _ in fp)}.\n"
+      "Die gezeichnete Kurve nähert die goldene (logarithmische) Spirale nur an: Sie besteht aus Kreisbögen.")
+ablegen("08_fibonacci_spirale", fig)
 
 # ======================================================================
 # 09 Wurzelschnecke (Spirale des Theodorus)
@@ -471,7 +475,7 @@ for k in range(1, 61):
 ax.set_xlim(-8.6, 8.6); ax.set_ylim(-8.6, 8.6)
 ax.set_aspect("equal"); ax.axis("off")
 karte(fig, "Wurzelschnecke",
-      "Spirale des Theodorus · Dreiecke mit Kathete 1 · Die n-te Hypotenuse hat die Länge √n",
+      "Spirale des Theodorus · Dreiecke mit Kathete 1 · Speichenlängen √1, √2, √3, …",
       "WERKZEUG",
       "Rot: Hypotenuse √p mit p prim. Gold: √n ganzzahlig (n Quadratzahl). Bewiesen: √p ist für jede Primzahl p irrational.\n"
       "Beweisidee: Aus √p = a/b (gekürzt) folgt a² = p·b², also p | a, dann p | b – Widerspruch zur Kürzung.")
@@ -514,7 +518,8 @@ ax.set_ylim(min(rest_zaehl.values()) * 0.995, max(rest_zaehl.values()) * 1.004)
 ax.set_xlabel("Rest bei Division durch 30"); ax.set_ylabel("Anzahl Primzahlen < 10⁶")
 ax.spines[["top", "right"]].set_visible(False)
 for i, r_ in enumerate(ERLAUBT):
-    ax.text(i, rest_zaehl[r_], str(rest_zaehl[r_]), ha="center", va="bottom", fontsize=8)
+    ax.text(i, rest_zaehl[r_] + 0.4, f"{rest_zaehl[r_]:,}".replace(",", "."), ha="center", va="bottom", fontsize=8,
+            bbox=dict(fc=PAPIER, ec="none", pad=0.6))
 ax2 = fig.add_axes([0.56, 0.17, 0.40, 0.66])
 # Wettlauf Rest 1 vs. Rest 29 (quadratischer Rest vs. Nichtrest mod 6 ähnlich) -> nimm mod 4: 3 vs 1
 p4 = PRIMZAHLEN[PRIMZAHLEN > 2]
@@ -525,23 +530,41 @@ ax2.set_xscale("log")
 ax2.set_xlabel("x (logarithmisch)"); ax2.set_ylabel("#(p ≡ 3 mod 4) − #(p ≡ 1 mod 4)")
 ax2.spines[["top", "right"]].set_visible(False)
 erstes_neg = int(p4[np.argmax(diff < 0)]) if np.any(diff < 0) else None
+erstes_neg_text = f"{erstes_neg:,}".replace(",", ".")
 karte(fig, "Gleichverteilung – mit kleiner Schlagseite",
       "Links: Primzahlen < 10⁶ je 30er-Spalte (rote Linie = Durchschnitt). Rechts: Wettlauf mod 4.",
       "BEWIESEN + BEOBACHTUNG",
-      "Bewiesen (Dirichlet / Primzahlsatz in Restklassen): Auf lange Sicht bekommt jede der 8 Spalten 1/8 aller Primzahlen.\n"
-      f"Beobachtung (Tschebyschow-Schlagseite): Rest 3 mod 4 führt fast immer. Erste Führung von Rest 1 hier bei p = {erstes_neg}.\n"
+      "Bewiesen (Primzahlsatz in Restklassen, 1896): Auf lange Sicht bekommt jede der 8 Spalten 1/8 aller Primzahlen.\n"
+      f"Beobachtung (Tschebyschow-Schlagseite): Rest 3 mod 4 führt meistens, aber nicht immer. Erste Führung von Rest 1 bei p = {erstes_neg_text}.\n"
+      "Unter zwei unbewiesenen Annahmen führt Rest 3 in 99,59 % aller x, wenn man logarithmisch misst (Rubinstein, Sarnak 1994).\n"
       "Achtung: Die y-Achse links beginnt nicht bei 0 – die Unterschiede sind in Wahrheit klein (unter 1 %).")
 ablegen("11_restklassen_wettlauf", fig)
 
 # ======================================================================
 # 12 π(x) im Vergleich mit x/ln x und Li(x)
 # ======================================================================
+def ei(u):
+    # Integralexponentialfunktion Ei(u) = γ + ln u + Σ uᵏ/(k·k!) für u > 0 (alle Summanden positiv)
+    summe, glied, k = 0.0, 1.0, 0
+    while True:
+        k += 1
+        glied *= u / k
+        summe += glied / k
+        if glied / k < 1e-17 * summe:
+            return 0.5772156649015329 + math.log(u) + summe
+
+
 def li(x):
-    # Logarithmisches Integral Li(x) = ∫_2^x dt/ln t, numerisch (Simpson)
-    t = np.linspace(2, x, 4001)
-    f = 1 / np.log(t)
-    h = (x - 2) / 4000
-    return h / 3 * (f[0] + f[-1] + 4 * f[1:-1:2].sum() + 2 * f[2:-1:2].sum())
+    # Logarithmisches Integral Li(x) = ∫_2^x dt/ln t = Ei(ln x) − Ei(ln 2)
+    return ei(math.log(x)) - ei(math.log(2))
+
+
+# Gegencheck gegen die bekannten Werte (bis zur Korrektur vom 17.11.2026 stand hier eine Simpson-Regel mit 4000 gleich breiten
+# Streifen; sie war bei 10^5 um 6 und bei 10^6 um 93 zu groß, weil 1/ln t nahe t = 2 zu grob abgetastet wurde)
+for _x, _soll in ((10, 5.120436), (10 ** 3, 176.564494), (10 ** 5, 9628.763837), (10 ** 6, 78626.503996)):
+    assert abs(li(_x) - _soll) < 1e-5, f"Li({_x}) = {li(_x)}, erwartet {_soll}"
+_t = np.linspace(2, 10 ** 4, 2_000_001)                  # unabhängige Probe: Trapezregel mit 2 Millionen Streifen
+assert abs(float(((1 / np.log(_t[1:]) + 1 / np.log(_t[:-1])) / 2 * np.diff(_t)).sum()) - li(10 ** 4)) < 1e-3
 
 
 xs = np.unique(np.logspace(1, 6, 300).astype(int))
@@ -560,8 +583,11 @@ for e in range(1, 7):
     x = 10 ** e
     pv = int(np.searchsorted(PRIMZAHLEN, x, side="right"))
     PI_ZEILEN.append([f"10^{e}", pv, round(x / math.log(x), 1), round(li(x), 1), round(pv / (x / math.log(x)), 4)])
-tab = axt.table(cellText=[[a, f"{b:,}".replace(",", "."), f"{c:,.0f}".replace(",", "."), f"{d:,.0f}".replace(",", "."), f"{e_:.4f}"]
-                          for a, b, c, d, e_ in PI_ZEILEN],
+# ganzzahlig gerundet wird aus dem ungerundeten Wert (78.626,504 → 78.627), nicht aus dem schon gerundeten 78.626,5
+LI_GANZ = [math.floor(li(10 ** e) + 0.5) for e in range(1, 7)]
+assert LI_GANZ[4:] == [9629, 78627]
+tab = axt.table(cellText=[["10" + "⁰¹²³⁴⁵⁶⁷⁸⁹"[i + 1], f"{b:,}".replace(",", "."), f"{c:,.0f}".replace(",", "."), f"{LI_GANZ[i]:,}".replace(",", "."), f"{e_:.4f}".replace(".", ",")]
+                          for i, (a, b, c, d, e_) in enumerate(PI_ZEILEN)],
                 colLabels=["x", "π(x)", "x/ln x", "Li(x)", "π(x)·ln x / x"], loc="center", cellLoc="center")
 tab.auto_set_font_size(False); tab.set_fontsize(9.5); tab.scale(1, 1.8)
 for (r_, c), cell in tab.get_celld().items():
@@ -570,7 +596,8 @@ karte(fig, "Wie viele Primzahlen gibt es bis x?",
       "π(x) gezählt, verglichen mit zwei Näherungen",
       "BEWIESEN",
       "Primzahlsatz (bewiesen 1896, Hadamard und de la Vallée Poussin): π(x)·ln x / x → 1. Die letzte Spalte nähert sich 1 – langsam.\n"
-      "Li(x) = ∫₂ˣ dt/ln t (hier ab 2) ist deutlich genauer. Wie gut genau, hängt an der Riemannschen Vermutung (offen).")
+      "Li(x) = ∫₂ˣ dt/ln t (hier ab 2) ist deutlich genauer. Wie gut genau, hängt an der Riemannschen Vermutung (offen).\n"
+      "Korrigiert am 17.11.2026: Li(10⁵) = 9.629 (vorher 9.635) und Li(10⁶) = 78.627 (vorher 78.719).")
 ablegen("12_primzahlfunktion", fig)
 
 # ======================================================================
@@ -590,14 +617,14 @@ axt.text(0.0, 1.0, "Die ersten 40 Zwillingspaare", fontsize=11, weight="bold", v
 axt.text(0.0, 0.9, txt, fontsize=9.5, va="top", family="DejaVu Sans Mono", linespacing=1.8)
 mod30_zw = Counter(int(a % 30) for a in zw if a > 5)
 axt.text(0.0, 0.15, "Kleinerer Zwilling > 5 mod 30: " +
-         ", ".join(f"Rest {k}: {v}×" for k, v in sorted(mod30_zw.items())), fontsize=9, va="top", color=BLAU)
+         ", ".join(f"Rest {k}: {v:,}×".replace(",", ".") for k, v in sorted(mod30_zw.items())), fontsize=9, va="top", color=BLAU)
 karte(fig, "Zwillingsprimzahlen",
       f"{len(zw):,} Paare unter 10⁶".replace(",", "."),
       "OFFEN",
       "Zwillingsprimzahlvermutung: Es gibt unendlich viele Paare (p, p+2). Unbewiesen.\n"
-      "Bewiesen (Zhang 2013, Maynard, Polymath8b): Unendlich oft liegen zwei aufeinanderfolgende Primzahlen höchstens 246 auseinander.\n"
-      "Neu (Preprint J. Stadlmann, Aug. 2026, noch ohne Begutachtung): Schranke 240.  "
-      "Im 30er-Raster gibt es nur 3 mögliche Spaltenpaare für Zwillinge: (11,13), (17,19), (29,1) – siehe Zählung oben.")
+      "Bewiesen (Zhang 2013, Maynard, Polymath8b): Unendlich oft liegen zwei Nachbar-Primzahlen höchstens 246 auseinander.\n"
+      "Preprints ohne Begutachtung (Stand 17.11.2026): Schranke 240 (Stadlmann, 31.8.2026) und 212 (Charton u. a., 3.9.2026).\n"
+      "Im 30er-Raster gibt es für p > 5 nur 3 mögliche Spaltenpaare: (11,13), (17,19), (29,1). Ausnahmen: (3, 5) und (5, 7).")
 ablegen("13_zwillingsprimzahlen", fig)
 
 # ======================================================================
@@ -635,13 +662,13 @@ karten = [
     ("BEWIESEN", GRUEN, "Es gibt unendlich viele Primzahlen (Euklid)",
      "Angenommen, p₁, …, pₖ wären alle. Dann hat N = p₁·…·pₖ + 1\n"
      "einen Primteiler q. Kein pᵢ teilt N (Rest 1), also ist q neu.\n"
-     "Beispiel: 2·3·5·7·11·13 + 1 = 30031 = 59·509 – nicht prim,\n"
+     "Beispiel: 2·3·5·7·11·13 + 1 = 30.031 = 59·509 – nicht prim,\n"
      "aber seine Teiler 59 und 509 fehlen in der Liste."),
     ("BEWIESEN", GRUEN, "Beliebig lange Lücken",
      "Für N ≥ 2 ist N! + k durch k teilbar (2 ≤ k ≤ N) und größer als k.\n"
-     "Beispiel N = 10: 10! = 3 628 800.\n"
-     "3 628 802 bis 3 628 810 sind 9 zusammengesetzte Zahlen in Folge.\n"
-     f"(Gegencheck: kleinster Teiler von 3 628 801 ist {kleinster_teiler(3628801)}.)"),
+     "Beispiel N = 10: 10! = 3.628.800.\n"
+     "3.628.802 bis 3.628.810 sind 9 zusammengesetzte Zahlen in Folge.\n"
+     f"(Gegencheck: kleinster Teiler von 3.628.801 ist {kleinster_teiler(3628801)}.)"),
     ("BEWIESEN", GRUEN, "Jede Primzahl > 3 hat die Form 6k ± 1",
      "Reste mod 6: 0, 2, 4 → durch 2 teilbar; 3 → durch 3 teilbar.\n"
      "Es bleiben nur die Reste 1 und 5 (= −1). Das 30er-Raster ist\n"
@@ -649,21 +676,21 @@ karten = [
     ("WIDERLEGT", ROT, "„n² + n + 41 ist immer prim“",
      "Für n = 0 bis 39 stimmt es (Euler). Gegenbeispiel n = 40:\n"
      "40² + 40 + 41 = 1681 = 41². Muster sind Hinweise, keine Beweise."),
-    ("OFFEN", BLAU, "Unsere Wandfrage",
-     "Wenn wir von 30 auf 60 oder 210 Spalten wechseln (210 = 2·3·5·7):\n"
-     "Welche Muster ändern sich nur durch die Darstellung –\n"
-     "und welche Eigenschaften der Zahlen bleiben erhalten?\n"
-     "Status: offen · nächster Test: Raster mit 210 Spalten zeichnen."),
+    ("BEWIESEN", GRUEN, "Unsere Wandfrage – beantwortet in Experiment 1",
+     "Was ändert sich mit der Spaltenzahl? Der Anteil der hellen Spalten hängt nur\n"
+     "an den Primfaktoren: 30, 60 und 360 behalten 4 von 15 Zahlen, erst 210 = 2·3·5·7\n"
+     "behält 8 von 35. Die Teilerspuren laufen je nach Spaltenzahl anders: Die Spur der 7\n"
+     "rückt je Zeile um −2, +3 oder −3 Kästchen (30, 60, 360 Spalten). Beweis: Blatt E6."),
 ]
 y = 0.88
 for status, col, titel, text in karten:
-    fig.patches.append(Rectangle((0.05, y - 0.155), 0.9, 0.155, transform=fig.transFigure,
+    fig.patches.append(Rectangle((0.05, y - 0.150), 0.9, 0.150, transform=fig.transFigure,
                                  fc="#fbf7ec", ec="#b9ad8e", lw=.8))
     fig.text(0.07, y - 0.015, status, fontsize=8, weight="bold", color=PAPIER, va="top",
              bbox=dict(boxstyle="round,pad=0.3", fc=col, ec="none"))
     fig.text(0.22, y - 0.015, titel, fontsize=12, weight="bold", va="top")
     fig.text(0.07, y - 0.05, text, fontsize=9.5, va="top", linespacing=1.5)
-    y -= 0.172
+    y -= 0.168
 karte(fig, "Beweiskarten", "Zum Ausschneiden · Jede Karte trägt ihren Status", "WERKZEUG",
       "Statusfarben: Grün = bewiesen, Blau = offen / Beobachtung, Rot = widerlegt oder offene Vermutung, Grau = Werkzeug.")
 ablegen("15_beweiskarten", fig)
@@ -673,6 +700,7 @@ ablegen("15_beweiskarten", fig)
 # ======================================================================
 with PdfPages(os.path.join(OUT, "Primzahlen-Pinnwand_Grundstock.pdf")) as pdf:
     for name, f in BLAETTER:
+        deutsche_achsen(f)
         f.savefig(os.path.join(OUT, "blaetter", f"{name}.png"), dpi=200)
         pdf.savefig(f)
         plt.close(f)

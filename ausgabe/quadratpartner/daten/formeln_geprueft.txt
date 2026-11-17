@@ -1,0 +1,36 @@
+Protokoll von formeln_pruefen.py – jede Zeile ist eine bestandene Prüfung
+F1.1	π(10⁶) = 78.498
+F1.3	Li(10⁵) = 9.628,7638 und Li(10⁶) = 78.626,5040 auf zwei Wegen (Reihe, Integral)
+F1.4	Anteil heller Spalten: 4/15 für 30, 60, 360 und 8/35 für 210
+F1.5	Spurversatz: alle 20 Einträge der Tabelle auf Blatt E6
+F1.6	Trefferquote bis 10⁶: 78.495 Primzahlen unter 266.666 Kandidaten = 29,44 % für 30, 60 und 360
+F1.6	Zähler der Trefferquote: π(x) − ω(m) gilt genau dann, wenn x ≥ größter Primfaktor von m (geprüft für x < 60)
+F2.1	Primzahlquadrate mod 360: sechs Reste, Abstände 48° und 72°
+F2.3	Quadratspalten bis 10¹¹: Faustregel −(27.293 − 3)/12 = −2.274,2; gezählt −3.353,7
+F2.4	Schwerpunkt, Mittel über 201 Zählstände von 10⁶ bis 10¹¹, neu gerechnet = schwerpunkt.csv: 0,1966 bei 133,1° (30er-Rad), 0,4471 bei 145,6° (60er-Rad)
+F2.5	Schwerpunkt-Grenzwert: 0,279508/180°, 0,193484/136,245°, 0,404508/150°, 0,197449/48,365°, 360er-Rad exakt 0
+F2.6	Hardy–Littlewood-Faktoren 8/3 und 16/5; Paarzahlen bis 10⁶: 21.990, 21.830, 21.843, 26.178 bei 8.169 Zwillingen
+F2.6	Zeilennachbarn bis 10¹¹, geteilt durch 224.376.048 Zwillingspaare: 2,6665 (30), 2,6666 (60), 2,6666 (360), 3,1999 (210)
+F2.7	Wiederholung derselben 30er-Spalte: 3,57 % bis 10⁷, 5,15 % bis 10⁹, 6,27 % bis 10¹¹ (bei Gleichverteilung 12,5 %)
+F3.1	Musterfamilie: 6.222 Muster mit Führer bis 10⁶, weitere 36.432 bis 10⁸ (eigene Aufzählung = Liste)
+F3.2	Muster „Rest mod 4“: −526 (10⁸), −17.222 (10¹¹), +6.476 (5·10¹¹); Schwankung im Modell ±31.404
+F3.2	303 Muster × 2 Zeichensummen der Zwillinge bis 10⁸ mit eigenem Sieb nachgezählt: Zahl für Zahl gleich
+F3.3	K(x) für Zwillinge: 255, 649, 1.591, 4.076, 7.900; ohne Untergrenze 7.904
+F3.4	Einfaches Mittel der rohen Zeichensummen (erste Auswertung): −120,4 bei 10⁸ und −4.328,3 bei 5·10¹¹ (Kontrolle −936,8); zum Vergleich entkoppelt und gewichtet: −117,0 und −4.351,9
+F3.5	Gegenprobe bis 2·10¹¹: K = 0 / 5.416 (Zwillinge), 3.547 / 0 (Cousins), 2.553 / 4.090 (Sechser-Paare)
+F4.2	Mittel des Legendre-Symbols −(v/l)/(l − 2): für alle 21 Primzahlen und alle sechs Fälle durchgezählt
+F4.3	Nullmodell: 24 entkoppelte Muster (mod 8, 5, 7, 11) haben Mittel 0, Streuung 1 und sind paarweise unkorreliert
+F4.4	Gewicht a_S = Wert des entkoppelten Musters auf einem Primzahlquadrat
+F5.1	Schätzung, Fehler und Streuung an allen 34 Zählständen (Zwillinge, Cousins, Sechser-Paare; beide Zahlen): aus den Zeichensummen neu gerechnet = ergebnis.json
+F5.1	Zwillinge bis 5·10¹¹: −4.351,9 ± 421,8 bei Vorhersage −3.950 (10,3 σ im Modell); Kontrolle −943,7 ± 447,4
+F5.1	Blatt Z3: alle sechs Messwerte bei 2·10¹¹
+F5.1	Zweite Familie (36.432 Muster): −3.648 ± 176, Kontrolle 50 ± 190; 20,7 σ neben null, 1,7 σ neben der Vorhersage
+F5.1	Drei Teilfamilien nach dem Muster mod 8 (2.548, 1.837, 1.837 Muster): −4.783 ± 660, −4.218 ± 775, −3.891 ± 775
+F5.2	Fehlerangabe: N = 986.222.306 Paare, σ = 421,8, Messwert / σ = 10,3
+F5.3	Streuung der Muster um den Mittelwert, geteilt durch die Münzwurf-Varianz: 0,860 (10⁸) bis 0,746 (5·10¹¹)
+F5.4	Eichung: −28.336 ± 1.029 bei Vorhersage −(π(√x) − 4)/2 = −28.540 mit π(√x) = 57.084
+F5.5	Blatt Z2, letzter Punkt: Rot 1,102, Blau +0,239 (beide geteilt durch −K/2 = −3.950)
+F5.6	Blatt Z6: 12 von 12 Zuwächsen negativ; Quadratsummen 11,774 (gegen Vorhersage), 386,3 (gegen null), 8,996 (Kontrolle); alle sechs Fälle 42,8 bei 68 Werten
+F5.7	Führer-Teiler, einfaches Mittel (F3.4): Die Vorhersage −K/2 verschiebt sich um 0,575 (Hauptfamilie) und 0,840 (zweite Familie)
+F5.7	Führer-Teiler, gewichteter Messwert (F5.1): Verschiebung 0,570275 (Hauptfamilie) und 0,837477 (zweite Familie), direkt aus F4.3 und über die Formel
+F5.8	Vorzeichentest: 2⁻¹² = 1/4.096 – gilt nur für unabhängige Vorzeichen mit gleicher Wahrscheinlichkeit

@@ -23,8 +23,9 @@ Daraus folgt eine scharfe Gegenprobe, denn manche dieser Anzahlen sind null:
     h = 2: q^2 + 2 ist durch 3 teilbar        ->  nur die größere Zahl zeigt Schlagseite
     h = 4: q^2 - 4 = (q - 2)(q + 2)           ->  nur die kleinere Zahl zeigt Schlagseite
     h = 6: beides kommt vor                   ->  beide Zahlen zeigen Schlagseite
-Eichung:  Summe über alle Primzahlen p <= x von chi_d(p)  ->  -1/2 * pi(sqrt(x))
-          (Tschebyschow-Schlagseite, unter der verallgemeinerten Riemannschen Vermutung bekannt).
+Eichung:  Summe über alle Primzahlen 100 < p <= x von chi_d(p)  ->  -1/2 * (pi(sqrt(x)) - 4)
+          (Tschebyschow-Schlagseite, unter der verallgemeinerten Riemannschen Vermutung bekannt;
+          die 4 steht für die Quadrate von 2, 3, 5, 7, die unter 100 liegen).
 
 Statistik: Die größere Zahl eines Paares kann den Rest h mod l nicht belegen (dann wäre p durch l
 teilbar), die kleinere nicht den Rest -h. Deshalb sind die rohen Charaktersummen untereinander
@@ -222,6 +223,10 @@ gezaehlt = np.zeros(4, dtype=np.int64)                   # Primzahlen, Paare h =
 pruefung = []
 zw_geprueft = []                                         # Zählstände, an denen die Zahl der Zwillingspaare geprüft wurde
 alle_felder = True                                       # bleibt wahr, solange jede Datei alle 7 Felder enthält
+# Stand der Blätter: Cousins und Sechser-Paare sind bis 2·10^11 ausgewertet, Zwillinge bis zum letzten Zählstand.
+# Der Abschnitt darüber wurde zuerst mit einer früheren Fassung des Zählwerks gezählt, die nur Zwillinge und Primzahlen
+# sortierte. Die heutige Fassung zählt alle drei Abstände; ein höherer Wert hier wertet sie auch darüber aus.
+GEGENPROBE_BIS = 2 * 10 ** 11
 
 for lauf in laeufe:
     lo, hi = lauf[:2]
@@ -230,7 +235,7 @@ for lauf in laeufe:
     alle_felder = alle_felder and roh.shape[0] == 7 and len(lauf) == 6
     summe[:roh.shape[0]] += roh
     gezaehlt[:len(lauf) - 2] += lauf[2:]
-    aktiv = [h for h in ABSTAENDE if h == 2 or alle_felder]
+    aktiv = [h for h in ABSTAENDE if h == 2 or (alle_felder and hi <= GEGENPROBE_BIS)]
     if hi in BEKANNT_ZW:
         assert gezaehlt[1] == BEKANNT_ZW[hi], f"Zwillinge bis {hi}: {gezaehlt[1]}, bekannt {BEKANNT_ZW[hi]}"
         zw_geprueft.append(hi)

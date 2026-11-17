@@ -1,17 +1,106 @@
-# Primzahlen-Pinnwand – Grundstock
+# Primzahlen-Pinnwand – Gesamtpaket
 
 Thema der Wand: **Die Ordnung im Primzahlmuster – welche Struktur kommt vom Raster, und was verraten die Primzahlen selbst?**
 
-## Erzeugen
+Stand: 17.11.2026, nach drei Prüfrunden von außen und einer eigenen Durchsicht.
+
+Das Paket enthält alle Blätter, alle Programme, alle Formeln und die Daten, aus denen sich die gedruckten Zahlen nachrechnen lassen.
+Was es nicht enthält und nicht leistet, steht im Abschnitt „Grenzen“.
+
+## Inhalt
+
+| Datei oder Ordner | Zweck |
+|---|---|
+| `ausgabe/Primzahlen-Pinnwand_Gesamtausgabe.pdf` | alle 44 Seiten: 30 Blätter, 8 Formelblätter, 5 Korrekturblätter, 1 Paketblatt |
+| `FORMELN.md` | alle 32 Formeln (F1.1 bis F5.9) mit Status, Programm und Prüfung |
+| `formeln_pruefen.py` | rechnet die Formeln und die gedruckten Zahlen nach (35 Prüfungen, etwa 30 Sekunden) |
+| `formelblaetter.py` | erzeugt `FORMELN.md` und die Formelblätter aus derselben Liste |
+| `erzeuge_pinwand.py` | Grundstock, Blätter 01 bis 15 |
+| `experiment_spaltenzahl.py`, `entdeckungen_spaltenzahl.py` | Experiment 1, Blätter E1 bis E6, und die Nachuntersuchung |
+| `erkundung_rechnen.py`, `erkundung_auswerten.py`, `erkundung_grosse_raeder.py` | Nachlese, Blätter E7 bis E9 |
+| `gegencheck_nachlese.c` | zweites, eigenständiges Sieb bis 10¹¹ zu den Blättern E7 und E9 |
+| `quadratpartner.c` | Zählwerk (Sieb) von Versuch 2 |
+| `quadratpartner_auswerten.py` | Zeichensummen, Entkopplung, Gewichte, Messwert und Fehler von Versuch 2 |
+| `quadratpartner_gegencheck.py` | 1.344 Zeichensummen bis 10⁸ ohne das C-Programm nachgezählt |
+| `quadratpartner_export.py` | schreibt die Zeichensummen aller Muster und die Musterliste heraus |
+| `quadratpartner_blaetter.py` | Blätter Z1 bis Z6 |
+| `gesamtausgabe.py` | fügt alles zu einer PDF-Datei zusammen, zeichnet Korrekturblätter und Paketblatt |
+| `zahlenformat.py` | Dezimalkomma und Tausenderpunkt für alle Blätter |
+| `ausgabe/quadratpartner/daten/zeichensummen.npz` | rohe Zeichensummen aller 42.654 Muster an allen Zählständen |
+| `ausgabe/quadratpartner/daten/musterfamilie.csv` | Liste der 42.654 Muster (ψ, Primfaktoren, Führer, Kronecker-d) |
+| `ausgabe/quadratpartner/daten/ergebnis.json` | alle gedruckten Messwerte von Versuch 2 |
+| `ausgabe/quadratpartner/daten/formeln_geprueft.txt` | Protokoll des letzten Laufs von `formeln_pruefen.py` |
+| `ausgabe/erkundung/daten/zaehlung_bis_1e11.npz` | Zählung der Nachlese: Primzahlen je Rest mod 2520 an 321 Zählständen |
+
+Benötigt: Python 3 mit numpy, matplotlib, openpyxl und pypdf (`pip install -r requirements.txt`); für die beiden C-Programme gcc.
+Unter Windows heißt der Aufruf `python` statt `python3`.
+
+## Nachrechnen in drei Stufen
+
+### Stufe 1: Formeln und gedruckte Zahlen (30 Sekunden)
+
+```
+python3 formeln_pruefen.py
+```
+
+Braucht nur numpy und die beigelegten Daten. Jede der 35 Prüfungen trägt die Nummer ihrer Formel. Geprüft wird unter anderem:
+
+- Messwert, Fehler und Streuung von Versuch 2 an allen 34 Zählständen, aus den rohen Zeichensummen neu gerechnet. Die Entkopplung
+  läuft dabei auf einem zweiten Weg (Summe über Teilmengen statt Transformation). Verlangt ist Gleichheit mit `ergebnis.json` auf 10⁻⁹.
+- Die Musterfamilie neu aufgezählt (6.222 und 36.432 Muster), K(x) neu gezählt.
+- Das Münzwurf-Modell für die Primzahlen 5, 7, 11 und den Rest mod 8 vollständig durchgezählt: Die entkoppelten Muster haben
+  dort Mittel 0, Streuung 1 und sind paarweise unkorreliert.
+- 606 Zeichensummen der Zwillinge bis 10⁸ mit einem eigenen Sieb nachgezählt.
+- Li(x) auf zwei Wegen, Spurversatz, Quadratreste mod 360, Schwerpunkt-Grenzwerte, Hardy–Littlewood-Faktoren, Faustregel,
+  Wiederholungswerte.
+
+### Stufe 2: alle Blätter neu zeichnen (wenige Minuten)
 
 ```
 python3 erzeuge_pinwand.py
+python3 experiment_spaltenzahl.py
+python3 erkundung_auswerten.py
+python3 quadratpartner_blaetter.py
+python3 formeln_pruefen.py
+python3 formelblaetter.py
+python3 gesamtausgabe.py
 ```
 
-Benötigt: Python 3, numpy, matplotlib, openpyxl. Laufzeit ca. 15 s.
-Ergebnis liegt in `ausgabe/`: 15 A4-Blätter als PNG (200 dpi), ein Sammel-PDF und eine XLSX-Datei mit allen Tabellen.
+### Stufe 3: die Zählungen selbst (einige Stunden)
+
+```
+python3 erkundung_rechnen.py 1e11
+gcc -O2 -o gegencheck_nachlese gegencheck_nachlese.c -lm
+./gegencheck_nachlese 1e11 > gegencheck.txt
+gcc -O2 -o quadratpartner quadratpartner.c -lm
+mkdir -p rohdaten
+./quadratpartner rohdaten 0 1e7 2e7 5e7 1e8 2e8 5e8 1e9 2e9 5e9 1e10 2e10 5e10 1e11 2e11 5e11
+python3 quadratpartner_gegencheck.py
+python3 quadratpartner_auswerten.py
+python3 quadratpartner_export.py
+```
+
+- `erkundung_rechnen.py` zählt in Blöcken bis 10¹¹ (ca. 10 Minuten, unter 1 GB Arbeitsspeicher). Ohne Argument zählt es bis 10¹⁰.
+- `gegencheck_nachlese.c` braucht ca. 11 Minuten auf einem Kern.
+- `quadratpartner.c` siebt abschnittsweise und sortiert Primzahlen und Paare mit Abstand 2, 4, 6 in 4 · 2²¹ Fächer
+  (Rest mod 8 und Quadratrest ja/nein für die 21 Primzahlen 5 … 83). Rund 10 bis 15 Minuten je 10¹¹ auf einem Kern,
+  235 MB je Zählstand. Ein Lauf lässt sich fortsetzen: `./quadratpartner rohdaten 1e11 2e11` hängt den nächsten Zählstand an.
+- Der Ordner `rohdaten/` gehört nicht ins Repository (steht in `.gitignore`).
+- `quadratpartner_auswerten.py [ORDNER]` und `quadratpartner_export.py [ORDNER]` brauchen je ca. 5 Minuten und 2 GB Arbeitsspeicher.
+
+**Zum letzten Abschnitt.** Die Fächer von 2·10¹¹ bis 5·10¹¹ stammten zuerst aus einer früheren Fassung des Zählwerks, die nur
+Zwillinge und Primzahlen sortierte; sie liegt nicht im Repository. Deshalb enden Cousins und Sechser-Paare auf den Blättern bei
+2·10¹¹. Am 17.11.2026 wurde dieser Abschnitt mit der heutigen Fassung neu gezählt (2·10¹¹ bis 3,5·10¹¹ und 3,5·10¹¹ bis 5·10¹¹):
+
+- Alle 3 · 8.388.608 Fächer der Zwillinge und der Primzahlen stimmen mit der ersten Zählung überein.
+- Die Auswertung der neu gezählten Fächer ergibt dieselbe `ergebnis.json`, dieselben CSV-Tabellen und dieselbe `zeichensummen.npz`.
+
+Die Konstante `GEGENPROBE_BIS` in `quadratpartner_auswerten.py` und `quadratpartner_export.py` hält den Stand der Blätter fest:
+Cousins und Sechser-Paare sind bis 2·10¹¹ ausgewertet. Gezählt sind sie seit dem neuen Lauf bis 5·10¹¹; ausgewertet ist das noch nicht.
 
 ## Blätter
+
+### Grundstock
 
 | Nr | Blatt | Status |
 |---|---|---|
@@ -19,81 +108,58 @@ Ergebnis liegt in `ausgabe/`: 15 A4-Blätter als PNG (200 dpi), ein Sammel-PDF u
 | 02 | Teilerspuren 7, 11, 13, 17 | Beobachtung → erklärt |
 | 03 | Sieb des Eratosthenes | Werkzeug |
 | 04 | Primzahllücken (erste 101 Primzahlen) | Beobachtung |
-| 05 | Lückenhäufigkeit und Rekordlücken < 10⁶ | Beobachtung |
+| 05 | Lückenhäufigkeit und Rekordlücken unter 10⁶ | Beobachtung |
 | 06 | Ulam-Spirale | Beobachtung |
 | 07 | Sacks-Spirale | Beobachtung |
-| 08 | Goldene Spirale, Fibonacci-Primzahlen | bewiesen + offen |
+| 08 | Fibonacci-Spirale (Näherung der goldenen Spirale), Fibonacci-Primzahlen | bewiesen + offen |
 | 09 | Wurzelschnecke (Theodorus) | Werkzeug |
 | 10 | Primzahlrad mod 30 | bewiesen |
 | 11 | Restklassen mod 30, Wettlauf mod 4 | bewiesen + Beobachtung |
 | 12 | π(x), x/ln x, Li(x) | bewiesen |
 | 13 | Zwillingsprimzahlen | offen |
-| 14 | Goldbach-Komet bis 10 000 | offen |
+| 14 | Goldbach-Komet bis 10.000 | offen |
 | 15 | Beweiskarten zum Ausschneiden | Werkzeug |
 
-## Gegenchecks im Skript
+Gegenchecks in `erzeuge_pinwand.py` (das Skript bricht ab, wenn einer fehlschlägt):
 
-Das Skript bricht ab, wenn einer dieser Tests fehlschlägt:
-
-- Sieb gegen unabhängige Probedivision für 0–20 000
-- π(10⁵) = 9 592, π(10⁶) = 78 498
-- 8 169 Zwillingspaare unter 10⁶
-- größte Lücke unter 10⁶: 492 113 → 492 227 (114)
-- Faktorisierungen 2–5 000 multiplizieren zurück
-- Fibonacci-Primtest gegen Probedivision (F₁–F₄₀), F₈₃ prim
-- Ulam-Spirale enthält jede Zahl 1–90 601 genau einmal
-- 10!+2 … 10!+10 zusammengesetzt, n²+n+41 prim für n = 0…39, 1681 = 41²
+- Sieb gegen unabhängige Probedivision für 0 bis 20.000
+- π(10⁵) = 9.592, π(10⁶) = 78.498
+- 8.169 Zwillingspaare unter 10⁶
+- größte Lücke unter 10⁶: 492.113 → 492.227 (114)
+- Faktorisierungen 2 bis 5.000 multiplizieren zurück
+- Fibonacci-Primtest gegen Probedivision (F₁ bis F₄₀), F₈₃ prim
+- Ulam-Spirale enthält jede Zahl 1 bis 90.601 genau einmal
+- 10!+2 … 10!+10 zusammengesetzt, n²+n+41 prim für n = 0 … 39, 1681 = 41²
 - jede Primzahl > 5 hat einen der 8 Reste mod 30
+- Li(x) aus der Reihe gegen vier Prüfwerte und eine unabhängige Probe
 
-## Experiment 1: 30, 60 oder 360 Spalten?
-
-```
-python3 experiment_spaltenzahl.py
-```
-
-Dieselben Zahlen in Rastern mit 30, 60 und 360 Spalten. Ergebnis liegt in `ausgabe/experiment_spaltenzahl/`:
-6 A4-Blätter (PNG, 200 dpi), ein Sammel-PDF und 3 CSV-Tabellen. Laufzeit ca. 8 s.
-Das Raster mit 210 Spalten wird nicht gezeichnet; 210 steht nur als Kontrollzeile in der Auflösung.
+### Experiment 1: 30, 60 oder 360 Spalten?
 
 | Nr | Blatt | Status |
 |---|---|---|
 | E1 | Versuchskarte mit Feldern für die eigene Vermutung | Vermutung |
 | E2 | Raster mit 30 Spalten, Zahlen 1–720 | Beobachtung |
 | E3 | Raster mit 60 Spalten, Zahlen 1–720 | Beobachtung |
-| E4 | Raster mit 360 Spalten, Zahlen 1–36 000 | Beobachtung |
+| E4 | Raster mit 360 Spalten, Zahlen 1–36.000 | Beobachtung |
 | E5 | Gradkreis: das 360er-Raster aufgerollt | Beobachtung |
 | E6 | Auflösung mit Tabellen und Beweis | bewiesen |
 
 Blatt E6 enthält die Auflösung. Wer selbst vermuten will, füllt zuerst E1 aus.
+Das Raster mit 210 Spalten wird nicht gezeichnet; 210 steht nur als Kontrollzeile in der Auflösung.
 
-Gegenchecks im Skript:
+Gegenchecks in `experiment_spaltenzahl.py`:
 
-- kleinster Primfaktor gegen Probedivision für 2–36 000
+- kleinster Primfaktor gegen Probedivision für 2 bis 36.000
 - Anzahl heller Spalten: direktes Abzählen gegen die Eulersche Produktformel
 - Kandidaten bis 10⁶: direktes Abzählen gegen Einschluss-Ausschluss
 - jede Primzahl, die die Spaltenzahl nicht teilt, steht in einer hellen Spalte; keine helle Spalte bleibt leer
 - Kandidatenmengen für 30, 60 und 360 werden elementweise verglichen, ebenso gegen 210
-- Spurversatz: eine Zeile tiefer und d Spalten weiter ist wieder ein Vielfaches von p
+- Spurversatz: eine Zeile tiefer und s Spalten weiter ist wieder ein Vielfaches von p
 
-### Nachuntersuchung
+`entdeckungen_spaltenzahl.py` prüft bis 10⁸ drei Beobachtungen zum Experiment (Quadratspalten, Tschebyschow-Schlagseite,
+Spurversatz über die Nachbarn der Spaltenzahl). Laufzeit ca. 5 Sekunden, etwa 200 MB Arbeitsspeicher.
 
-```
-python3 entdeckungen_spaltenzahl.py
-```
-
-Prüft bis 10⁸ drei Beobachtungen zum Experiment (Quadratspalten, Tschebyschow-Schlagseite, Spurversatz über die
-Nachbarn der Spaltenzahl) und schreibt `ausgabe/experiment_spaltenzahl/daten/quadratspalten.csv`. Laufzeit ca. 5 s, braucht etwa 200 MB Arbeitsspeicher.
-
-## Nachlese zu Experiment 1: Blätter E7 bis E9
-
-```
-python3 erkundung_rechnen.py 1e11
-python3 erkundung_auswerten.py
-```
-
-`erkundung_rechnen.py` zählt in Blöcken bis 10¹¹ (ca. 10 Minuten, unter 1 GB Arbeitsspeicher) und speichert 321 Zwischenstände
-in `ausgabe/erkundung/daten/zaehlung_bis_1e11.npz`. Diese Datei liegt im Repository; die Auswertung läuft damit in wenigen Sekunden.
-Ohne Argument zählt das Skript bis 10¹⁰ (ca. 1 Minute).
+### Nachlese zu Experiment 1
 
 | Nr | Blatt | Status |
 |---|---|---|
@@ -109,42 +175,14 @@ Gegenchecks:
 - Zwillingszahlen mod 4 gegen die veröffentlichte Tabelle in arXiv:2111.09053 (10⁸, 10⁹, 10¹⁰)
 - Schwerpunkt-Vorhersage gegen Messung für alle 46 Teiler von 2520
 - 31 reelle Charaktere mod 840: Mittel von Σχ(p)/π(√x) muss nahe −0,5 liegen
+- `gegencheck_nachlese.c`: zweites Sieb bis 10¹¹, teilt keinen Code mit `erkundung_rechnen.py`; bestätigt die Zählwerte der
+  Blätter E7 und E9 (−3.353,7 je Quadratspalte; Verhältnisse 2,6665 / 2,6666 / 2,6666 / 3,1999; Zwillingswettläufe;
+  Wiederholung 3,57 % / 5,15 % / 6,27 %)
 
-## Versuch 2: Zwillings-Schlagseite (Blätter Z1 bis Z5)
+`erkundung_grosse_raeder.py` prüft die Spur aus Blatt E8, ob der senkrechte Anteil des Schwerpunkts bei großen Spaltenzahlen
+systematisch negativ ist. Ergebnis über 698 Räder (3 bis 700 und 840 Spalten, gezählt bis 3·10⁸): nein.
 
-Eigene Vermutung „Quadratpartner“, entstanden aus Erkundung 3 der Nachlese. Für Primzahlpaare (p, p+h) und ein
-Plus-Minus-Muster χ der Spalten (reeller Charakter mit geradem Führer) soll im Mittel über viele Muster gelten:
-
-- Summe von χ(p+h) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² − h prim ist (q² − h ≤ x)
-- Summe von χ(p) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q, für die q² + h prim ist (q² ≤ x)
-
-Daraus folgt eine Gegenprobe, die schiefgehen kann: Bei Zwillingen (h = 2) darf nur die größere Zahl Schlagseite zeigen
-(q² + 2 ist durch 3 teilbar), bei Cousins (h = 4) nur die kleinere (q² − 4 = (q − 2)(q + 2)), bei Sechser-Paaren (h = 6) beide.
-
-Status: Zahlen bis 5·10¹¹ (Zwillinge) und 2·10¹¹ (Cousins, Sechser-Paare) passen zur Vermutung. Eine der beiden
-Null-Vorhersagen (Zwillinge, kleinere Zahl) liegt in der Hauptauswertung rund zwei Standardabweichungen unter null; eine zweite,
-größere Musterfamilie zeigt das nicht (Blatt Z4, Punkt 4f). Es gibt keinen Beweis und kein Urteil aus der Fachwelt. Drei Suchrunden fanden keine Arbeit, die diese Formel für Paare (p, p+h) nennt; das ist kein Beleg
-für Neuheit. Der Grundgedanke, dass Primzahlquadrate Zählungen von Primzahlpaaren korrigieren, steht für Goldbach-Summen bei
-Granville (2007), doi.org/10.7169/facm/1229618748.
-
-```
-gcc -O2 -o quadratpartner quadratpartner.c -lm
-mkdir -p rohdaten
-./quadratpartner rohdaten 0 1e7 2e7 5e7 1e8 2e8 5e8 1e9 2e9 5e9 1e10 2e10 5e10 1e11
-python3 quadratpartner_gegencheck.py
-python3 quadratpartner_auswerten.py
-python3 quadratpartner_blaetter.py
-```
-
-- `quadratpartner.c` siebt abschnittsweise und sortiert Primzahlen und Paare mit Abstand 2, 4, 6 in 4 · 2²¹ Fächer
-  (Rest mod 8 und Quadratrest ja/nein für die 21 Primzahlen 5 … 83). Rund 15 Minuten je 10¹¹ auf einem Kern,
-  235 MB je Zählstand. Der Lauf lässt sich fortsetzen: `./quadratpartner rohdaten 1e11 2e11` hängt den nächsten Zählstand an.
-- Der Ordner `rohdaten/` gehört nicht ins Repository (steht in `.gitignore`).
-- `quadratpartner_auswerten.py [ORDNER]` berechnet mit einer Walsh-Hadamard-Transformation alle 3 · 2²¹ Zeichensummen je
-  Zählstand und schreibt `ausgabe/quadratpartner/daten/ergebnis.json` und CSV-Tabellen (ca. 5 Minuten, 2 GB Arbeitsspeicher).
-- `quadratpartner_gegencheck.py [ORDNER]` rechnet 1.344 Zeichensummen bis 10⁸ ein zweites Mal ohne das C-Programm nach
-  (eigenes Sieb, Kronecker-Symbol je Zahl) und verlangt Gleichheit Zahl für Zahl (ca. 1 Minute).
-- `quadratpartner_blaetter.py` zeichnet die Blätter aus `ergebnis.json` (wenige Sekunden).
+### Versuch 2: Zwillings-Schlagseite
 
 | Nr | Blatt | Status |
 |---|---|---|
@@ -152,25 +190,147 @@ python3 quadratpartner_blaetter.py
 | Z2 | Der Test: gemessen gegen vorhergesagt, Tabelle, Übergangskurve | Beobachtung |
 | Z3 | Die Gegenprobe: Cousins und Sechser-Paare, sechs Vorhersagen | Beobachtung |
 | Z4 | Laborprotokoll 2: Zählweise, Ergebnis, Gegenchecks, offene Fragen | Labor |
-| Z5 | Einordnung und Quellen: was bekannt ist, was nicht gefunden wurde, nächste Schritte | Labor |
+| Z5 | Einordnung und Quellen | Labor |
+| Z6 | Die Fehlerrechnung auf dem Prüfstand: 12 getrennte Zählabschnitte | Labor |
 
-Hauptauswertung, vor dem Lauf festgelegt: Mittel über alle 6.222 Muster mit Führer bis 10⁶.
+## Versuch 2 im Einzelnen
 
-Gegenchecks im Skript:
+Eigene Vermutung „Quadratpartner“, entstanden aus Erkundung 3 der Nachlese. Für Primzahlpaare (p, p+h) über 100 und ein
+Plus-Minus-Muster χ aus der untersuchten Familie (reeller Charakter mit Führer 4m oder 8m, m Produkt verschiedener
+Primzahlen aus 5 … 83) soll im Mittel über viele Muster gelten:
+
+- Summe von χ(p+h) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q ≥ 11, für die q² − h prim ist (q² − h ≤ x)
+- Summe von χ(p) über alle Paare bis x ≈ −½ · Anzahl der Primzahlen q ≥ 11, für die q² + h prim ist (q² ≤ x)
+
+Die genauen Definitionen stehen in `FORMELN.md` (F3.1 bis F3.4). Für beliebige reelle Charaktere gilt das nicht: Der Charakter
+mod 3 gibt der größeren Zahl jedes Zwillingspaares über 3 ein Plus.
+
+Daraus folgt eine Gegenprobe, die schiefgehen kann: Bei Zwillingen (h = 2) darf nur die größere Zahl Schlagseite zeigen
+(q² + 2 ist für q > 3 durch 3 teilbar), bei Cousins (h = 4) nur die kleinere (q² − 4 = (q − 2)(q + 2)), bei Sechser-Paaren
+(h = 6) beide. Die Ausnahmen (9, 11) und (5, 9) liegen unter 100 und werden nicht gezählt.
+
+### Ergebnis
+
+Hauptfamilie: 6.222 Muster mit Führer bis 10⁶. Fehlerangaben sind Standardabweichungen im Münzwurf-Modell (F4.1, F5.2).
+
+| Paare | Zahl | gezählt bis | Vorhersage | gemessen |
+|---|---|---|---|---|
+| Zwillinge | größere | 5·10¹¹ | −3.950 | −4.351,9 ± 421,8 |
+| Zwillinge | kleinere | 5·10¹¹ | 0 | −943,7 ± 447,4 |
+| Zwillinge | größere | 2·10¹¹ | −2.708 | −2.828,4 ± 276,6 |
+| Zwillinge | kleinere | 2·10¹¹ | 0 | −654,5 ± 293,4 |
+| Cousins | kleinere | 2·10¹¹ | −1.773,5 | −2.065,8 ± 240,4 |
+| Cousins | größere | 2·10¹¹ | 0 | 5,5 ± 190,4 |
+| Sechser-Paare | kleinere | 2·10¹¹ | −1.276,5 | −1.414,8 ± 307,7 |
+| Sechser-Paare | größere | 2·10¹¹ | −2.045 | −1.958,1 ± 349,7 |
+
+- Zweite Familie (36.432 Muster, Führer über 10⁶ bis 10⁸, nicht vorab festgelegt), Zwillinge bis 5·10¹¹: −3.648 ± 176, das sind
+  20,7 Standardabweichungen neben null und 1,7 neben der Vorhersage; Kontrolle 50 ± 190.
+- Drei Teilfamilien der Hauptfamilie nach dem Muster mod 8 (2.548, 1.837 und 1.837 Muster; dieselben Paare, also keine
+  unabhängigen Versuche): −4.783 ± 660, −4.218 ± 775, −3.891 ± 775.
+- Eichung an allen Primzahlen über 100: −28.336 ± 1.029 bei erwartetem −(π(√x) − 4)/2 = −28.540.
+- Blatt Z6, zwölf getrennte Zählabschnitte: Der Zuwachs der größeren Zwillingszahl ist in 12 von 12 Abschnitten negativ;
+  Quadratsumme der Abweichungen von der Vorhersage 11,8 (genau 11,774), gegen null 386,3; Kontrolle 9,0 (genau 8,996).
+- Offener Punkt: Die Null-Vorhersage „Zwillinge, kleinere Zahl“ liegt 2,1 Standardabweichungen unter null, und ihr Zuwachs war
+  in den letzten 6 Abschnitten jedes Mal negativ. Die zweite Familie zeigt das nicht.
+
+### Was die Fehlerangaben tragen
+
+Die Abschnittsprüfung auf Blatt Z6 liefert einen zusätzlichen Konsistenzcheck für die angenommenen Fehlergrößen. Sie ersetzt
+keine unabhängige Prüfung des Zufallsmodells, der Gewichte und der Kovarianzen. Die Angabe von 10,3 Standardabweichungen
+bleibt modellabhängig. Im Einzelnen:
+
+- „1 von 4.096“ für 12 negative Zuwächse gilt nur, wenn die Vorzeichen unabhängig sind und Plus und Minus ohne Effekt gleich
+  wahrscheinlich; getrennte Abschnitte garantieren das nicht.
+- Die Fehler der Abschnitte sind als Wurzel aus der Differenz der Fehlerquadrate angesetzt. Das setzt unkorrelierte Abschnitte
+  voraus, wie das Münzwurf-Modell sie annimmt.
+- Aus 42,8 bei 68 Werten (alle sechs Fälle) folgt nicht, dass die Fehler zu groß angesetzt sind: Die Fälle teilen sich Primzahlen.
+- Die gemessene Streuung der einzelnen Muster (F5.3) liegt bei 0,86 bis 0,75 der Münzwurf-Varianz. Ob alle Muster gemeinsam
+  schwanken, misst sie nicht.
+
+### Was vorab feststand
+
+1. Die Hauptfamilie (Führer bis 10⁶) stand im ersten Auswertungsprogramm, bevor Zahlen vorlagen.
+2. Die erste Auswertung bis 10¹¹ nahm das einfache Mittel der rohen Zeichensummen.
+3. Danach wurden Entkopplung und Gewichte eingeführt (F4.3, F5.1), weil die rohen Summen untereinander korreliert sind.
+4. Die Zählstände 2·10¹¹ und 5·10¹¹ kamen erst danach.
+5. Die zweite Familie wurde nachträglich gewählt.
+
+Einen Zeitstempel von außen gibt es für keine dieser Festlegungen; die Entwicklung von Versuch 2 liegt in einem einzigen Commit.
+Beide Mittel liegen nahe beieinander: −4.328 (einfach) und −4.352 (gewichtet) bei Vorhersage −3.950.
+
+### Gegenchecks
 
 - 192 Muster × 7 Zählungen bis 10⁸ auf zwei unabhängigen Wegen gleich (`quadratpartner_gegencheck.py`)
+- 303 Muster × 2 Zeichensummen bis 10⁸ aus der Exportdatei mit einem dritten Sieb gleich (`formeln_pruefen.py`)
 - π(x) an jeder Zehnerpotenz bis 10¹¹; Zahl der Zwillingspaare zusätzlich bei 2·10¹¹ und 5·10¹¹ (Tabelle von T. R. Nicely)
 - Cousins und Sechser-Paare bei 10⁶, 10⁷, 10⁸ gegen die bekannten Werte
 - Zwillingszahlen mod 4 an 7 Stellen gegen die veröffentlichte Tabelle in arXiv:2111.09053
-- Eichung: dieselbe Auswertung auf alle Primzahlen angewandt muss −π(√x)/2 ergeben (Tschebyschow-Schlagseite)
+- Eichung: dieselbe Auswertung auf alle Primzahlen über 100 angewandt muss −(π(√x) − 4)/2 ergeben
 - Die zwei Fälle ohne Quadratpartner (Zwillinge kleinere Zahl, Cousins größere Zahl) müssen null ergeben
 
-## Erkundung: große Räder
+### Einordnung
 
-```
-python3 erkundung_grosse_raeder.py
-```
+Es gibt keinen Beweis und kein Urteil aus der Fachwelt. Drei Suchrunden fanden keine Arbeit, die diese Formel für Paare
+(p, p+h) nennt; das ist kein Beleg für Neuheit. Der Grundgedanke, dass Primzahlquadrate Zählungen von Primzahlpaaren
+korrigieren, steht für Goldbach-Summen bei Granville (2007), doi.org/10.7169/facm/1229618748. Weitere Quellen: Blatt Z5.
 
-Prüft die Spur aus Blatt E8, ob der senkrechte Anteil des Schwerpunkts bei großen Spaltenzahlen systematisch negativ ist.
-Ergebnis über 698 Räder (3 bis 700 und 840 Spalten, gezählt bis 3·10⁸): nein. Die Abweichungen liegen symmetrisch um null.
-Tabelle: `ausgabe/erkundung/daten/grosse_raeder.csv`.
+## Für eine Prüfung von außen
+
+| Gebraucht wird | Liegt hier |
+|---|---|
+| Quelltext des Siebs und seine Parameter | `quadratpartner.c` (Kopfkommentar), Aufruf oben unter Stufe 3 |
+| vollständige Liste der Muster | `ausgabe/quadratpartner/daten/musterfamilie.csv`, Definition F3.1 |
+| die Zeichensummen selbst | `ausgabe/quadratpartner/daten/zeichensummen.npz` (Felder im Kopf von `quadratpartner_export.py`) |
+| Definition der normierten Kurven | F5.5, `quadratpartner_blaetter.py` |
+| Programm für Gewichte und Fehler | `quadratpartner_auswerten.py` (Funktionen `mittelwerte`, `entkorrelieren`, `gewichte`, `schaetzung`), zweiter Weg in `formeln_pruefen.py` |
+| das Zufallsmodell | F4.1 bis F4.4 |
+| was vorab feststand | Abschnitt oben, F5.9, Blatt Z4 |
+
+## Korrekturen
+
+Die Korrekturblätter 1 bis 5 der Gesamtausgabe nennen jeden Punkt mit früherem und jetzigem Stand.
+
+**Erste Prüfrunde** (ChatGPT, anhand der PDFs): 17 nummerierte Punkte und ein Hinweis zur Aktualität. Alle treffen zu.
+**Zweite Prüfrunde:** drei zu starke Schlüsse auf Blatt Z6 (Vorzeichentest, Quadratsumme, Addition der Fehlerquadrate). Alle drei treffen zu.
+**Dritte Durchsicht** (eigene, ohne Anstoß von außen): acht Punkte.
+**Dritte Prüfrunde von außen** (ChatGPT, anhand von Gesamtausgabe und Gesamtpaket): Das Prüfprogramm lief dort selbst durch
+(33 von 33 Prüfungen im damaligen Stand), die Auswertung aus den Zeichensummen ergab die gedruckten Ergebnisse. Beanstandet
+sind fünf Stellen im Formelanhang. Alle fünf treffen zu.
+
+Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
+
+| Blatt | vorher | jetzt |
+|---|---|---|
+| 12 | Li(10⁵) = 9.635, Li(10⁶) = 78.719 (Simpson-Regel mit 4.000 gleich breiten Streifen) | 9.629 und 78.627 (Reihe für Ei, Prüfwerte im Skript) |
+| E8 | Spalte „Vorhersage“ zeigte ohne Hinweis den Mittelwert bei endlichem x (30er-Rad: 0,19 bei 135°) | Grenzwert (0,19 bei 136°; genau 0,193484 bei 136,245°) |
+| Z2 | Kontrollkurve durch +K/2 geteilt, Messkurve durch −K/2; letzter Kontrollpunkt bei −0,24 | beide durch −K/2; Punkt bei +0,24 |
+| Z2 | „Fehlerbalken: eine Standardabweichung im Münzwurf-Modell“, auch für die graue Eichkurve | Rot und Blau: Münzwurf-Modell; Grau: Streuung über die Muster |
+| Z4 | „drei getrennte Drittel der Muster“ | drei Teilfamilien mit 2.548, 1.837 und 1.837 Mustern |
+| Z6 | drei zu starke Schlüsse aus der Abschnittsprobe | Konsistenzcheck, keine Prüfung des Modells |
+| F1.6 | Zähler π(x) − ω(m) ohne Voraussetzung (m = 210, x = 5 ergäbe −1) | Zahl der Primzahlen bis x, die m nicht teilen; π(x) − ω(m) nur für x ab dem größten Primfaktor von m |
+| F2.5 | A als „Grenzwert von M“ | M hat keinen Grenzwert; A ist der Wert, um den M im logarithmischen Mittel liegen sollte (unter GRH und LI) |
+| F5.7 | Verschiebung 0,575 und 0,840 ohne Angabe des Mittels | einfaches Mittel 0,575 und 0,840; gewichteter Messwert 0,570275 und 0,837477 |
+
+Zu ungenau oder überholt waren außerdem: Blatt Z4 „vor dem Lauf festgelegt“ (jetzt die Reihenfolge oben), Blatt Z4 zweite Familie
+ohne Abstand zur Vorhersage, Blatt E7 Legende der Faustregel ohne „− 3“, Blatt 15 Karte „Unsere Wandfrage“ noch als offen,
+Dezimalpunkte und uneinheitliche Tausendertrennung auf mehreren Blättern, Blatt 04 Achse mit halben Abständen.
+Im Formelanhang: F2.2 als „≈“ geschrieben und nur mit GRH (jetzt: Mittelwert der logarithmischen Grenzverteilung, unter GRH
+und LI wie bei Rubinstein und Sarnak), F2.7 „8 gleich wahrscheinliche Spalten“ (jetzt: unabhängig und gleichverteilt),
+F3.1 Legendre-Symbol ohne den Fall 0.
+Die übrigen Änderungen der ersten Runde schränken Aussagen ein, die zu weit gefasst waren (Ausnahmen für kleine Primzahlen,
+Untergrenze in K(x), Geltungsbereich der Formel, „Überschlagsrechnung“ statt Herleitung, Fehlerangaben „im Münzwurf-Modell“).
+Kein Messwert hat sich in einer der vier Runden geändert.
+
+## Grenzen
+
+- Fehlerfreiheit lässt sich nicht garantieren. Zugesagt ist: Kein bekannter Fehler steht mehr auf den Blättern, und jeder
+  gefundene ist genannt.
+- Alle Prüfungen in diesem Paket stammen von derselben Hand wie die Blätter. Sie zeigen, dass Formeln, Programme und gedruckte
+  Zahlen zueinander passen. Ein bestandenes Protokoll sagt nur etwas über das, was die Prüfung rechnet: Die Verschiebung
+  von F5.7 war zuerst nur für das einfache Mittel geprüft, nicht für den gewichteten Messwert.
+- Von außen nachvollzogen (dritte Prüfrunde): `formeln_pruefen.py` samt Nachzählung der 606 Zeichensummen bis 10⁸ und die
+  Auswertung aus den Zeichensummen.
+- Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, ob das Münzwurf-Modell zutrifft, und die Neuheit der Formel.
+- Die Vermutung ist unbewiesen.
+- Das Repository ist privat; Einsicht gibt es nur auf Einladung.
