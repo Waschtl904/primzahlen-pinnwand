@@ -403,7 +403,8 @@ def schaetzung(C, a, auswahl, n_paare):
     return beta, fehler, streuung
 
 
-E = json.load(open(os.path.join(DATEN, "ergebnis.json")))
+with open(os.path.join(DATEN, "ergebnis.json"), encoding="utf-8") as f:
+    E = json.load(f)
 ERG = {}
 for h in (2, 4, 6):
     xs, paare = Z[f"h{h}_x"], Z[f"h{h}_paare"].astype(np.float64)
