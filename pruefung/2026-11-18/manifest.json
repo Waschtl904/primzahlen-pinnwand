@@ -1,0 +1,111 @@
+{
+  "reviewed_head": "f9f1fb4aaf9305b3787a54fe126d75402df41928",
+  "regression": {
+    "command": "python formeln_pruefen.py",
+    "passed": 35,
+    "failed": 0
+  },
+  "source_sha256": {
+    "ausgabe/versuch4/vorhersage.md": "9c1bd137ad5d64bf3195d256f3ea1fa7f5399f6f42e352321cdf5be6d238426e",
+    "ausgabe/versuch4/modell.json": "52c7b876762081beeccad0534b5af4e7c00ab10d588e7168b9bc4a5e29977ef9",
+    "versuch4_zaehlen.py": "864c2d4804f4877b1e88954d150f3e844d663d1daa2993c7cb3b14ab09fb9fc3",
+    "versuch4_auswerten.py": "4775f0c54f2e5099b3b5e1df54c07ced88fb7bdb27aece2aee80360841ada3aa",
+    "ausgabe/versuch4/bloecke_1e9.json": "47334c41d87db635ba37d1f58dc4ad8e06e9eeabff9ca3b0f99af81c54b9f664",
+    "ausgabe/versuch4/hauptfamilie_1e9.npz": "05014aadaac95898526ae47f5859d23dc90eb493ee2734cfbded8238eef68520",
+    "ausgabe/versuch4/ergebnis.json": "9453829b85d8e057ed5a157afe1e3437a999ad2a766095ce4e7128bcfddc8ecd",
+    "ausgabe/Primzahlen-Pinnwand_Gesamtausgabe.pdf": "2e782b02775a76b8f664ba0bc916cf28cd64b16d23096a2a67c1024d691285ff",
+    "ausgabe/quadratpartner/paare_bis_5e11/Z7_gegenprobe_bis_5e11.pdf": "75126b44e99a1a60f77b629fec6190403933af903f96a62e3f736ce403f16ab8"
+  },
+  "evidence_files": [
+    {
+      "path": "PRUEFBERICHT.md",
+      "sha256": "de38d349ea2abe9b08481e9e26c3efe57fc5fa3580752bbe009d7177b991adbd",
+      "bytes": 8162
+    },
+    {
+      "path": "Pruefpaket_Z7_und_Versuch3.zip",
+      "sha256": "9ee05c9af3960fc1108c936d4acc32fdeebe5e8f0f52403d7c61fcef3404ae0c",
+      "bytes": 72242
+    },
+    {
+      "path": "arithmetic/BERICHT.md",
+      "sha256": "fec7a92737d74c34a319937f9e7e84a14b5eb132562b2d5170c431dc45651b56",
+      "bytes": 6629
+    },
+    {
+      "path": "arithmetic/verification.json",
+      "sha256": "dfc975a7d2a8b63a64d0556facde9cc32ea08e1965fdaabbea98790500f11311",
+      "bytes": 17316
+    },
+    {
+      "path": "arithmetic/verify_v4.py",
+      "sha256": "1d9fb9014ecc15c11aeecc4f110395290d7f84b4ecf1efd0b6ba6f3743f561c6",
+      "bytes": 14076
+    },
+    {
+      "path": "git_package_comparison.json",
+      "sha256": "0bae10d32b2df306be952bd41058f124f21e14ffd5df9f655b1d35f4ab193f2e",
+      "bytes": 108
+    },
+    {
+      "path": "sieve/BERICHT.md",
+      "sha256": "d55ad133d356da617a36396e3e545bc54e886aa08d3b7f6998a148b19a2cc341",
+      "bytes": 4299
+    },
+    {
+      "path": "sieve/check_main_classes.py",
+      "sha256": "24c19965d70779bd9d5c49f2095efacbfbd87113a28e9feafe33cbbcfe9fcc8f",
+      "bytes": 1985
+    },
+    {
+      "path": "sieve/class_sums_check.json",
+      "sha256": "fe0b497fef779fc293e395943fcfb3242b968c9aec7a2e0346de2a16a9dbe64c",
+      "bytes": 1142
+    },
+    {
+      "path": "sieve/gegencheck_paarzahlen.c",
+      "sha256": "104d269a2a38a23bbbd3100c5c5611ef4794607c3b36fd31c5461f5fd24ed58a",
+      "bytes": 1306
+    },
+    {
+      "path": "sieve/gegencheck_paarzahlen.txt",
+      "sha256": "3fe127346b66eba6de62978ef96ecc5f6dcfbc6cd84d566c77eae352c2243445",
+      "bytes": 40
+    },
+    {
+      "path": "sieve/independent_recount.json",
+      "sha256": "28dd2b6bc0053ee225fac1318d94567360f0ad5c52c1d201ce4fe74ab49a85e2",
+      "bytes": 45413
+    },
+    {
+      "path": "sieve/pilot.py",
+      "sha256": "5a192c09ae6d4de1dd09f1c4b6ac85d68f7ae67870add100c21a8bed3bdc434a",
+      "bytes": 5365
+    },
+    {
+      "path": "sieve/recount.log",
+      "sha256": "a86bf085238ba5ef4e15ed1c532059f11d06c353d110de9551ada1085622d190",
+      "bytes": 1496
+    },
+    {
+      "path": "sieve/recount_main.py",
+      "sha256": "c1bffb0c5006547ca237bfee4ac9f36702c10d0cb73832767ad4f79a952ffcec",
+      "bytes": 5571
+    },
+    {
+      "path": "stats/BERICHT.md",
+      "sha256": "cb8b05ab4b5d66427bb515814f5cffa000f1dce9da55149d03dad6d749cc4d11",
+      "bytes": 7211
+    },
+    {
+      "path": "stats/reproduce_stats.py",
+      "sha256": "2c2e368f88f36fa5d05cdaf0d5203f3d626a22f325a17f53b3eaee1a82f02582",
+      "bytes": 8639
+    },
+    {
+      "path": "stats/stats_summary.json",
+      "sha256": "fa394ee5ca9e006b156384f4079007f72fced5d7a3b5f8924641b3fd49e65d78",
+      "bytes": 10672
+    }
+  ]
+}

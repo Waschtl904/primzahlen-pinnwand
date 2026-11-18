@@ -1,0 +1,476 @@
+{
+  "family": {
+    "counts": [
+      3,
+      2,
+      11,
+      33,
+      59,
+      130,
+      277,
+      514,
+      873,
+      1634,
+      2686,
+      4242,
+      6785,
+      10342,
+      15063,
+      21694,
+      30717,
+      41532,
+      55433,
+      72657,
+      92358,
+      114893,
+      140795,
+      168348,
+      196864,
+      226545,
+      255235
+    ],
+    "included": 1459725,
+    "entire_family": 6291456,
+    "far_field": 42654,
+    "maximal_conductor": 356086020919034468474165357323720
+  },
+  "training_intervals": [
+    [
+      100000000,
+      200000000
+    ],
+    [
+      10000000000,
+      20000000000
+    ],
+    [
+      100000000000,
+      200000000000
+    ]
+  ],
+  "versuch4": {
+    "sides": {
+      "12_gross": {
+        "N": 5927939,
+        "K": 248,
+        "far_estimate": 0.9427107295098963,
+        "far_block_error": 0.11559300618640037,
+        "transition_Q": 19.846861283627902
+      },
+      "12_klein": {
+        "N": 5927939,
+        "K": 179,
+        "far_estimate": 0.9540540319435045,
+        "far_block_error": 0.13691200718364172,
+        "transition_Q": 15.020729064609979
+      },
+      "36_klein": {
+        "N": 5927187,
+        "K": 133,
+        "far_estimate": 0.7963413559583972,
+        "far_block_error": 0.15013859777796987,
+        "transition_Q": 5.048265718588447
+      },
+      "36_gross": {
+        "N": 5927187,
+        "K": 0,
+        "far_estimate": -0.04450566767227916,
+        "far_block_error": 0.04198093360037477,
+        "transition_Q": 31.648108178620518
+      }
+    },
+    "combined_estimate": 0.9148923722665133,
+    "combined_block_error": 0.07935644781942935
+  },
+  "versuch3": {
+    "lesart_neu": {
+      "null": {
+        "estimate": 0.38313458554787994,
+        "block_error": 7.861371601001108,
+        "blocks": 90
+      },
+      "steigung": {
+        "estimate": 1.0160132350291329,
+        "block_error": 0.04996674393940235,
+        "blocks": 90
+      }
+    },
+    "lesart_neu_frisch": {
+      "null": {
+        "estimate": 0.46350609388372616,
+        "block_error": 8.968344618721368,
+        "blocks": 90
+      },
+      "steigung": {
+        "estimate": 1.0181128906305592,
+        "block_error": 0.05385918407284954,
+        "blocks": 90
+      }
+    },
+    "lesart_bis_1e8_frisch": {
+      "null": {
+        "estimate": -4.217206239232295,
+        "block_error": 6.1473125098595,
+        "blocks": 10
+      },
+      "steigung": {
+        "estimate": 0.8736085339774748,
+        "block_error": 0.06435787058205547,
+        "blocks": 10
+      }
+    }
+  },
+  "checks": [
+    {
+      "label": "27 exact family counts",
+      "count": 27,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "normalizers 12_gross",
+      "count": 27,
+      "max_abs_delta": 2.066371962428093e-09
+    },
+    {
+      "label": "normalizers 12_klein",
+      "count": 27,
+      "max_abs_delta": 9.225914254784584e-09
+    },
+    {
+      "label": "normalizers 36_klein",
+      "count": 27,
+      "max_abs_delta": 3.812601789832115e-09
+    },
+    {
+      "label": "normalizers 36_gross",
+      "count": 27,
+      "max_abs_delta": 9.313225746154785e-09
+    },
+    {
+      "label": "model coefficients 3.9005",
+      "count": 2,
+      "max_abs_delta": 9.992007221626409e-16
+    },
+    {
+      "label": "model parameter covariance 3.9005",
+      "count": 4,
+      "max_abs_delta": 3.3306690738754696e-15
+    },
+    {
+      "label": "model fit Q 3.9005",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "model coefficients 3.4005",
+      "count": 2,
+      "max_abs_delta": 4.884981308350689e-15
+    },
+    {
+      "label": "model parameter covariance 3.4005",
+      "count": 4,
+      "max_abs_delta": 6.328271240363392e-15
+    },
+    {
+      "label": "model fit Q 3.4005",
+      "count": 1,
+      "max_abs_delta": 8.881784197001252e-16
+    },
+    {
+      "label": "model coefficients 2.9005",
+      "count": 2,
+      "max_abs_delta": 8.881784197001252e-16
+    },
+    {
+      "label": "model parameter covariance 2.9005",
+      "count": 4,
+      "max_abs_delta": 2.220446049250313e-16
+    },
+    {
+      "label": "model fit Q 2.9005",
+      "count": 1,
+      "max_abs_delta": 8.881784197001252e-16
+    },
+    {
+      "label": "model coefficients 2.4005",
+      "count": 2,
+      "max_abs_delta": 2.220446049250313e-16
+    },
+    {
+      "label": "model parameter covariance 2.4005",
+      "count": 4,
+      "max_abs_delta": 8.326672684688674e-16
+    },
+    {
+      "label": "model fit Q 2.4005",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "model coefficients 1.9005",
+      "count": 2,
+      "max_abs_delta": 3.9968028886505635e-15
+    },
+    {
+      "label": "model parameter covariance 1.9005",
+      "count": 4,
+      "max_abs_delta": 3.3306690738754696e-16
+    },
+    {
+      "label": "model fit Q 1.9005",
+      "count": 1,
+      "max_abs_delta": 5.273559366969494e-16
+    },
+    {
+      "label": "model coefficients 1.4005",
+      "count": 2,
+      "max_abs_delta": 1.27675647831893e-15
+    },
+    {
+      "label": "model parameter covariance 1.4005",
+      "count": 4,
+      "max_abs_delta": 8.049116928532385e-16
+    },
+    {
+      "label": "model fit Q 1.4005",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "model coefficients 0.9005",
+      "count": 2,
+      "max_abs_delta": 2.5118795932144167e-15
+    },
+    {
+      "label": "model parameter covariance 0.9005",
+      "count": 4,
+      "max_abs_delta": 2.0816681711721685e-16
+    },
+    {
+      "label": "model fit Q 0.9005",
+      "count": 1,
+      "max_abs_delta": 1.7763568394002505e-15
+    },
+    {
+      "label": "model coefficients 0.4005",
+      "count": 2,
+      "max_abs_delta": 3.552713678800501e-15
+    },
+    {
+      "label": "model parameter covariance 0.4005",
+      "count": 4,
+      "max_abs_delta": 1.942890293094024e-16
+    },
+    {
+      "label": "model fit Q 0.4005",
+      "count": 1,
+      "max_abs_delta": 2.220446049250313e-15
+    },
+    {
+      "label": "model coefficients -0.0995",
+      "count": 2,
+      "max_abs_delta": 5.329070518200751e-15
+    },
+    {
+      "label": "model parameter covariance -0.0995",
+      "count": 4,
+      "max_abs_delta": 4.579669976578771e-16
+    },
+    {
+      "label": "model fit Q -0.0995",
+      "count": 1,
+      "max_abs_delta": 2.220446049250313e-16
+    },
+    {
+      "label": "model coefficients -0.5995",
+      "count": 2,
+      "max_abs_delta": 9.43689570931383e-16
+    },
+    {
+      "label": "model parameter covariance -0.5995",
+      "count": 4,
+      "max_abs_delta": 2.7755575615628914e-17
+    },
+    {
+      "label": "model fit Q -0.5995",
+      "count": 1,
+      "max_abs_delta": 4.440892098500626e-16
+    },
+    {
+      "label": "model coefficients -1.0995",
+      "count": 2,
+      "max_abs_delta": 1.9984014443252818e-15
+    },
+    {
+      "label": "model parameter covariance -1.0995",
+      "count": 4,
+      "max_abs_delta": 2.498001805406602e-16
+    },
+    {
+      "label": "model fit Q -1.0995",
+      "count": 1,
+      "max_abs_delta": 1.3322676295501878e-15
+    },
+    {
+      "label": "model coefficients -1.5995",
+      "count": 2,
+      "max_abs_delta": 6.38378239159465e-16
+    },
+    {
+      "label": "model parameter covariance -1.5995",
+      "count": 4,
+      "max_abs_delta": 6.245004513516506e-17
+    },
+    {
+      "label": "model fit Q -1.5995",
+      "count": 1,
+      "max_abs_delta": 2.220446049250313e-16
+    },
+    {
+      "label": "model coefficients -2.0995",
+      "count": 2,
+      "max_abs_delta": 4.996003610813204e-16
+    },
+    {
+      "label": "model parameter covariance -2.0995",
+      "count": 4,
+      "max_abs_delta": 3.122502256758253e-17
+    },
+    {
+      "label": "model fit Q -2.0995",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "model coefficients -2.5995",
+      "count": 2,
+      "max_abs_delta": 1.3322676295501878e-15
+    },
+    {
+      "label": "model parameter covariance -2.5995",
+      "count": 4,
+      "max_abs_delta": 3.469446951953614e-17
+    },
+    {
+      "label": "model fit Q -2.5995",
+      "count": 1,
+      "max_abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "label": "40 square partner counts 12_gross",
+      "count": 40,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "square partner total 12_gross",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "40 square partner counts 12_klein",
+      "count": 40,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "square partner total 12_klein",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "40 square partner counts 36_klein",
+      "count": 40,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "square partner total 36_klein",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "40 square partner counts 36_gross",
+      "count": 40,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "square partner total 36_gross",
+      "count": 1,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "far field 12_gross",
+      "count": 3,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "transition Q 12_gross",
+      "count": 3,
+      "max_abs_delta": 2.2737367544323206e-13
+    },
+    {
+      "label": "far field 12_klein",
+      "count": 3,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "transition Q 12_klein",
+      "count": 3,
+      "max_abs_delta": 2.2737367544323206e-13
+    },
+    {
+      "label": "far field 36_klein",
+      "count": 3,
+      "max_abs_delta": 2.7755575615628914e-17
+    },
+    {
+      "label": "transition Q 36_klein",
+      "count": 3,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "far field 36_gross",
+      "count": 3,
+      "max_abs_delta": 6.938893903907228e-18
+    },
+    {
+      "label": "transition Q 36_gross",
+      "count": 3,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "combined far field",
+      "count": 3,
+      "max_abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "label": "lesart_neu null",
+      "count": 2,
+      "max_abs_delta": 3.885780586188048e-16
+    },
+    {
+      "label": "lesart_neu steigung",
+      "count": 2,
+      "max_abs_delta": 0.0
+    },
+    {
+      "label": "lesart_neu_frisch null",
+      "count": 2,
+      "max_abs_delta": 1.1102230246251565e-16
+    },
+    {
+      "label": "lesart_neu_frisch steigung",
+      "count": 2,
+      "max_abs_delta": 1.3877787807814457e-17
+    },
+    {
+      "label": "lesart_bis_1e8_frisch null",
+      "count": 2,
+      "max_abs_delta": 1.7763568394002505e-15
+    },
+    {
+      "label": "lesart_bis_1e8_frisch steigung",
+      "count": 2,
+      "max_abs_delta": 2.220446049250313e-16
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,61 @@
+COMPLETED 5 OF40 BLOCKS
+COMPLETED 10 OF40 BLOCKS
+COMPLETED 15 OF40 BLOCKS
+COMPLETED 20 OF40 BLOCKS
+COMPLETED 25 OF40 BLOCKS
+COMPLETED 30 OF40 BLOCKS
+COMPLETED 35 OF40 BLOCKS
+COMPLETED 40 OF40 BLOCKS
+{
+  "scope": "1e9 < p <= 2e9; h12 and36 only; no model fitting",
+  "elapsed_seconds": 22.2995314560103,
+  "checks": {
+    "pair_counts": 80,
+    "K_blocks": 160,
+    "main_family_block_estimates": 160,
+    "raw_sign_sums": 5280
+  },
+  "max_beta_difference": 1.1546319456101628e-14,
+  "totals": [
+    {
+      "h": 12,
+      "side": "gross",
+      "pairs": 5927939,
+      "K": 248,
+      "prediction": -124.0,
+      "beta": -114.5962591988772,
+      "sigma_coin_model": 34.29910582671261
+    },
+    {
+      "h": 12,
+      "side": "klein",
+      "pairs": 5927939,
+      "K": 179,
+      "prediction": -89.5,
+      "beta": -66.65427413834361,
+      "sigma_coin_model": 31.883522470048543
+    },
+    {
+      "h": 36,
+      "side": "gross",
+      "pairs": 5927187,
+      "K": 0,
+      "prediction": 0.0,
+      "beta": 2.605214177193844,
+      "sigma_coin_model": 22.512080779259236
+    },
+    {
+      "h": 36,
+      "side": "klein",
+      "pairs": 5927187,
+      "K": 133,
+      "prediction": -66.5,
+      "beta": -62.294579096933205,
+      "sigma_coin_model": 28.415781265121364
+    }
+  ],
+  "source_files": {
+    "bloecke_1e9.json": "47334c41d87db635ba37d1f58dc4ad8e06e9eeabff9ca3b0f99af81c54b9f664",
+    "hauptfamilie_1e9.npz": "05014aadaac95898526ae47f5859d23dc90eb493ee2734cfbded8238eef68520"
+  }
+}

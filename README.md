@@ -96,7 +96,143 @@ Zwillinge und Primzahlen sortierte; sie liegt nicht im Repository. Deshalb enden
 - Die Auswertung der neu gezählten Fächer ergibt dieselbe `ergebnis.json`, dieselben CSV-Tabellen und dieselbe `zeichensummen.npz`.
 
 Die Konstante `GEGENPROBE_BIS` in `quadratpartner_auswerten.py` und `quadratpartner_export.py` hält den Stand der Blätter fest:
-Cousins und Sechser-Paare sind bis 2·10¹¹ ausgewertet. Gezählt sind sie seit dem neuen Lauf bis 5·10¹¹; ausgewertet ist das noch nicht.
+Cousins und Sechser-Paare sind dort bis 2·10¹¹ ausgewertet.
+
+**Erweiterung bis 5·10¹¹ (nach der Gesamtausgabe, nicht auf den Blättern).** Der Ordner `ausgabe/quadratpartner/paare_bis_5e11`
+enthält die Auswertung der Cousins und Sechser-Paare bis 5·10¹¹: `vorhersage.md` (Festlegung vor der Auswertung), `ergebnis.md`
+(Tabellen), `ergebnis.json`, die CSV-Tabellen, `zeichensummen.npz` (rohe Zeichensummen aller 42.654 Muster, alle drei Abstände
+bis 5·10¹¹) und **Blatt Z7** (`Z7_gegenprobe_bis_5e11.pdf` und `.png`). Blatt Z7 setzt Blatt Z3 fort und zeigt den Stand bis
+2·10¹¹, den neuen Abschnitt allein und den Gesamtstand getrennt. Blatt Z3, die Gesamtausgabe und die Daten der Blätter bleiben unberührt.
+
+```
+python3 quadratpartner_auswerten.py ROHDATENORDNER 5e11 ausgabe/quadratpartner/paare_bis_5e11
+python3 quadratpartner_export.py ROHDATENORDNER 5e11 ausgabe/quadratpartner/paare_bis_5e11
+python3 paare_bis_5e11.py
+python3 paare_bis_5e11_blatt.py
+```
+
+Ohne Rohdaten laufen die letzten beiden Zeilen aus den beigelegten Dateien. `paare_bis_5e11.py` prüft dabei, dass die Ausgaben
+des zweiten Siebs zum Zuwachs der Zeichensummen passen (198 Vergleiche).
+
+Gegenprobe der Zähldaten mit einem zweiten Sieb (`gegencheck_paare.c`, etwa 10 Minuten je Abschnitt):
+
+```
+gcc -O2 -o gegencheck_paare gegencheck_paare.c -lm
+./gegencheck_paare 200000000000 350000000000 > a.txt
+python3 gegencheck_paare.py ROHDATENORDNER/faecher_350000000000.bin "200000000000 350000000000 5697701251 285772140 285767489 571555171" a.txt
+```
+
+Ergebnis bis 5·10¹¹ (Hauptfamilie, Münzwurf-Modell): größere Cousin-Zahl −27,7 ± 290,4 bei Vorhersage 0; kleinere Cousin-Zahl
+−2.890,2 ± 366,5 bei −2.597; Sechser-Paare −2.677,8 ± 533,3 bei −3.013 (größere Zahl) und −2.379,1 ± 469,2 bei −1.864 (kleinere Zahl).
+
+**Externe Gegenprüfung am 17.11.2026 abgeschlossen.** ChatGPT hat das zweite Sieb für beide großen Abschnitte selbst
+ausgeführt: sechs Paarzahlen und 396 Zeichensummen für 33 ausgewählte Muster stimmen exakt mit den mitgelieferten
+Ausgaben überein. Die Auswertung der gesamten Hauptfamilie wurde außerdem mit eigenem Code aus den Rohzeichensummen
+reproduziert. Das ist keine erneute Vollzählung sämtlicher Muster. Prüfprogramme und Protokolle stehen im
+[Prüfpaket](pruefung/2026-11-18/Pruefpaket_Z7_und_Versuch3.zip). Frühere Hinweise auf eine noch ausstehende externe
+Ausführung in Z7 und im Ergebnisdokument beschreiben den damaligen Stand.
+
+## Versuch 3: die Abstandsregel (nach der Gesamtausgabe, nicht auf den Blättern)
+
+Frage: Bei welchem Abstand h zeigt welche Zahl eines Primzahlpaares (p, p + h) eine Schlagseite? Aus der Vermutung
+„Quadratpartner“ folgt für gerades h: Rest 2 mod 6 nur die größere Zahl, Rest 4 mod 6 nur die kleinere, Rest 0 mod 6 beide,
+außer h ist eine Quadratzahl a² (36, 144, …), dann nur die kleinere. Genauer: Für h = a² gibt es zur größeren Zahl höchstens
+ein Fast-Paar, nämlich (2a + 1, (a + 1)²), falls a + 1 und 2a + 1 beide prim sind. Für a = 6 ist das (13, 49) und liegt unter 100;
+für a = 78 ist es (157, 6.241). Bewiesen ist daran nur, wo es keine Fast-Paare gibt.
+
+| Datei | Inhalt |
+|---|---|
+| `abstandsregel_vorhersage.py` | Regel und Vorhersagen −K/2 für h = 2 bis 36, ohne Zählung von Paaren (Sekunden) |
+| `abstandsregel_zaehlen.py` | Paare bis 10⁹ für alle 18 Abstände mit einem numpy-Sieb; Abgleich mit Versuch 2 für h = 2, 4, 6 (5 Minuten, 3 GB) |
+| `abstandsregel_bloecke.py` | dieselbe Zählung in 100 Blöcken von 10⁷, für Fehler mit den Abhängigkeiten zwischen den Seiten |
+| `abstandsregel_auswerten.py` | Vergleich nach der vorab festgelegten Lesart; Berichtigungen |
+| `ausgabe/abstandsregel/vorhersage.md` | Festlegung vor der Messung (Commit `56465eb`, vor dem Zähllauf hochgeladen; bleibt unverändert, Berichtigungen stehen in `ergebnis.md`) |
+| `ausgabe/abstandsregel/ergebnis.md` | Tabellen und Lesart |
+| `ausgabe/abstandsregel/zeichensummen.npz` | rohe Zeichensummen der 6.222 Muster für alle Abstände, Seiten und Zählstände |
+
+Ergebnis für die neuen Daten (10⁸ < p ≤ 10⁹): Die 13 Seiten ohne Fast-Paare liegen im Mittel bei 0,4; für die 23 Seiten mit
+Vorhersage ist die Steigung „gemessen gegen vorhergesagt“ 1,016. Bis 10⁸ liegt sie bei 0,879; dort ist der Messwert bei 22 von
+23 Seiten im Betrag kleiner als die Vorhersage.
+
+| Größe | Wert | Fehler ohne Kovarianzen zwischen den Seiten | Fehler aus der Streuung der Zählblöcke |
+|---|---|---|---|
+| Mittel der Nullseiten, 10⁸ bis 10⁹ | 0,4 | 6,0 | 7,9 (90 Blöcke) |
+| Steigung, 10⁸ bis 10⁹ | 1,016 | 0,034 | 0,050 (90 Blöcke) |
+| Steigung bis 10⁸ | 0,879 | 0,018 | 0,063 (10 Blöcke) |
+
+Die Seiten stammen aus denselben Primzahlen und sind nicht unabhängig. Für einen Vergleich mit 1 zählt deshalb der Blockfehler:
+Die Steigung bis 10⁸ liegt 1,9 Blockfehler unter 1, nicht 6 Standardabweichungen. Die 2.000 Vertauschungen in `ergebnis.md` sind
+ein anschaulicher Vergleich, kein geeichter Test. Kein Beweis.
+
+## Versuch 4: Wann gilt −K/2?
+
+Frage: In welchem Bereich der Muster gilt die Vorhersage −K/2, und wo schwächt sie sich ab? Erkundung an den alten Daten,
+dann ein eingefrorenes Modell, dann ein Test an zuvor ungesehenen Messwerten für die Abstände 12 und 36 im Abschnitt
+10⁹ < p ≤ 2·10⁹. Für Abstand 6 waren Daten aus demselben Primzahlbereich bereits bekannt; der neue Test ist deshalb
+keine vollständig unabhängige Stichprobe auf der Ebene der Primzahlen.
+
+| Datei | Inhalt |
+|---|---|
+| `versuch4_erkunden.py` | alte Zählungen (h = 2, 4, 6 und alle Primzahlen, 11 Abschnitte über 10⁸) nach Führerklassen; braucht die Rohdaten von `quadratpartner.c` |
+| `versuch4_modell.py` | Profil gegen y = x/d, Fernfeld, Vergleich y gegen u, Modell b = Rand − ½·k·Anteil |
+| `versuch4_zaehlen.py` | Testabschnitt in 40 Blöcken; aus 3·2²¹ erzeugten Mustern werden 1.459.725 mit 10^0,5 ≤ d < 10¹⁴ in 27 Führerklassen ausgewertet; Abgleich Fach für Fach mit `quadratpartner.c` |
+| `versuch4_auswerten.py` | wendet die festgelegten Kriterien an |
+| `ausgabe/versuch4/erkundung.md` | Befunde der Erkundung (kein Test) |
+| `ausgabe/versuch4/vorhersage.md` | Festlegung vor der Messung: Modell, Kriterien, Schwellen |
+| `ausgabe/versuch4/ergebnis.md` | Ergebnis des Tests nach den festgelegten Kriterien |
+| `ausgabe/versuch4/bloecke_1e9.json`, `hauptfamilie_1e9.npz` | Zählblöcke des Tests: je Block, Seite und Führerklasse die Summe Σ a·C; rohe Zeichensummen der Hauptfamilie je Block |
+| `ausgabe/versuch4/probe_h6/` | Probe der Auswertung an Abstand 6 im selben Abschnitt (alte Daten, vor dem Test) |
+| `versuch4_nachlese.py`, `ausgabe/versuch4/nachlese.md` | nachträgliche Proben zum Testergebnis (nicht vorab festgelegt) |
+| `versuch4_bild.py`, `ausgabe/versuch4/profil.png` | Bild: Messwerte der vier Seiten gegen y, mit Vorhersage und Modell |
+
+Reihenfolge: Erkundung, Modell, Programme und Festlegung sind als Commit `4cef30b` hochgeladen worden, bevor der Testabschnitt
+gezählt wurde. Zähl- und Auswerteprogramm sind seither unverändert.
+
+Größen: y = x/d (Zählgrenze durch Führer des Musters), Einheit E = N/√x, b = Messwert einer Führerklasse / E, k = ΔK/E.
+
+**Erkundung (alte Daten, kein Test).** Für Muster mit d bis etwa x/25 („Fernfeld“) ist das Verhältnis Messwert / (−ΔK/2) mit 1
+vereinbar (0,96 bis 1,01 bei Fehlern von 0,02 bis 0,05). Zwischen d ≈ x/8 und d ≈ 400·x weicht der Messwert stark von −K/2 ab,
+auch auf Seiten ohne Fast-Paare: Bei d ≈ x steht ein Ausschlag von etwa −1,1 E, danach wechselt das Vorzeichen. Die Profile
+verschiedener Zählabschnitte fallen in y zusammen, in u = log d / log x schlechter (Quadratsumme 446 gegen 59 bei 48 Werten).
+
+**Test (10⁹ < p ≤ 2·10⁹, Abstände 12 und 36).**
+
+| Aussage | Ergebnis | Urteil nach festgelegtem Kriterium |
+|---|---|---|
+| Fernfeld, 12 größere Zahl: Verhältnis 1 | 0,943 ± 0,116 (Blockfehler) | vereinbar |
+| Fernfeld, 12 kleinere Zahl: Verhältnis 1 | 0,954 ± 0,137 | vereinbar |
+| Fernfeld, 36 kleinere Zahl: Verhältnis 1 | 0,796 ± 0,150 | vereinbar |
+| Fernfeld, drei Seiten zusammen: Steigung 1 | 0,915 ± 0,079 | vereinbar |
+| Fernfeld, 36 größere Zahl (keine Fast-Paare): b = 0 | −0,045 ± 0,042 | vereinbar |
+| Übergang, 12 größere Zahl | Quadratsumme 19,8 bei 8 Werten (Schwelle 20,09) | vereinbar, knapp |
+| Übergang, 12 kleinere Zahl | 15,0 | vereinbar |
+| Übergang, 36 kleinere Zahl | 5,0 | vereinbar |
+| Übergang, 36 größere Zahl (keine Fast-Paare) | 31,6 (Schwelle für „dagegen“ 26,12) | spricht dagegen |
+
+Damit wird die Aussage „der Übergang hängt nur von y und k ab, für jeden durch 3 teilbaren Abstand gleich“ nach der vorab
+festgelegten, modellabhängigen Schwelle verworfen. Das ist keine mathematische Widerlegung und kein unabhängig
+kalibrierter Signifikanznachweis. Bestanden hat die schärfste Einzelvorhersage: Auch die Seite ohne Fast-Paare zeigt bei d ≈ x den
+Ausschlag (vorhergesagt −1,09 ± 0,10, gemessen −0,99 ± 0,05). Die beiden einfachen Lesarten passen im Übergang gar nicht:
+„−k/2 überall“ ergibt Quadratsummen von 533 bis 1.760, „b = 0“ 364 bis 533.
+
+Nachlese (nachträglich): Die Abweichung der Nullseite sitzt in einer Klasse, Führer zwischen 10^8,5 und 10⁹ (20,2 von 31,6).
+Dort liegen die Abstände 6, 12 und 36 auf verschiedenen Höhen; b hängt dort offenbar auch vom Abstand selbst ab. Woran, ist offen.
+
+Grenzen: Der Test im Fernfeld trennt 1 von 0, aber nicht 1 von 0,88. Ein Abschnitt, zwei Abstände. Die vier Seiten sind nicht
+unabhängig. Kriterium 2 stützt sich auf das Münzwurf-Modell; dessen Fehler sind im Übergang im Mittel um den Faktor 1,11 kleiner
+als die Blockfehler. Verwandte Mathematik: Conrey, Farmer und Soundararajan, „Transition mean values of real characters“
+(https://arxiv.org/abs/math/9903197), für Summen über alle ungeraden Zahlen; ob sich das Profil hier daraus herleiten lässt,
+ist nicht geprüft.
+
+**Nachtrag zur Prüfung vom 18.11.2026:** Die „volle Kovarianz“ in der Festlegung ist die 2×2-Matrix der Modellparameter
+Rand und Anteil je Klasse. Sie berücksichtigt nicht alle Abhängigkeiten der Trainingsseiten und zwischen den Klassen.
+Die Blockfehler im Fernfeld berücksichtigen gemeinsame Blockbeiträge, setzen für ihre Interpretation aber weiterhin
+ausreichend unabhängige Blöcke voraus. Die 27 Klassen erfassen nicht alle 6.291.456 erzeugten Muster; Fernfeld
+(42.654 Muster) und Übergang verwenden die korrekt ausgewählten Teilmengen. Der Modellfit benutzt sechs Beobachtungen
+mit sechs unterschiedlichen k-Werten in zwei Gruppen, nicht exakt zwei k-Werte. Die ursprüngliche Festlegung, das Modell
+und die Testprogramme bleiben unverändert. Prüfumfang und Nachrechnungen stehen im
+[Prüfbericht](pruefung/2026-11-18/PRUEFBERICHT.md).
+
 
 ## Blätter
 
@@ -297,6 +433,8 @@ Die Korrekturblätter 1 bis 5 der Gesamtausgabe nennen jeden Punkt mit früherem
 **Dritte Prüfrunde von außen** (ChatGPT, anhand von Gesamtausgabe und Gesamtpaket): Das Prüfprogramm lief dort selbst durch
 (33 von 33 Prüfungen im damaligen Stand), die Auswertung aus den Zeichensummen ergab die gedruckten Ergebnisse. Beanstandet
 sind fünf Stellen im Formelanhang. Alle fünf treffen zu.
+**Vierte Prüfrunde von außen** (ChatGPT, zu Versuch 3, nach der Gesamtausgabe): drei Punkte – die Ausnahme der Regel für
+Quadratzahlen, Fehler ohne Kovarianzen, „durchgehend kleiner“. Alle drei treffen zu. Die Blätter der Gesamtausgabe sind nicht betroffen.
 
 Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 
@@ -311,6 +449,9 @@ Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 | F1.6 | Zähler π(x) − ω(m) ohne Voraussetzung (m = 210, x = 5 ergäbe −1) | Zahl der Primzahlen bis x, die m nicht teilen; π(x) − ω(m) nur für x ab dem größten Primfaktor von m |
 | F2.5 | A als „Grenzwert von M“ | M hat keinen Grenzwert; A ist der Wert, um den M im logarithmischen Mittel liegen sollte (unter GRH und LI) |
 | F5.7 | Verschiebung 0,575 und 0,840 ohne Angabe des Mittels | einfaches Mittel 0,575 und 0,840; gewichteter Messwert 0,570275 und 0,837477 |
+| Versuch 3, Regel | für h = a²: „einzelne Ausnahmen mit q = a + 1 liegen unter 100“ | höchstens ein Fast-Paar, (2a + 1, (a + 1)²), wenn a + 1 und 2a + 1 prim sind; über 100 zuerst bei a = 78: (157, 6.241) |
+| Versuch 3, Ergebnis | Steigung „1,02 ± 0,03“ und „0,88 ± 0,02“, Fehler ohne Kovarianzen zwischen den Seiten | 1,016 mit Blockfehler 0,050; 0,879 mit Blockfehler 0,063 |
+| Versuch 3, Ergebnis | „bis 10⁸ durchgehend kleiner als die Vorhersage“ | 22 von 23; bei h = 30, größere Zahl, 111,63 gegen 110,43 |
 
 Zu ungenau oder überholt waren außerdem: Blatt Z4 „vor dem Lauf festgelegt“ (jetzt die Reihenfolge oben), Blatt Z4 zweite Familie
 ohne Abstand zur Vorhersage, Blatt E7 Legende der Faustregel ohne „− 3“, Blatt 15 Karte „Unsere Wandfrage“ noch als offen,
@@ -332,5 +473,7 @@ Kein Messwert hat sich in einer der vier Runden geändert.
 - Von außen nachvollzogen (dritte Prüfrunde): `formeln_pruefen.py` samt Nachzählung der 606 Zeichensummen bis 10⁸ und die
   Auswertung aus den Zeichensummen.
 - Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, ob das Münzwurf-Modell zutrifft, und die Neuheit der Formel.
+- Versuch 3 und Versuch 4 stehen nicht in der Gesamtausgabe und sind von `formeln_pruefen.py` nicht erfasst. Von außen
+  nachgerechnet sind aus Versuch 3 die vier Werte für h = 12 und 36 bis 10⁸ und die Steigungen; Versuch 4 ist von außen ungeprüft.
 - Die Vermutung ist unbewiesen.
 - Das Repository ist privat; Einsicht gibt es nur auf Einladung.

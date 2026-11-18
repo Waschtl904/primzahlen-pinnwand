@@ -1,0 +1,1735 @@
+{
+  "scope": "1e9 < p <= 2e9; h12 and36 only; no model fitting",
+  "elapsed_seconds": 22.2995314560103,
+  "checks": {
+    "pair_counts": 80,
+    "K_blocks": 160,
+    "main_family_block_estimates": 160,
+    "raw_sign_sums": 5280
+  },
+  "max_beta_difference": 1.1546319456101628e-14,
+  "totals": [
+    {
+      "h": 12,
+      "side": "gross",
+      "pairs": 5927939,
+      "K": 248,
+      "prediction": -124.0,
+      "beta": -114.5962591988772,
+      "sigma_coin_model": 34.29910582671261
+    },
+    {
+      "h": 12,
+      "side": "klein",
+      "pairs": 5927939,
+      "K": 179,
+      "prediction": -89.5,
+      "beta": -66.65427413834361,
+      "sigma_coin_model": 31.883522470048543
+    },
+    {
+      "h": 36,
+      "side": "gross",
+      "pairs": 5927187,
+      "K": 0,
+      "prediction": 0.0,
+      "beta": 2.605214177193844,
+      "sigma_coin_model": 22.512080779259236
+    },
+    {
+      "h": 36,
+      "side": "klein",
+      "pairs": 5927187,
+      "K": 133,
+      "prediction": -66.5,
+      "beta": -62.294579096933205,
+      "sigma_coin_model": 28.415781265121364
+    }
+  ],
+  "blocks": [
+    {
+      "lo": 1000000000,
+      "hi": 1025000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 153622,
+          "K": 5,
+          "beta": 5.075351521687396,
+          "beta_from_supplied_npz": 5.075351521687391,
+          "sigma_coin_model": 5.521507197609472
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 153622,
+          "K": 6,
+          "beta": -6.878348752650308,
+          "beta_from_supplied_npz": -6.878348752650304,
+          "sigma_coin_model": 5.132643973080197
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 153581,
+          "K": 0,
+          "beta": 0.623552826338766,
+          "beta_from_supplied_npz": 0.6235528263387677,
+          "sigma_coin_model": 3.6237653612880565
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 153581,
+          "K": 3,
+          "beta": -5.520542426792256,
+          "beta_from_supplied_npz": -5.520542426792255,
+          "sigma_coin_model": 4.574082905626159
+        }
+      ]
+    },
+    {
+      "lo": 1025000000,
+      "hi": 1050000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 153604,
+          "K": 9,
+          "beta": -2.159664841070687,
+          "beta_from_supplied_npz": -2.1596648410706805,
+          "sigma_coin_model": 5.521183708652672
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 153604,
+          "K": 7,
+          "beta": -2.6630904397839035,
+          "beta_from_supplied_npz": -2.6630904397839026,
+          "sigma_coin_model": 5.132343266482333
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 153268,
+          "K": 0,
+          "beta": -6.754223920565927,
+          "beta_from_supplied_npz": -6.754223920565925,
+          "sigma_coin_model": 3.6200708383789397
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 153268,
+          "K": 7,
+          "beta": -6.722093283928798,
+          "beta_from_supplied_npz": -6.722093283928794,
+          "sigma_coin_model": 4.569419509297146
+        }
+      ]
+    },
+    {
+      "lo": 1050000000,
+      "hi": 1075000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 152471,
+          "K": 10,
+          "beta": 4.836003051745856,
+          "beta_from_supplied_npz": 4.8360030517458545,
+          "sigma_coin_model": 5.500783591474555
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 152471,
+          "K": 8,
+          "beta": -5.2247426292371575,
+          "beta_from_supplied_npz": -5.224742629237156,
+          "sigma_coin_model": 5.113379868493876
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 152152,
+          "K": 0,
+          "beta": 5.586041508696333,
+          "beta_from_supplied_npz": 5.58604150869633,
+          "sigma_coin_model": 3.606867233818333
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 152152,
+          "K": 2,
+          "beta": 0.13827394138581095,
+          "beta_from_supplied_npz": 0.13827394138580917,
+          "sigma_coin_model": 4.552753313809299
+        }
+      ]
+    },
+    {
+      "lo": 1075000000,
+      "hi": 1100000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 152409,
+          "K": 12,
+          "beta": -6.181165029410301,
+          "beta_from_supplied_npz": -6.181165029410296,
+          "sigma_coin_model": 5.499665073001305
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 152409,
+          "K": 7,
+          "beta": -1.0261240350276082,
+          "beta_from_supplied_npz": -1.0261240350276162,
+          "sigma_coin_model": 5.1123401239286625
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 152473,
+          "K": 0,
+          "beta": 1.4353084595826497,
+          "beta_from_supplied_npz": 1.435308459582646,
+          "sigma_coin_model": 3.6106699914588183
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 152473,
+          "K": 4,
+          "beta": 3.7200452709476908,
+          "beta_from_supplied_npz": 3.720045270947691,
+          "sigma_coin_model": 4.5575533289823005
+        }
+      ]
+    },
+    {
+      "lo": 1100000000,
+      "hi": 1125000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 151882,
+          "K": 8,
+          "beta": -8.445269138688147,
+          "beta_from_supplied_npz": -8.44526913868814,
+          "sigma_coin_model": 5.49014846541565
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 151882,
+          "K": 3,
+          "beta": 0.7475355641720585,
+          "beta_from_supplied_npz": 0.7475355641720587,
+          "sigma_coin_model": 5.103493742529426
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 151895,
+          "K": 0,
+          "beta": -1.0278697198593632,
+          "beta_from_supplied_npz": -1.027869719859364,
+          "sigma_coin_model": 3.603819766009144
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 151895,
+          "K": 5,
+          "beta": -3.0769159256899288,
+          "beta_from_supplied_npz": -3.076915925689927,
+          "sigma_coin_model": 4.548906660115776
+        }
+      ]
+    },
+    {
+      "lo": 1125000000,
+      "hi": 1150000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 151948,
+          "K": 9,
+          "beta": -6.037890393567059,
+          "beta_from_supplied_npz": -6.037890393567059,
+          "sigma_coin_model": 5.491341202022635
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 151948,
+          "K": 12,
+          "beta": -1.0919582542959985,
+          "beta_from_supplied_npz": -1.0919582542959978,
+          "sigma_coin_model": 5.104602478267371
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 152211,
+          "K": 0,
+          "beta": 3.530290126676479,
+          "beta_from_supplied_npz": 3.5302901266764737,
+          "sigma_coin_model": 3.607566483716207
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 152211,
+          "K": 5,
+          "beta": 9.555793470548814,
+          "beta_from_supplied_npz": 9.555793470548812,
+          "sigma_coin_model": 4.553635939113573
+        }
+      ]
+    },
+    {
+      "lo": 1150000000,
+      "hi": 1175000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 151472,
+          "K": 8,
+          "beta": -9.00046848998191,
+          "beta_from_supplied_npz": -9.00046848998191,
+          "sigma_coin_model": 5.482733228515781
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 151472,
+          "K": 5,
+          "beta": 6.608669092322778,
+          "beta_from_supplied_npz": 6.608669092322779,
+          "sigma_coin_model": 5.09660073856856
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 152033,
+          "K": 0,
+          "beta": 1.714172648398705,
+          "beta_from_supplied_npz": 1.7141726483987079,
+          "sigma_coin_model": 3.6054564697215508
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 152033,
+          "K": 1,
+          "beta": 1.5939289329465554,
+          "beta_from_supplied_npz": 1.5939289329465516,
+          "sigma_coin_model": 4.55097258263727
+        }
+      ]
+    },
+    {
+      "lo": 1175000000,
+      "hi": 1200000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 151132,
+          "K": 8,
+          "beta": -6.683935071202075,
+          "beta_from_supplied_npz": -6.683935071202072,
+          "sigma_coin_model": 5.476576392441018
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 151132,
+          "K": 5,
+          "beta": -0.6296643920039626,
+          "beta_from_supplied_npz": -0.6296643920039633,
+          "sigma_coin_model": 5.090877510029428
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 150856,
+          "K": 0,
+          "beta": 0.20189684759172782,
+          "beta_from_supplied_npz": 0.20189684759173196,
+          "sigma_coin_model": 3.5914730994422968
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 150856,
+          "K": 5,
+          "beta": -9.282115309385265,
+          "beta_from_supplied_npz": -9.282115309385269,
+          "sigma_coin_model": 4.533322131081918
+        }
+      ]
+    },
+    {
+      "lo": 1200000000,
+      "hi": 1225000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 151045,
+          "K": 5,
+          "beta": -3.036493716911208,
+          "beta_from_supplied_npz": -3.0364937169112154,
+          "sigma_coin_model": 5.474999854264373
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 151045,
+          "K": 3,
+          "beta": 2.088493309532234,
+          "beta_from_supplied_npz": 2.088493309532239,
+          "sigma_coin_model": 5.08941200271755
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 150796,
+          "K": 0,
+          "beta": -3.457490968985465,
+          "beta_from_supplied_npz": -3.4574909689854665,
+          "sigma_coin_model": 3.5907588096003518
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 150796,
+          "K": 6,
+          "beta": 1.7023350864143363,
+          "beta_from_supplied_npz": 1.702335086414341,
+          "sigma_coin_model": 4.53242052167017
+        }
+      ]
+    },
+    {
+      "lo": 1225000000,
+      "hi": 1250000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 150410,
+          "K": 5,
+          "beta": -13.671714505035686,
+          "beta_from_supplied_npz": -13.671714505035686,
+          "sigma_coin_model": 5.463479159834063
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 150410,
+          "K": 6,
+          "beta": -3.321568121797919,
+          "beta_from_supplied_npz": -3.321568121797919,
+          "sigma_coin_model": 5.078702676311341
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 150796,
+          "K": 0,
+          "beta": -3.1304062621540703,
+          "beta_from_supplied_npz": -3.1304062621540685,
+          "sigma_coin_model": 3.5907588096003518
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 150796,
+          "K": 3,
+          "beta": 0.0952330328851465,
+          "beta_from_supplied_npz": 0.09523303288514527,
+          "sigma_coin_model": 4.53242052167017
+        }
+      ]
+    },
+    {
+      "lo": 1250000000,
+      "hi": 1275000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 150510,
+          "K": 6,
+          "beta": -7.300304862349195,
+          "beta_from_supplied_npz": -7.300304862349201,
+          "sigma_coin_model": 5.4652950535126275
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 150510,
+          "K": 6,
+          "beta": -7.192731212224945,
+          "beta_from_supplied_npz": -7.1927312122249445,
+          "sigma_coin_model": 5.080390682033596
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 150053,
+          "K": 0,
+          "beta": 6.099927403229336,
+          "beta_from_supplied_npz": 6.099927403229337,
+          "sigma_coin_model": 3.5819017170098246
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 150053,
+          "K": 3,
+          "beta": -1.6299482103992076,
+          "beta_from_supplied_npz": -1.6299482103992087,
+          "sigma_coin_model": 4.521240693018826
+        }
+      ]
+    },
+    {
+      "lo": 1275000000,
+      "hi": 1300000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 149561,
+          "K": 7,
+          "beta": 2.143898269074425,
+          "beta_from_supplied_npz": 2.1438982690744313,
+          "sigma_coin_model": 5.4480378396987295
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 149561,
+          "K": 3,
+          "beta": -6.834658711652738,
+          "beta_from_supplied_npz": -6.834658711652729,
+          "sigma_coin_model": 5.064348842132997
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 149776,
+          "K": 0,
+          "beta": 1.5804338952721217,
+          "beta_from_supplied_npz": 1.5804338952721173,
+          "sigma_coin_model": 3.57859406872384
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 149776,
+          "K": 4,
+          "beta": 0.9136462650603321,
+          "beta_from_supplied_npz": 0.9136462650603369,
+          "sigma_coin_model": 4.517065627589819
+        }
+      ]
+    },
+    {
+      "lo": 1300000000,
+      "hi": 1325000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 149619,
+          "K": 9,
+          "beta": -0.6837082103959535,
+          "beta_from_supplied_npz": -0.6837082103959476,
+          "sigma_coin_model": 5.449094116287047
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 149619,
+          "K": 1,
+          "beta": -1.0813021572683001,
+          "beta_from_supplied_npz": -1.0813021572683013,
+          "sigma_coin_model": 5.065330728322927
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 149991,
+          "K": 0,
+          "beta": -1.6619636430739517,
+          "beta_from_supplied_npz": -1.6619636430739477,
+          "sigma_coin_model": 3.5811616423324106
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 149991,
+          "K": 3,
+          "beta": -11.422156130677246,
+          "beta_from_supplied_npz": -11.422156130677246,
+          "sigma_coin_model": 4.520306536804682
+        }
+      ]
+    },
+    {
+      "lo": 1325000000,
+      "hi": 1350000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 149781,
+          "K": 5,
+          "beta": -5.71978931110733,
+          "beta_from_supplied_npz": -5.719789311107335,
+          "sigma_coin_model": 5.452043322022289
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 149781,
+          "K": 5,
+          "beta": 6.830908919193369,
+          "beta_from_supplied_npz": 6.830908919193371,
+          "sigma_coin_model": 5.068072230326025
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 149420,
+          "K": 0,
+          "beta": 1.221120195277483,
+          "beta_from_supplied_npz": 1.2211201952774793,
+          "sigma_coin_model": 3.5743385891594524
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 149420,
+          "K": 4,
+          "beta": -8.359198331389276,
+          "beta_from_supplied_npz": -8.35919833138927,
+          "sigma_coin_model": 4.511694166032554
+        }
+      ]
+    },
+    {
+      "lo": 1350000000,
+      "hi": 1375000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 149632,
+          "K": 5,
+          "beta": 2.4268027616678176,
+          "beta_from_supplied_npz": 2.4268027616678123,
+          "sigma_coin_model": 5.449330839847698
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 149632,
+          "K": 6,
+          "beta": 0.6835980583591249,
+          "beta_from_supplied_npz": 0.6835980583591234,
+          "sigma_coin_model": 5.0655507801517805
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 149505,
+          "K": 0,
+          "beta": -0.36965310142145347,
+          "beta_from_supplied_npz": -0.369653101421447,
+          "sigma_coin_model": 3.575355104968243
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 149505,
+          "K": 1,
+          "beta": -1.0924230649102336,
+          "beta_from_supplied_npz": -1.0924230649102313,
+          "sigma_coin_model": 4.51297725892647
+        }
+      ]
+    },
+    {
+      "lo": 1375000000,
+      "hi": 1400000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 148643,
+          "K": 3,
+          "beta": -2.8154118062034574,
+          "beta_from_supplied_npz": -2.8154118062034668,
+          "sigma_coin_model": 5.431292174625798
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 148643,
+          "K": 4,
+          "beta": -3.189596882816998,
+          "beta_from_supplied_npz": -3.1895968828169976,
+          "sigma_coin_model": 5.048782524126745
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 149611,
+          "K": 0,
+          "beta": 2.921174336152937,
+          "beta_from_supplied_npz": 2.92117433615294,
+          "sigma_coin_model": 3.5766223551898597
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 149611,
+          "K": 3,
+          "beta": -5.79572323047081,
+          "beta_from_supplied_npz": -5.79572323047081,
+          "sigma_coin_model": 4.5145768403005215
+        }
+      ]
+    },
+    {
+      "lo": 1400000000,
+      "hi": 1425000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 148882,
+          "K": 12,
+          "beta": 4.8488576431915105,
+          "beta_from_supplied_npz": 4.848857643191508,
+          "sigma_coin_model": 5.435656851940865
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 148882,
+          "K": 3,
+          "beta": -2.3297570864831396,
+          "beta_from_supplied_npz": -2.329757086483139,
+          "sigma_coin_model": 5.052839810283198
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 148557,
+          "K": 0,
+          "beta": 2.426880386016077,
+          "beta_from_supplied_npz": 2.4268803860160757,
+          "sigma_coin_model": 3.5640015489558268
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 148557,
+          "K": 2,
+          "beta": -4.910072818404733,
+          "beta_from_supplied_npz": -4.910072818404732,
+          "sigma_coin_model": 4.49864627960059
+        }
+      ]
+    },
+    {
+      "lo": 1425000000,
+      "hi": 1450000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 148374,
+          "K": 6,
+          "beta": -8.563179574697951,
+          "beta_from_supplied_npz": -8.563179574697957,
+          "sigma_coin_model": 5.42637543049213
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 148374,
+          "K": 4,
+          "beta": -2.302378702895215,
+          "beta_from_supplied_npz": -2.302378702895218,
+          "sigma_coin_model": 5.0442120515652356
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 148090,
+          "K": 0,
+          "beta": -1.4682726062282885,
+          "beta_from_supplied_npz": -1.4682726062282816,
+          "sigma_coin_model": 3.55839528733283
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 148090,
+          "K": 1,
+          "beta": -3.038488803556608,
+          "beta_from_supplied_npz": -3.0384888035566076,
+          "sigma_coin_model": 4.49156979895199
+        }
+      ]
+    },
+    {
+      "lo": 1450000000,
+      "hi": 1475000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 148469,
+          "K": 8,
+          "beta": -6.091723239463577,
+          "beta_from_supplied_npz": -6.091723239463579,
+          "sigma_coin_model": 5.428112335799315
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 148469,
+          "K": 6,
+          "beta": 0.9102261341851374,
+          "beta_from_supplied_npz": 0.9102261341851452,
+          "sigma_coin_model": 5.045826631830674
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 148044,
+          "K": 0,
+          "beta": -3.3700511263106243,
+          "beta_from_supplied_npz": -3.370051126310627,
+          "sigma_coin_model": 3.557842586622718
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 148044,
+          "K": 6,
+          "beta": -7.113932522346257,
+          "beta_from_supplied_npz": -7.113932522346255,
+          "sigma_coin_model": 4.49087215475652
+        }
+      ]
+    },
+    {
+      "lo": 1475000000,
+      "hi": 1500000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 148342,
+          "K": 2,
+          "beta": 1.1344200621325626,
+          "beta_from_supplied_npz": 1.134420062132555,
+          "sigma_coin_model": 5.42579024246293
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 148342,
+          "K": 3,
+          "beta": -8.058825640333595,
+          "beta_from_supplied_npz": -8.058825640333595,
+          "sigma_coin_model": 5.043668076577302
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 148870,
+          "K": 0,
+          "beta": 2.4742880993085667,
+          "beta_from_supplied_npz": 2.474288099308564,
+          "sigma_coin_model": 3.5677541338703667
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 148870,
+          "K": 3,
+          "beta": 1.532205591497621,
+          "beta_from_supplied_npz": 1.5322055914976223,
+          "sigma_coin_model": 4.503382964456865
+        }
+      ]
+    },
+    {
+      "lo": 1500000000,
+      "hi": 1525000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 147608,
+          "K": 8,
+          "beta": 4.06461579654735,
+          "beta_from_supplied_npz": 4.064615796547351,
+          "sigma_coin_model": 5.412350122069318
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 147608,
+          "K": 1,
+          "beta": -1.2911012898572727,
+          "beta_from_supplied_npz": -1.2911012898572638,
+          "sigma_coin_model": 5.031174503633014
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 148187,
+          "K": 0,
+          "beta": 6.179606069516991,
+          "beta_from_supplied_npz": 6.179606069516992,
+          "sigma_coin_model": 3.559560483632721
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 148187,
+          "K": 2,
+          "beta": 0.08818875918782343,
+          "beta_from_supplied_npz": 0.08818875918781977,
+          "sigma_coin_model": 4.493040563183572
+        }
+      ]
+    },
+    {
+      "lo": 1525000000,
+      "hi": 1550000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 147700,
+          "K": 5,
+          "beta": -5.687685496596435,
+          "beta_from_supplied_npz": -5.687685496596428,
+          "sigma_coin_model": 5.414036543699309
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 147700,
+          "K": 4,
+          "beta": -3.1647626143187,
+          "beta_from_supplied_npz": -3.164762614318706,
+          "sigma_coin_model": 5.032742155635531
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 147564,
+          "K": 0,
+          "beta": -2.803199691505268,
+          "beta_from_supplied_npz": -2.8031996915052724,
+          "sigma_coin_model": 3.5520701441307785
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 147564,
+          "K": 2,
+          "beta": -5.417884963977109,
+          "beta_from_supplied_npz": -5.417884963977104,
+          "sigma_coin_model": 4.483585912990384
+        }
+      ]
+    },
+    {
+      "lo": 1550000000,
+      "hi": 1575000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146940,
+          "K": 6,
+          "beta": -3.6261339489112374,
+          "beta_from_supplied_npz": -3.6261339489112414,
+          "sigma_coin_model": 5.400089439745158
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146940,
+          "K": 4,
+          "beta": 2.409321309436307,
+          "beta_from_supplied_npz": 2.4093213094363133,
+          "sigma_coin_model": 5.0197773044653315
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 147104,
+          "K": 0,
+          "beta": 1.668132459684299,
+          "beta_from_supplied_npz": 1.6681324596842997,
+          "sigma_coin_model": 3.5465294037358044
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 147104,
+          "K": 5,
+          "beta": -2.3175605834806294,
+          "beta_from_supplied_npz": -2.317560583480631,
+          "sigma_coin_model": 4.4765921362420595
+        }
+      ]
+    },
+    {
+      "lo": 1575000000,
+      "hi": 1600000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146985,
+          "K": 7,
+          "beta": -1.633427551691676,
+          "beta_from_supplied_npz": -1.633427551691682,
+          "sigma_coin_model": 5.400916258252019
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146985,
+          "K": 5,
+          "beta": -1.2169680052162979,
+          "beta_from_supplied_npz": -1.2169680052162937,
+          "sigma_coin_model": 5.0205458926196505
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146989,
+          "K": 0,
+          "beta": 1.3402999194958651,
+          "beta_from_supplied_npz": 1.3402999194958627,
+          "sigma_coin_model": 3.5451428655622594
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146989,
+          "K": 1,
+          "beta": -2.5452279522693857,
+          "beta_from_supplied_npz": -2.5452279522693853,
+          "sigma_coin_model": 4.474841984141881
+        }
+      ]
+    },
+    {
+      "lo": 1600000000,
+      "hi": 1625000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146418,
+          "K": 6,
+          "beta": -0.915349640320279,
+          "beta_from_supplied_npz": -0.9153496403202757,
+          "sigma_coin_model": 5.39048907697279
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146418,
+          "K": 3,
+          "beta": -4.494772202082874,
+          "beta_from_supplied_npz": -4.494772202082881,
+          "sigma_coin_model": 5.010853066506479
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146601,
+          "K": 0,
+          "beta": 1.3887693508536059,
+          "beta_from_supplied_npz": 1.3887693508536063,
+          "sigma_coin_model": 3.5404607997178172
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146601,
+          "K": 2,
+          "beta": -0.966865817526094,
+          "beta_from_supplied_npz": -0.9668658175260961,
+          "sigma_coin_model": 4.468932065809182
+        }
+      ]
+    },
+    {
+      "lo": 1625000000,
+      "hi": 1650000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146901,
+          "K": 4,
+          "beta": 0.46994619082746514,
+          "beta_from_supplied_npz": 0.46994619082747313,
+          "sigma_coin_model": 5.399372761290322
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146901,
+          "K": 7,
+          "beta": -2.8980120469008095,
+          "beta_from_supplied_npz": -2.8980120469008126,
+          "sigma_coin_model": 5.019111099528852
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146577,
+          "K": 0,
+          "beta": -0.0898775320186429,
+          "beta_from_supplied_npz": -0.0898775320186424,
+          "sigma_coin_model": 3.5401709840374203
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146577,
+          "K": 4,
+          "beta": 0.06618097149853219,
+          "beta_from_supplied_npz": 0.06618097149853004,
+          "sigma_coin_model": 4.468566247159981
+        }
+      ]
+    },
+    {
+      "lo": 1650000000,
+      "hi": 1675000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146633,
+          "K": 7,
+          "beta": -3.3371372957429193,
+          "beta_from_supplied_npz": -3.3371372957429237,
+          "sigma_coin_model": 5.394445318731219
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146633,
+          "K": 6,
+          "beta": -5.030754366841046,
+          "beta_from_supplied_npz": -5.030754366841052,
+          "sigma_coin_model": 5.0145306819999895
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146018,
+          "K": 0,
+          "beta": -3.762632183555163,
+          "beta_from_supplied_npz": -3.762632183555162,
+          "sigma_coin_model": 3.533413969056119
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146018,
+          "K": 5,
+          "beta": 3.0722639990223177,
+          "beta_from_supplied_npz": 3.0722639990223137,
+          "sigma_coin_model": 4.460037232823345
+        }
+      ]
+    },
+    {
+      "lo": 1675000000,
+      "hi": 1700000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146756,
+          "K": 5,
+          "beta": 0.4709960330419485,
+          "beta_from_supplied_npz": 0.4709960330419514,
+          "sigma_coin_model": 5.396707352817233
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146756,
+          "K": 2,
+          "beta": 1.0826877249298712,
+          "beta_from_supplied_npz": 1.0826877249298597,
+          "sigma_coin_model": 5.016633407796219
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146113,
+          "K": 0,
+          "beta": 1.7024525467282472,
+          "beta_from_supplied_npz": 1.7024525467282485,
+          "sigma_coin_model": 3.5345632100640376
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146113,
+          "K": 5,
+          "beta": -1.4278550176053482,
+          "beta_from_supplied_npz": -1.427855017605354,
+          "sigma_coin_model": 4.461487857553335
+        }
+      ]
+    },
+    {
+      "lo": 1700000000,
+      "hi": 1725000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 146102,
+          "K": 5,
+          "beta": -9.885415388102423,
+          "beta_from_supplied_npz": -9.885415388102427,
+          "sigma_coin_model": 5.38466904593181
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 146102,
+          "K": 2,
+          "beta": -5.70265053654629,
+          "beta_from_supplied_npz": -5.702650536546291,
+          "sigma_coin_model": 5.0054429228307535
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146351,
+          "K": 0,
+          "beta": 2.6522105132548504,
+          "beta_from_supplied_npz": 2.6522105132548504,
+          "sigma_coin_model": 3.537440721850876
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146351,
+          "K": 5,
+          "beta": -9.962429733978055,
+          "beta_from_supplied_npz": -9.96242973397805,
+          "sigma_coin_model": 4.465119984957478
+        }
+      ]
+    },
+    {
+      "lo": 1725000000,
+      "hi": 1750000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145874,
+          "K": 3,
+          "beta": -4.491683727324263,
+          "beta_from_supplied_npz": -4.491683727324265,
+          "sigma_coin_model": 5.380465873178351
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145874,
+          "K": 3,
+          "beta": 5.692182924682967,
+          "beta_from_supplied_npz": 5.6921829246829665,
+          "sigma_coin_model": 5.001535766953062
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 145558,
+          "K": 0,
+          "beta": -1.1172372579705272,
+          "beta_from_supplied_npz": -1.117237257970528,
+          "sigma_coin_model": 3.5278439278769556
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 145558,
+          "K": 3,
+          "beta": 5.025226800482566,
+          "beta_from_supplied_npz": 5.025226800482563,
+          "sigma_coin_model": 4.45300647128083
+        }
+      ]
+    },
+    {
+      "lo": 1750000000,
+      "hi": 1775000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145484,
+          "K": 4,
+          "beta": -1.685390338013259,
+          "beta_from_supplied_npz": -1.685390338013257,
+          "sigma_coin_model": 5.373268613572547
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145484,
+          "K": 3,
+          "beta": -1.9874819103153702,
+          "beta_from_supplied_npz": -1.9874819103153727,
+          "sigma_coin_model": 4.994845388797906
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 145491,
+          "K": 0,
+          "beta": 1.6348681701378487,
+          "beta_from_supplied_npz": 1.6348681701378507,
+          "sigma_coin_model": 3.527031905353105
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 145491,
+          "K": 0,
+          "beta": -0.4537686480586882,
+          "beta_from_supplied_npz": -0.453768648058696,
+          "sigma_coin_model": 4.451981499193782
+        }
+      ]
+    },
+    {
+      "lo": 1775000000,
+      "hi": 1800000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145601,
+          "K": 6,
+          "beta": -0.7685848424620252,
+          "beta_from_supplied_npz": -0.7685848424620171,
+          "sigma_coin_model": 5.375428803291301
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145601,
+          "K": 6,
+          "beta": -6.8180505923305565,
+          "beta_from_supplied_npz": -6.818050592330563,
+          "sigma_coin_model": 4.996853442820814
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 146059,
+          "K": 0,
+          "beta": -3.0423852849705324,
+          "beta_from_supplied_npz": -3.0423852849705297,
+          "sigma_coin_model": 3.533910003122969
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 146059,
+          "K": 2,
+          "beta": 3.1659336711790056,
+          "beta_from_supplied_npz": 3.1659336711790034,
+          "sigma_coin_model": 4.460663349781696
+        }
+      ]
+    },
+    {
+      "lo": 1800000000,
+      "hi": 1825000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145324,
+          "K": 7,
+          "beta": -3.9425231101064115,
+          "beta_from_supplied_npz": -3.9425231101064173,
+          "sigma_coin_model": 5.370313101336857
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145324,
+          "K": 5,
+          "beta": -5.607820342289623,
+          "beta_from_supplied_npz": -5.607820342289621,
+          "sigma_coin_model": 4.992098024442309
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 144690,
+          "K": 0,
+          "beta": 0.19257787877099464,
+          "beta_from_supplied_npz": 0.19257787877099378,
+          "sigma_coin_model": 3.5173094766012363
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 144690,
+          "K": 3,
+          "beta": 2.372838494142254,
+          "beta_from_supplied_npz": 2.3728384941422482,
+          "sigma_coin_model": 4.439709403535998
+        }
+      ]
+    },
+    {
+      "lo": 1825000000,
+      "hi": 1850000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145289,
+          "K": 4,
+          "beta": -5.192906005161152,
+          "beta_from_supplied_npz": -5.19290600516116,
+          "sigma_coin_model": 5.369666366189553
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145289,
+          "K": 2,
+          "beta": 3.932357829509975,
+          "beta_from_supplied_npz": 3.9323578295099795,
+          "sigma_coin_model": 4.991496836915573
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 145025,
+          "K": 0,
+          "beta": -1.1661135862469347,
+          "beta_from_supplied_npz": -1.1661135862469354,
+          "sigma_coin_model": 3.5213789265835382
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 145025,
+          "K": 4,
+          "beta": 0.4710489762363683,
+          "beta_from_supplied_npz": 0.4710489762363686,
+          "sigma_coin_model": 4.444846050019294
+        }
+      ]
+    },
+    {
+      "lo": 1850000000,
+      "hi": 1875000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 145070,
+          "K": 5,
+          "beta": 5.61609315632497,
+          "beta_from_supplied_npz": 5.616093156324973,
+          "sigma_coin_model": 5.365617882097902
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 145070,
+          "K": 3,
+          "beta": -5.592473923579436,
+          "beta_from_supplied_npz": -5.5924739235794405,
+          "sigma_coin_model": 4.987733475440264
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 145393,
+          "K": 0,
+          "beta": 3.4161486135005954,
+          "beta_from_supplied_npz": 3.4161486135005985,
+          "sigma_coin_model": 3.525843834090886
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 145393,
+          "K": 4,
+          "beta": -0.2637871299798551,
+          "beta_from_supplied_npz": -0.2637871299798582,
+          "sigma_coin_model": 4.450481861135194
+        }
+      ]
+    },
+    {
+      "lo": 1875000000,
+      "hi": 1900000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 144936,
+          "K": 3,
+          "beta": -6.511090374539666,
+          "beta_from_supplied_npz": -6.511090374539665,
+          "sigma_coin_model": 5.363139220400438
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 144936,
+          "K": 4,
+          "beta": 1.3453932524973207,
+          "beta_from_supplied_npz": 1.3453932524973273,
+          "sigma_coin_model": 4.985429378466833
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 144946,
+          "K": 0,
+          "beta": -3.869790101060258,
+          "beta_from_supplied_npz": -3.86979010106026,
+          "sigma_coin_model": 3.5204196891064075
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 144946,
+          "K": 5,
+          "beta": 0.767708896974316,
+          "beta_from_supplied_npz": 0.7677088969743152,
+          "sigma_coin_model": 4.443635256463659
+        }
+      ]
+    },
+    {
+      "lo": 1900000000,
+      "hi": 1925000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 144510,
+          "K": 5,
+          "beta": 2.814411624041976,
+          "beta_from_supplied_npz": 2.814411624041972,
+          "sigma_coin_model": 5.355251674892725
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 144510,
+          "K": 3,
+          "beta": 3.8442029640044764,
+          "beta_from_supplied_npz": 3.844202964004478,
+          "sigma_coin_model": 4.978097329179622
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 144095,
+          "K": 0,
+          "beta": -4.754826453603306,
+          "beta_from_supplied_npz": -4.754826453603307,
+          "sigma_coin_model": 3.5100700160413076
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 144095,
+          "K": 4,
+          "beta": -1.7574807525206946,
+          "beta_from_supplied_npz": -1.7574807525206906,
+          "sigma_coin_model": 4.4305714242543175
+        }
+      ]
+    },
+    {
+      "lo": 1925000000,
+      "hi": 1950000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 144321,
+          "K": 5,
+          "beta": -6.1731756297987195,
+          "beta_from_supplied_npz": -6.173175629798712,
+          "sigma_coin_model": 5.35174854804907
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 144321,
+          "K": 3,
+          "beta": 1.7391518954617777,
+          "beta_from_supplied_npz": 1.7391518954617713,
+          "sigma_coin_model": 4.974840917073738
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 144217,
+          "K": 0,
+          "beta": -3.618717477057768,
+          "beta_from_supplied_npz": -3.6187174770577695,
+          "sigma_coin_model": 3.5115556260170946
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 144217,
+          "K": 2,
+          "beta": -3.770613145678523,
+          "beta_from_supplied_npz": -3.7706131456785257,
+          "sigma_coin_model": 4.432446629328925
+        }
+      ]
+    },
+    {
+      "lo": 1950000000,
+      "hi": 1975000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 144028,
+          "K": 6,
+          "beta": -4.281153222691916,
+          "beta_from_supplied_npz": -4.281153222691912,
+          "sigma_coin_model": 5.346313237171995
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 144028,
+          "K": 5,
+          "beta": -7.665931320818774,
+          "beta_from_supplied_npz": -7.665931320818769,
+          "sigma_coin_model": 4.969788398872347
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 144322,
+          "K": 0,
+          "beta": 2.1906628663863548,
+          "beta_from_supplied_npz": 2.190662866386356,
+          "sigma_coin_model": 3.5128337217094088
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 144322,
+          "K": 3,
+          "beta": -0.1560268652640746,
+          "beta_from_supplied_npz": -0.15602686526407536,
+          "sigma_coin_model": 4.434059900353705
+        }
+      ]
+    },
+    {
+      "lo": 1975000000,
+      "hi": 2000000000,
+      "cases": [
+        {
+          "h": 12,
+          "side": "gross",
+          "pairs": 143651,
+          "K": 5,
+          "beta": -3.975280547613565,
+          "beta_from_supplied_npz": -3.975280547613566,
+          "sigma_coin_model": 5.339311540366283
+        },
+        {
+          "h": 12,
+          "side": "klein",
+          "pairs": 143651,
+          "K": 5,
+          "beta": -1.2734769470621674,
+          "beta_from_supplied_npz": -1.273476947062168,
+          "sigma_coin_model": 4.963279810614646
+        },
+        {
+          "h": 36,
+          "side": "gross",
+          "pairs": 143909,
+          "K": 0,
+          "beta": -4.110890027089447,
+          "beta_from_supplied_npz": -4.110890027089446,
+          "sigma_coin_model": 3.507803858840649
+        },
+        {
+          "h": 36,
+          "side": "klein",
+          "pairs": 143909,
+          "K": 1,
+          "beta": 0.4276794109463804,
+          "beta_from_supplied_npz": 0.4276794109463768,
+          "sigma_coin_model": 4.427710976659191
+        }
+      ]
+    }
+  ],
+  "source_files": {
+    "bloecke_1e9.json": "47334c41d87db635ba37d1f58dc4ad8e06e9eeabff9ca3b0f99af81c54b9f664",
+    "hauptfamilie_1e9.npz": "05014aadaac95898526ae47f5859d23dc90eb493ee2734cfbded8238eef68520"
+  }
+}

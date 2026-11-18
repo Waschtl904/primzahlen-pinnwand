@@ -1,0 +1,36 @@
+{
+  "denominators_checked": 4,
+  "main_family_block_points_checked": 160,
+  "independent_c_pair_counts_checked": 2,
+  "independent_c_prime_count": 47374753,
+  "cases": [
+    {
+      "case": "12_gross",
+      "D_from_classes": 5038.927730152303,
+      "D_from_independent_recount": 5038.927730152301,
+      "max_beta_difference": 5.63343149906359e-10,
+      "rounding_error_bound": 1.0915042434700209e-09
+    },
+    {
+      "case": "12_klein",
+      "D_from_classes": 5831.377195294237,
+      "D_from_independent_recount": 5831.377195294235,
+      "max_beta_difference": 2.781135322038608e-10,
+      "rounding_error_bound": 9.431753110463099e-10
+    },
+    {
+      "case": "36_gross",
+      "D_from_classes": 11695.461195607892,
+      "D_from_independent_recount": 11695.461195607892,
+      "max_beta_difference": 1.4681034166130758e-10,
+      "rounding_error_bound": 4.702688425887361e-10
+    },
+    {
+      "case": "36_klein",
+      "D_from_classes": 7340.563959929169,
+      "D_from_independent_recount": 7340.563959929168,
+      "max_beta_difference": 2.793143494272954e-10,
+      "rounding_error_bound": 7.492627310413178e-10
+    }
+  ]
+}

@@ -1,0 +1,787 @@
+{
+ "abstaende": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36
+ ],
+ "grenzen": [
+  100000000,
+  200000000,
+  500000000,
+  1000000000
+ ],
+ "abgleich_versuch_2": 72,
+ "messung": {
+  "2": [
+   {
+    "x": 100000000,
+    "paare": 440304,
+    "gross_schaetzung": -117.03772357581424,
+    "gross_fehler": 8.911957242220662,
+    "gross_streuung": 0.8597773850410474,
+    "klein_schaetzung": -6.151587660011197,
+    "klein_fehler": 9.454331989933154,
+    "klein_streuung": 0.8678917975810729
+   },
+   {
+    "x": 200000000,
+    "paare": 813363,
+    "gross_schaetzung": -153.51208574176545,
+    "gross_fehler": 12.112644886288603,
+    "gross_streuung": 0.8344687124958134,
+    "klein_schaetzung": -0.847257834426909,
+    "klein_fehler": 12.849810980758644,
+    "klein_streuung": 0.8606201144875388
+   },
+   {
+    "x": 500000000,
+    "paare": 1840162,
+    "gross_schaetzung": -228.19853909548337,
+    "gross_fehler": 18.219011408724143,
+    "gross_streuung": 0.8081358216515385,
+    "klein_schaetzung": 2.60845459849287,
+    "klein_fehler": 19.327806193955354,
+    "klein_streuung": 0.8308785251779107
+   },
+   {
+    "x": 1000000000,
+    "paare": 3424498,
+    "gross_schaetzung": -309.8701993296389,
+    "gross_fehler": 24.85393952038516,
+    "gross_streuung": 0.7889956706225307,
+    "klein_schaetzung": -18.473970544079915,
+    "klein_fehler": 26.366530841309352,
+    "klein_streuung": 0.8139384938565531
+   }
+  ],
+  "4": [
+   {
+    "x": 100000000,
+    "paare": 440249,
+    "gross_schaetzung": 1.3911417079026371,
+    "gross_fehler": 6.135366531407013,
+    "gross_streuung": 0.8336069318812067,
+    "klein_schaetzung": -84.64606465344305,
+    "klein_fehler": 7.744341140532492,
+    "klein_streuung": 0.8307078789656935
+   },
+   {
+    "x": 200000000,
+    "paare": 813706,
+    "gross_schaetzung": 3.5619947423635163,
+    "gross_fehler": 8.341133708728558,
+    "gross_streuung": 0.8240441655236437,
+    "klein_schaetzung": -111.98404708496805,
+    "klein_fehler": 10.528561677369765,
+    "klein_streuung": 0.8359417260619235
+   },
+   {
+    "x": 500000000,
+    "paare": 1841257,
+    "gross_schaetzung": 3.7447077804451037,
+    "gross_fehler": 12.54724936557285,
+    "gross_streuung": 0.830901358092013,
+    "klein_schaetzung": -146.25997141332934,
+    "klein_fehler": 15.837713845604942,
+    "klein_streuung": 0.829587016799658
+   },
+   {
+    "x": 1000000000,
+    "paare": 3424671,
+    "gross_schaetzung": 6.667420786117374,
+    "gross_fehler": 17.11199922644138,
+    "gross_streuung": 0.8195573434052066,
+    "klein_schaetzung": -197.45414424704913,
+    "klein_fehler": 21.59955056111363,
+    "klein_streuung": 0.8126663946072588
+   }
+  ],
+  "6": [
+   {
+    "x": 100000000,
+    "paare": 879892,
+    "gross_schaetzung": -83.11946415122922,
+    "gross_fehler": 11.264178646437797,
+    "gross_streuung": 0.8234746797708625,
+    "klein_schaetzung": -61.292733946541986,
+    "klein_fehler": 9.909689157724934,
+    "klein_streuung": 0.8516249741049725
+   },
+   {
+    "x": 200000000,
+    "paare": 1626358,
+    "gross_schaetzung": -107.31086797000538,
+    "gross_fehler": 15.314150832144028,
+    "gross_streuung": 0.811200821939918,
+    "klein_schaetzung": -77.629953905972,
+    "klein_fehler": 13.47266225301339,
+    "klein_streuung": 0.8493731084272728
+   },
+   {
+    "x": 500000000,
+    "paare": 3679770,
+    "gross_schaetzung": -176.26797115037454,
+    "gross_fehler": 23.035369464080674,
+    "gross_streuung": 0.8108866804365245,
+    "klein_schaetzung": -111.30000904803413,
+    "klein_fehler": 20.265423533084487,
+    "klein_streuung": 0.8216236053220567
+   },
+   {
+    "x": 1000000000,
+    "paare": 6849031,
+    "gross_schaetzung": -237.0563919398318,
+    "gross_fehler": 31.42674567971053,
+    "gross_streuung": 0.7847158297713156,
+    "klein_schaetzung": -171.5371656748489,
+    "klein_fehler": 27.64775761287249,
+    "klein_streuung": 0.8002492358720598
+   }
+  ],
+  "8": [
+   {
+    "x": 100000000,
+    "paare": 439899,
+    "gross_schaetzung": -116.5381945289067,
+    "gross_fehler": 8.907857605321425,
+    "gross_streuung": 0.8453323032319615,
+    "klein_schaetzung": -14.302052521600972,
+    "klein_fehler": 9.449982852338561,
+    "klein_streuung": 0.8730352845533977
+   },
+   {
+    "x": 200000000,
+    "paare": 812936,
+    "gross_schaetzung": -167.2278652671065,
+    "gross_fehler": 12.109465015580218,
+    "gross_streuung": 0.8193321584694876,
+    "klein_schaetzung": -21.300341142961354,
+    "klein_fehler": 12.846437585605928,
+    "klein_streuung": 0.8604276589411464
+   },
+   {
+    "x": 500000000,
+    "paare": 1840152,
+    "gross_schaetzung": -241.83231536453425,
+    "gross_fehler": 18.218961904832202,
+    "gross_streuung": 0.7873075198270414,
+    "klein_schaetzung": -16.16672402478409,
+    "klein_fehler": 19.327753677295266,
+    "klein_streuung": 0.8598339295078657
+   },
+   {
+    "x": 1000000000,
+    "paare": 3426115,
+    "gross_schaetzung": -329.5406917256639,
+    "gross_fehler": 24.85980666896791,
+    "gross_streuung": 0.7932132987818762,
+    "klein_schaetzung": -10.362888676705511,
+    "klein_fehler": 26.37275505996615,
+    "klein_streuung": 0.8242405770158467
+   }
+  ],
+  "10": [
+   {
+    "x": 100000000,
+    "paare": 586800,
+    "gross_schaetzung": -16.6805074153525,
+    "gross_fehler": 10.415891455414615,
+    "gross_streuung": 0.8358080071287074,
+    "klein_schaetzung": -74.94025960951085,
+    "klein_fehler": 8.672493608350065,
+    "klein_streuung": 0.8358450490916656
+   },
+   {
+    "x": 200000000,
+    "paare": 1084466,
+    "gross_schaetzung": -25.015187491599203,
+    "gross_fehler": 14.15987316273718,
+    "gross_streuung": 0.8242109543401345,
+    "klein_schaetzung": -95.87186996913088,
+    "klein_fehler": 11.789812713058613,
+    "klein_streuung": 0.8279410776110556
+   },
+   {
+    "x": 500000000,
+    "paare": 2454273,
+    "gross_schaetzung": -14.416957669029665,
+    "gross_fehler": 21.301629547018916,
+    "gross_streuung": 0.8005086035220612,
+    "klein_schaetzung": -145.69626245058797,
+    "klein_fehler": 17.736191557365718,
+    "klein_streuung": 0.8122894852924335
+   },
+   {
+    "x": 1000000000,
+    "paare": 4567680,
+    "gross_schaetzung": -49.57648062442685,
+    "gross_fehler": 29.06024211031711,
+    "gross_streuung": 0.79488502575835,
+    "klein_schaetzung": -207.25207473597268,
+    "klein_fehler": 24.196178026396147,
+    "klein_streuung": 0.8164259476978591
+   }
+  ],
+  "12": [
+   {
+    "x": 100000000,
+    "paare": 880181,
+    "gross_schaetzung": -145.95479735373263,
+    "gross_fehler": 13.216514291411313,
+    "gross_streuung": 0.8398063034579865,
+    "klein_schaetzung": -93.49721853212729,
+    "klein_fehler": 12.28571475055034,
+    "klein_streuung": 0.843874389750122
+   },
+   {
+    "x": 200000000,
+    "paare": 1626835,
+    "gross_schaetzung": -188.40324483213425,
+    "gross_fehler": 17.968122047559895,
+    "gross_streuung": 0.8232669197182392,
+    "klein_schaetzung": -118.4828542339188,
+    "klein_fehler": 16.702680995309745,
+    "klein_streuung": 0.8307105018463263
+   },
+   {
+    "x": 500000000,
+    "paare": 3681492,
+    "gross_schaetzung": -254.60075915910278,
+    "gross_fehler": 27.029802083117378,
+    "gross_streuung": 0.8005095011436512,
+    "klein_schaetzung": -178.1951124355282,
+    "klein_fehler": 25.12617403007783,
+    "klein_streuung": 0.8185534819785316
+   },
+   {
+    "x": 1000000000,
+    "paare": 6847925,
+    "gross_schaetzung": -356.42414989046506,
+    "gross_fehler": 36.8646769770343,
+    "gross_streuung": 0.7944183448626463,
+    "klein_schaetzung": -220.33821066426182,
+    "klein_fehler": 34.268408123717194,
+    "klein_streuung": 0.8177247560475611
+   }
+  ],
+  "14": [
+   {
+    "x": 100000000,
+    "paare": 528085,
+    "gross_schaetzung": -84.36590056586859,
+    "gross_fehler": 7.937573673694003,
+    "gross_streuung": 0.8341654491845334,
+    "klein_schaetzung": 0.33263892751302426,
+    "klein_fehler": 8.16169774001107,
+    "klein_streuung": 0.8466647585497606
+   },
+   {
+    "x": 200000000,
+    "paare": 976826,
+    "gross_schaetzung": -101.60969694797083,
+    "gross_fehler": 10.795542182986205,
+    "gross_streuung": 0.8242699418929123,
+    "klein_schaetzung": -0.8933216891745155,
+    "klein_fehler": 11.100363393045258,
+    "klein_streuung": 0.8315581380896593
+   },
+   {
+    "x": 500000000,
+    "paare": 2209160,
+    "gross_schaetzung": -145.5084523794931,
+    "gross_fehler": 16.234893310875822,
+    "gross_streuung": 0.8259445490276396,
+    "klein_schaetzung": -17.975813794970865,
+    "klein_fehler": 16.69329917325113,
+    "klein_streuung": 0.825974418831892
+   },
+   {
+    "x": 1000000000,
+    "paare": 4108764,
+    "gross_schaetzung": -198.7856333748581,
+    "gross_fehler": 22.14070532496929,
+    "gross_streuung": 0.8266319631980356,
+    "klein_schaetzung": -24.978414720584535,
+    "klein_fehler": 22.765866754967163,
+    "klein_streuung": 0.820317370376651
+   }
+  ],
+  "16": [
+   {
+    "x": 100000000,
+    "paare": 441046,
+    "gross_schaetzung": -0.9430566286420843,
+    "gross_fehler": 6.140917567341182,
+    "gross_streuung": 0.8563554424874935,
+    "klein_schaetzung": -69.09716283412091,
+    "klein_fehler": 7.751347912782771,
+    "klein_streuung": 0.860617983741478
+   },
+   {
+    "x": 200000000,
+    "paare": 814095,
+    "gross_schaetzung": 7.636381986699501,
+    "gross_fehler": 8.343127250201283,
+    "gross_streuung": 0.8408717353610119,
+    "klein_schaetzung": -94.09385422493932,
+    "klein_fehler": 10.53107801688486,
+    "klein_streuung": 0.8341397624202335
+   },
+   {
+    "x": 500000000,
+    "paare": 1842777,
+    "gross_schaetzung": 11.452361903108283,
+    "gross_fehler": 12.552427318624263,
+    "gross_streuung": 0.8227576930614542,
+    "klein_schaetzung": -140.21293292164177,
+    "klein_fehler": 15.844249695522716,
+    "klein_streuung": 0.8488363283189709
+   },
+   {
+    "x": 1000000000,
+    "paare": 3426905,
+    "gross_schaetzung": 20.628093005105146,
+    "gross_fehler": 17.117579612702805,
+    "gross_streuung": 0.796767535284358,
+    "klein_schaetzung": -180.41648482049317,
+    "klein_fehler": 21.606594380693636,
+    "klein_streuung": 0.8276822640638902
+   }
+  ],
+  "18": [
+   {
+    "x": 100000000,
+    "paare": 880430,
+    "gross_schaetzung": -120.612015096233,
+    "gross_fehler": 12.60213695179331,
+    "gross_streuung": 0.8074166450886191,
+    "klein_schaetzung": -126.69941794219662,
+    "klein_fehler": 13.369093150537823,
+    "klein_streuung": 0.8504658981394118
+   },
+   {
+    "x": 200000000,
+    "paare": 1628336,
+    "gross_schaetzung": -150.43922210519034,
+    "gross_fehler": 17.138341446683793,
+    "gross_streuung": 0.796092494069049,
+    "klein_schaetzung": -171.70827224587643,
+    "klein_fehler": 18.18136750321809,
+    "klein_streuung": 0.8446624510445199
+   },
+   {
+    "x": 500000000,
+    "paare": 3682108,
+    "gross_schaetzung": -210.71947392288294,
+    "gross_fehler": 25.77181707169443,
+    "gross_streuung": 0.8159934846160188,
+    "klein_schaetzung": -256.0551263018916,
+    "klein_fehler": 27.34026970251852,
+    "klein_streuung": 0.8278611157074928
+   },
+   {
+    "x": 1000000000,
+    "paare": 6849292,
+    "gross_schaetzung": -285.0297420733739,
+    "gross_fehler": 35.14953787010768,
+    "gross_streuung": 0.8123261307062326,
+    "klein_schaetzung": -353.3714723635474,
+    "klein_fehler": 37.288711254400084,
+    "klein_streuung": 0.8061154271883505
+   }
+  ],
+  "20": [
+   {
+    "x": 100000000,
+    "paare": 586257,
+    "gross_schaetzung": -142.91811318119252,
+    "gross_fehler": 10.11251871204875,
+    "gross_streuung": 0.8359903909354078,
+    "klein_schaetzung": -2.3506447068733647,
+    "klein_fehler": 9.606484330900482,
+    "klein_streuung": 0.8325638487033351
+   },
+   {
+    "x": 200000000,
+    "paare": 1083759,
+    "gross_schaetzung": -192.32044652873435,
+    "gross_fehler": 13.74933444658465,
+    "gross_streuung": 0.8392942588729732,
+    "klein_schaetzung": -3.3850706124538545,
+    "klein_fehler": 13.061312387392988,
+    "klein_streuung": 0.82852303610053
+   },
+   {
+    "x": 500000000,
+    "paare": 2454247,
+    "gross_schaetzung": -295.4812927575488,
+    "gross_fehler": 20.69066513462167,
+    "gross_streuung": 0.8285190792569735,
+    "klein_schaetzung": 23.56309820280845,
+    "klein_fehler": 19.65529618005357,
+    "klein_streuung": 0.8026980372515702
+   },
+   {
+    "x": 1000000000,
+    "paare": 4564925,
+    "gross_schaetzung": -363.3044598090324,
+    "gross_fehler": 28.218384116083005,
+    "gross_streuung": 0.8226630840910117,
+    "klein_schaetzung": 28.516794050578557,
+    "klein_fehler": 26.806325167191016,
+    "klein_streuung": 0.7963105106229685
+   }
+  ],
+  "22": [
+   {
+    "x": 100000000,
+    "paare": 489078,
+    "gross_schaetzung": -1.6907373469906073,
+    "gross_fehler": 9.25507914492361,
+    "gross_streuung": 0.8271380870042333,
+    "klein_schaetzung": -124.61041501573739,
+    "klein_fehler": 9.769228390343107,
+    "klein_streuung": 0.8409254493746109
+   },
+   {
+    "x": 200000000,
+    "paare": 903876,
+    "gross_schaetzung": 2.762791599824459,
+    "gross_fehler": 12.581878897185598,
+    "gross_streuung": 0.8240471683442516,
+    "klein_schaetzung": -161.40776551376112,
+    "klein_fehler": 13.280842508371538,
+    "klein_streuung": 0.8220425086412296
+   },
+   {
+    "x": 500000000,
+    "paare": 2045481,
+    "gross_schaetzung": 7.021150329628735,
+    "gross_fehler": 18.927305765523375,
+    "gross_streuung": 0.8299200827622373,
+    "klein_schaetzung": -233.7107572813178,
+    "klein_fehler": 19.97877813272681,
+    "klein_streuung": 0.8244999933801739
+   },
+   {
+    "x": 1000000000,
+    "paare": 3805627,
+    "gross_schaetzung": 4.488597346903791,
+    "gross_fehler": 25.816905377740756,
+    "gross_streuung": 0.8242056204921436,
+    "klein_schaetzung": -312.69108747625353,
+    "klein_fehler": 27.25111703721777,
+    "klein_streuung": 0.823428487182912
+   }
+  ],
+  "24": [
+   {
+    "x": 100000000,
+    "paare": 880912,
+    "gross_schaetzung": -85.00324915874634,
+    "gross_fehler": 11.270705660211355,
+    "gross_streuung": 0.8235662816149609,
+    "klein_schaetzung": -50.260912138371964,
+    "klein_fehler": 9.915431314313032,
+    "klein_streuung": 0.8383609849601721
+   },
+   {
+    "x": 200000000,
+    "paare": 1628804,
+    "gross_schaetzung": -126.08727039196245,
+    "gross_fehler": 15.325662547091664,
+    "gross_streuung": 0.8153512707300064,
+    "klein_schaetzung": -72.5585193266203,
+    "klein_fehler": 13.482789712847266,
+    "klein_streuung": 0.8414361534407728
+   },
+   {
+    "x": 500000000,
+    "paare": 3682111,
+    "gross_schaetzung": -184.61977982898142,
+    "gross_fehler": 23.04269563202042,
+    "gross_streuung": 0.8148642855965044,
+    "klein_schaetzung": -86.98336597738489,
+    "klein_fehler": 20.27186874753633,
+    "klein_streuung": 0.8199322895006051
+   },
+   {
+    "x": 1000000000,
+    "paare": 6851121,
+    "gross_schaetzung": -233.69092506753026,
+    "gross_fehler": 31.431540291421552,
+    "gross_streuung": 0.81353062951684,
+    "klein_schaetzung": -118.07108850197262,
+    "klein_fehler": 27.65197568444074,
+    "klein_streuung": 0.8015244196837636
+   }
+  ],
+  "26": [
+   {
+    "x": 100000000,
+    "paare": 480558,
+    "gross_schaetzung": -65.6337835325724,
+    "gross_fehler": 7.682449563229754,
+    "gross_streuung": 0.816206112432929,
+    "klein_schaetzung": 0.8923358822494151,
+    "klein_fehler": 7.414681569555398,
+    "klein_streuung": 0.8377302862812062
+   },
+   {
+    "x": 200000000,
+    "paare": 887760,
+    "gross_schaetzung": -92.5816923773608,
+    "gross_fehler": 10.441781436577651,
+    "gross_streuung": 0.8289041801592169,
+    "klein_schaetzung": -9.006774763158198,
+    "klein_fehler": 10.077838290235267,
+    "klein_streuung": 0.8548773448941268
+   },
+   {
+    "x": 500000000,
+    "paare": 2006576,
+    "gross_schaetzung": -130.03688915810554,
+    "gross_fehler": 15.698372089857216,
+    "gross_streuung": 0.7991011073551504,
+    "klein_schaetzung": 1.1754965166347655,
+    "klein_fehler": 15.151213066702189,
+    "klein_streuung": 0.8348584825887092
+   },
+   {
+    "x": 1000000000,
+    "paare": 3734926,
+    "gross_schaetzung": -194.96780456276815,
+    "gross_fehler": 21.417452518026273,
+    "gross_streuung": 0.7978784865954119,
+    "klein_schaetzung": -7.760370215432535,
+    "klein_fehler": 20.670957764866234,
+    "klein_streuung": 0.8315352242605054
+   }
+  ],
+  "28": [
+   {
+    "x": 100000000,
+    "paare": 528305,
+    "gross_schaetzung": -17.19186668314719,
+    "gross_fehler": 10.44965188693914,
+    "gross_streuung": 0.8358401604071305,
+    "klein_schaetzung": -142.96746094128386,
+    "klein_fehler": 10.054799270477181,
+    "klein_streuung": 0.8473757375854554
+   },
+   {
+    "x": 200000000,
+    "paare": 976691,
+    "gross_schaetzung": -5.818153714419948,
+    "gross_fehler": 14.208167072615831,
+    "gross_streuung": 0.8246714557417808,
+    "klein_schaetzung": -184.79199360459896,
+    "klein_fehler": 13.67129445671912,
+    "klein_streuung": 0.8088980883825332
+   },
+   {
+    "x": 500000000,
+    "paare": 2208430,
+    "gross_schaetzung": -2.5400863316465725,
+    "gross_fehler": 21.364920515712537,
+    "gross_streuung": 0.8076741412141956,
+    "klein_schaetzung": -279.29271509170593,
+    "klein_fehler": 20.557621396334707,
+    "klein_streuung": 0.8154625244242396
+   },
+   {
+    "x": 1000000000,
+    "paare": 4109394,
+    "gross_schaetzung": -8.555508873522744,
+    "gross_fehler": 29.143946006546862,
+    "gross_streuung": 0.8230726282067519,
+    "klein_schaetzung": -372.3700156559968,
+    "klein_fehler": 28.04270708880892,
+    "klein_streuung": 0.7992453948370837
+   }
+  ],
+  "30": [
+   {
+    "x": 100000000,
+    "paare": 1173916,
+    "gross_schaetzung": -111.63384196987712,
+    "gross_fehler": 12.83873391696393,
+    "gross_streuung": 0.8079208235844891,
+    "klein_schaetzung": -111.41766630789976,
+    "klein_fehler": 13.357246237000082,
+    "klein_streuung": 0.8198967734126196
+   },
+   {
+    "x": 200000000,
+    "paare": 2169058,
+    "gross_schaetzung": -164.8001692530173,
+    "gross_fehler": 17.451761523642908,
+    "gross_streuung": 0.7821496395788456,
+    "klein_schaetzung": -144.29631191397914,
+    "klein_fehler": 18.156578167937194,
+    "klein_streuung": 0.8058553695277572
+   },
+   {
+    "x": 500000000,
+    "paare": 4910098,
+    "gross_schaetzung": -218.18111367898805,
+    "gross_fehler": 26.257221473187094,
+    "gross_streuung": 0.7893508376891015,
+    "klein_schaetzung": -172.12612009801316,
+    "klein_fehler": 27.317660369406926,
+    "klein_streuung": 0.8146941265145857
+   },
+   {
+    "x": 1000000000,
+    "paare": 9136614,
+    "gross_schaetzung": -315.7331172729225,
+    "gross_fehler": 35.81758712176104,
+    "gross_streuung": 0.7810506770404385,
+    "klein_schaetzung": -248.7679748776482,
+    "klein_fehler": 37.26413631553024,
+    "klein_streuung": 0.7870999401214448
+   }
+  ],
+  "32": [
+   {
+    "x": 100000000,
+    "paare": 439518,
+    "gross_schaetzung": -121.57826375525029,
+    "gross_fehler": 8.903999186757634,
+    "gross_streuung": 0.8536767213779167,
+    "klein_schaetzung": -7.854730426279258,
+    "klein_fehler": 9.44588961343865,
+    "klein_streuung": 0.8477965754442948
+   },
+   {
+    "x": 200000000,
+    "paare": 812447,
+    "gross_schaetzung": -165.98337791572925,
+    "gross_fehler": 12.10582240463362,
+    "gross_streuung": 0.8341448303511071,
+    "klein_schaetzung": -0.04753501101647585,
+    "klein_fehler": 12.842573288206008,
+    "klein_streuung": 0.8490341289793057
+   },
+   {
+    "x": 500000000,
+    "paare": 1840196,
+    "gross_schaetzung": -243.86572156482094,
+    "gross_fehler": 18.21917972095062,
+    "gross_streuung": 0.7991030714340871,
+    "klein_schaetzung": 8.618087789081152,
+    "klein_fehler": 19.3279847495323,
+    "klein_streuung": 0.8195921384604604
+   },
+   {
+    "x": 1000000000,
+    "paare": 3424147,
+    "gross_schaetzung": -333.9924677561223,
+    "gross_fehler": 24.852665763425495,
+    "gross_streuung": 0.7917927403823385,
+    "klein_schaetzung": -8.68071301697318,
+    "klein_fehler": 26.365179564497325,
+    "klein_streuung": 0.8127955789939881
+   }
+  ],
+  "34": [
+   {
+    "x": 100000000,
+    "paare": 469030,
+    "gross_schaetzung": 1.6203208312297368,
+    "gross_fehler": 8.071070297701704,
+    "gross_streuung": 0.8582357558439305,
+    "klein_schaetzung": -50.0518823453615,
+    "klein_fehler": 7.138639662314526,
+    "klein_streuung": 0.8575792341120082
+   },
+   {
+    "x": 200000000,
+    "paare": 867663,
+    "gross_schaetzung": -0.0819447994981044,
+    "gross_fehler": 10.977573613520546,
+    "gross_streuung": 0.856336869608501,
+    "klein_schaetzung": -70.2120814589375,
+    "klein_fehler": 9.709361894143104,
+    "klein_streuung": 0.8464653389729919
+   },
+   {
+    "x": 500000000,
+    "paare": 1963788,
+    "gross_schaetzung": 5.053207475816871,
+    "gross_fehler": 16.51498258144712,
+    "gross_streuung": 0.8462440222730732,
+    "klein_schaetzung": -107.93359310436797,
+    "klein_fehler": 14.607047805285909,
+    "klein_streuung": 0.831902857570716
+   },
+   {
+    "x": 1000000000,
+    "paare": 3655970,
+    "gross_schaetzung": -17.96777812401756,
+    "gross_fehler": 22.533680419611766,
+    "gross_streuung": 0.8389917382221976,
+    "klein_schaetzung": -156.98137009841219,
+    "klein_fehler": 19.930420483038883,
+    "klein_streuung": 0.8391850682043983
+   }
+  ],
+  "36": [
+   {
+    "x": 100000000,
+    "paare": 880973,
+    "gross_schaetzung": -7.27527778992825,
+    "gross_fehler": 8.679058646852493,
+    "gross_streuung": 0.8238448868039532,
+    "klein_schaetzung": -70.94363759579463,
+    "klein_fehler": 10.955106039035625,
+    "klein_streuung": 0.8192446405406045
+   },
+   {
+    "x": 200000000,
+    "paare": 1627932,
+    "gross_schaetzung": 0.4434292975947335,
+    "gross_fehler": 11.798028851733386,
+    "gross_streuung": 0.820088137899628,
+    "klein_schaetzung": -104.29161385421295,
+    "klein_fehler": 14.89201333709315,
+    "klein_streuung": 0.8186628908099723
+   },
+   {
+    "x": 500000000,
+    "paare": 3681385,
+    "gross_schaetzung": -2.2367131448721875,
+    "gross_fehler": 17.74176992605116,
+    "gross_streuung": 0.8051129301133217,
+    "klein_schaetzung": -122.13385630576448,
+    "klein_fehler": 22.394476033475176,
+    "klein_streuung": 0.8128429473705827
+   },
+   {
+    "x": 1000000000,
+    "paare": 6851095,
+    "gross_schaetzung": 1.5937037947515251,
+    "gross_fehler": 24.203118027587543,
+    "gross_streuung": 0.8062015233259743,
+    "klein_schaetzung": -177.69224878202454,
+    "klein_fehler": 30.550286068601867,
+    "klein_streuung": 0.8121425230360407
+   }
+  ]
+ }
+}
