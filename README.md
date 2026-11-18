@@ -125,6 +125,13 @@ python3 gegencheck_paare.py ROHDATENORDNER/faecher_350000000000.bin "20000000000
 Ergebnis bis 5·10¹¹ (Hauptfamilie, Münzwurf-Modell): größere Cousin-Zahl −27,7 ± 290,4 bei Vorhersage 0; kleinere Cousin-Zahl
 −2.890,2 ± 366,5 bei −2.597; Sechser-Paare −2.677,8 ± 533,3 bei −3.013 (größere Zahl) und −2.379,1 ± 469,2 bei −1.864 (kleinere Zahl).
 
+**Externe Gegenprüfung am 17.11.2026 abgeschlossen.** ChatGPT hat das zweite Sieb für beide großen Abschnitte selbst
+ausgeführt: sechs Paarzahlen und 396 Zeichensummen für 33 ausgewählte Muster stimmen exakt mit den mitgelieferten
+Ausgaben überein. Die Auswertung der gesamten Hauptfamilie wurde außerdem mit eigenem Code aus den Rohzeichensummen
+reproduziert. Das ist keine erneute Vollzählung sämtlicher Muster. Prüfprogramme und Protokolle stehen im
+[Prüfpaket](pruefung/2026-11-18/Pruefpaket_Z7_und_Versuch3.zip). Frühere Hinweise auf eine noch ausstehende externe
+Ausführung in Z7 und im Ergebnisdokument beschreiben den damaligen Stand.
+
 ## Versuch 3: die Abstandsregel (nach der Gesamtausgabe, nicht auf den Blättern)
 
 Frage: Bei welchem Abstand h zeigt welche Zahl eines Primzahlpaares (p, p + h) eine Schlagseite? Aus der Vermutung
@@ -160,13 +167,15 @@ ein anschaulicher Vergleich, kein geeichter Test. Kein Beweis.
 ## Versuch 4: Wann gilt −K/2?
 
 Frage: In welchem Bereich der Muster gilt die Vorhersage −K/2, und wo schwächt sie sich ab? Erkundung an den alten Daten,
-dann ein eingefrorenes Modell, dann ein Test an einem ungesehenen Abschnitt (10⁹ < p ≤ 2·10⁹, Abstände 12 und 36).
+dann ein eingefrorenes Modell, dann ein Test an zuvor ungesehenen Messwerten für die Abstände 12 und 36 im Abschnitt
+10⁹ < p ≤ 2·10⁹. Für Abstand 6 waren Daten aus demselben Primzahlbereich bereits bekannt; der neue Test ist deshalb
+keine vollständig unabhängige Stichprobe auf der Ebene der Primzahlen.
 
 | Datei | Inhalt |
 |---|---|
 | `versuch4_erkunden.py` | alte Zählungen (h = 2, 4, 6 und alle Primzahlen, 11 Abschnitte über 10⁸) nach Führerklassen; braucht die Rohdaten von `quadratpartner.c` |
 | `versuch4_modell.py` | Profil gegen y = x/d, Fernfeld, Vergleich y gegen u, Modell b = Rand − ½·k·Anteil |
-| `versuch4_zaehlen.py` | Testabschnitt in 40 Blöcken, alle 3·2²¹ Muster nach Führerklassen; Abgleich Fach für Fach mit `quadratpartner.c` |
+| `versuch4_zaehlen.py` | Testabschnitt in 40 Blöcken; aus 3·2²¹ erzeugten Mustern werden 1.459.725 mit 10^0,5 ≤ d < 10¹⁴ in 27 Führerklassen ausgewertet; Abgleich Fach für Fach mit `quadratpartner.c` |
 | `versuch4_auswerten.py` | wendet die festgelegten Kriterien an |
 | `ausgabe/versuch4/erkundung.md` | Befunde der Erkundung (kein Test) |
 | `ausgabe/versuch4/vorhersage.md` | Festlegung vor der Messung: Modell, Kriterien, Schwellen |
@@ -200,8 +209,9 @@ verschiedener Zählabschnitte fallen in y zusammen, in u = log d / log x schlech
 | Übergang, 36 kleinere Zahl | 5,0 | vereinbar |
 | Übergang, 36 größere Zahl (keine Fast-Paare) | 31,6 (Schwelle für „dagegen“ 26,12) | spricht dagegen |
 
-Damit ist die Aussage „der Übergang hängt nur von y und k ab, für jeden durch 3 teilbaren Abstand gleich“ nach dem vorab
-genannten Maßstab widerlegt. Bestanden hat die schärfste Einzelvorhersage: Auch die Seite ohne Fast-Paare zeigt bei d ≈ x den
+Damit wird die Aussage „der Übergang hängt nur von y und k ab, für jeden durch 3 teilbaren Abstand gleich“ nach der vorab
+festgelegten, modellabhängigen Schwelle verworfen. Das ist keine mathematische Widerlegung und kein unabhängig
+kalibrierter Signifikanznachweis. Bestanden hat die schärfste Einzelvorhersage: Auch die Seite ohne Fast-Paare zeigt bei d ≈ x den
 Ausschlag (vorhergesagt −1,09 ± 0,10, gemessen −0,99 ± 0,05). Die beiden einfachen Lesarten passen im Übergang gar nicht:
 „−k/2 überall“ ergibt Quadratsummen von 533 bis 1.760, „b = 0“ 364 bis 533.
 
@@ -213,6 +223,15 @@ unabhängig. Kriterium 2 stützt sich auf das Münzwurf-Modell; dessen Fehler si
 als die Blockfehler. Verwandte Mathematik: Conrey, Farmer und Soundararajan, „Transition mean values of real characters“
 (https://arxiv.org/abs/math/9903197), für Summen über alle ungeraden Zahlen; ob sich das Profil hier daraus herleiten lässt,
 ist nicht geprüft.
+
+**Nachtrag zur Prüfung vom 18.11.2026:** Die „volle Kovarianz“ in der Festlegung ist die 2×2-Matrix der Modellparameter
+Rand und Anteil je Klasse. Sie berücksichtigt nicht alle Abhängigkeiten der Trainingsseiten und zwischen den Klassen.
+Die Blockfehler im Fernfeld berücksichtigen gemeinsame Blockbeiträge, setzen für ihre Interpretation aber weiterhin
+ausreichend unabhängige Blöcke voraus. Die 27 Klassen erfassen nicht alle 6.291.456 erzeugten Muster; Fernfeld
+(42.654 Muster) und Übergang verwenden die korrekt ausgewählten Teilmengen. Der Modellfit benutzt sechs Beobachtungen
+mit sechs unterschiedlichen k-Werten in zwei Gruppen, nicht exakt zwei k-Werte. Die ursprüngliche Festlegung, das Modell
+und die Testprogramme bleiben unverändert. Prüfumfang und Nachrechnungen stehen im
+[Prüfbericht](pruefung/2026-11-18/PRUEFBERICHT.md).
 
 
 ## Blätter
