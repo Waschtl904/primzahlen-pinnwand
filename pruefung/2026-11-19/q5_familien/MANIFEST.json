@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7065,
+      "sha256": "32a78aabdde89a0ff53344814ca3efdba0a6ccb22665a62786b687631487fc9e"
+    },
+    {
+      "path": "decompose_q5.py",
+      "bytes": 7462,
+      "sha256": "b4fba690fa97e338ffa6d3856800b2cf85a5769fea8458726a496f5467085be7"
+    },
+    {
+      "path": "RUN_INFO.json",
+      "bytes": 354,
+      "sha256": "23c5cacf50395088643c643bd2c52668df883b457079fb9430818ac619476f77"
+    },
+    {
+      "path": "output/q5_family_results.json",
+      "bytes": 114985,
+      "sha256": "bbd017f0fc2816fd98d73c1d9fbc8ea32ae5776bc6927c792f6b42e6b029b594"
+    },
+    {
+      "path": "output/q5_family_endpoints.csv",
+      "bytes": 24353,
+      "sha256": "acc71083835d8b1b25464bde1d27c4e8aa1e3c68fee7f9b1e9271a60133ff223"
+    },
+    {
+      "path": "source/versuch5_theorie.py",
+      "bytes": 13274,
+      "sha256": "2db8f6a29a78ce40542aa8cebab7894989d8abb1539768f348d40e3e7f850ba6"
+    },
+    {
+      "path": "source/theorie_erkundung_1e9.json",
+      "bytes": 26351,
+      "sha256": "99b54cec9cbb648adbb2984c0f6c87a534b62a2e7af94771e1fd21a4d0665d27"
+    },
+    {
+      "path": "source/einzelbeitraege.csv",
+      "bytes": 267091,
+      "sha256": "5048d5433193cb0a14f1fc2f8413ea89d89bfdc516e97fa04ba878880ced1948"
+    }
+  ]
+}

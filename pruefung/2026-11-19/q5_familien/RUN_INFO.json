@@ -1,0 +1,7 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "source_commit": "40d905bb0fc8d7d6688927ff3fc9b84cd397cb6b",
+  "runtime_seconds": 27.79292148999957,
+  "scope": "Floating-point decomposition of existing finite model. No new model-error bound, no empirical family test, no control of nonquadratic remainder."
+}
