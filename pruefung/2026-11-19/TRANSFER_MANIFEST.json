@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 5171,
-      "sha256": "fd62cfea2978495d0bcc9867bed44bbffc2ef2bb4df314a0e7139aa36fc655bb"
+      "bytes": 6591,
+      "sha256": "f74592d32da05aa3da5ea80798158d8ad055c0ad2247d6855cd07662199b85bc"
     },
     {
       "path": "ansicht_schablonen/Legendre_Schablone_und_Rest.pdf",
@@ -71,6 +71,76 @@
       "path": "lokale_projektion/stufe_a.py",
       "bytes": 6532,
       "sha256": "93f004c3797daea2a47a95dbb806f6799be9e58a5188a01c9064130cd94fb06b"
+    },
+    {
+      "path": "q_filter/GRUPPEN_AUDIT.md",
+      "bytes": 3158,
+      "sha256": "ba7fef7272108403732b6beb7b5967de33d58eeced496a5e2f3845edf23d56ac"
+    },
+    {
+      "path": "q_filter/MESSVERGLEICH.md",
+      "bytes": 2883,
+      "sha256": "0610d35261c7a940e2d9c05b9e5beb249b42b24a2775d4924fecd5cdb51e9b9a"
+    },
+    {
+      "path": "q_filter/Q_Filter_12_minus_6.pdf",
+      "bytes": 44725,
+      "sha256": "023d4466a739e2fb7680c8cd391635765402311a6f4b5ac8be22994b8d0e756b"
+    },
+    {
+      "path": "q_filter/Q_Filter_12_minus_6.png",
+      "bytes": 464572,
+      "sha256": "d4859684665395cb5ce7acb3500c9b8b96a670724d108210de8727380694bd96"
+    },
+    {
+      "path": "q_filter/README.md",
+      "bytes": 8099,
+      "sha256": "90ebb4ff8ef541731b34650ff170f69ddcc882529ca814b223ef69d62133436d"
+    },
+    {
+      "path": "q_filter/audit_groups.py",
+      "bytes": 8224,
+      "sha256": "aa38db79eeb1b7f3b4f8c1085c0efaa04fa5443e801b2e75f2e8a56fdb59ce2d"
+    },
+    {
+      "path": "q_filter/beitraege.json",
+      "bytes": 993410,
+      "sha256": "2a7e855832472b2a0f14ce9ee437241de41e0707cc177a29b8cc500f7a20eade"
+    },
+    {
+      "path": "q_filter/einzelbeitraege.csv",
+      "bytes": 267091,
+      "sha256": "5048d5433193cb0a14f1fc2f8413ea89d89bfdc516e97fa04ba878880ced1948"
+    },
+    {
+      "path": "q_filter/groups_audit.json",
+      "bytes": 18023,
+      "sha256": "18fc9376eac87593f63218282feba462e456afd8f774a44870fab956e9395200"
+    },
+    {
+      "path": "q_filter/gruppen.csv",
+      "bytes": 3864,
+      "sha256": "c20063795a15fa145de936a8faadbf71d9f9b08ad35776abb626b84670b80ceb"
+    },
+    {
+      "path": "q_filter/measurement_contrast.json",
+      "bytes": 64859,
+      "sha256": "ed309229029d5a2413aa726ce8af9a732cb2b3607f6597689ed3a0b6b92f615d"
+    },
+    {
+      "path": "q_filter/measurement_contrast.py",
+      "bytes": 5913,
+      "sha256": "540355cd2fcd789842dd5af932df48c5c27a631650e70dd67ebfc24f09729602"
+    },
+    {
+      "path": "q_filter/zeichnen.py",
+      "bytes": 9282,
+      "sha256": "7b9bbe76faf6810adfdbceccebe26c6f174094180f18ca77907f54428611aa20"
+    },
+    {
+      "path": "q_filter/zerlegen.py",
+      "bytes": 6128,
+      "sha256": "29235b0921010f0fba304a4f79755577cc8e61fb690c5b29cab02ff7693b5510"
     },
     {
       "path": "versuch5/PRUEFBERICHT.md",
