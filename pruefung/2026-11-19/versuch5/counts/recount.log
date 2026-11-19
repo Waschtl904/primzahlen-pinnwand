@@ -1,0 +1,12 @@
+Counted blocks 10
+Counted blocks 20
+Counted blocks 30
+Counted blocks 40
+Main done 10.72146543800045 seconds
+Fine classes checked 18 gross
+Fine classes checked 18 klein
+Fine classes checked 24 gross
+Fine classes checked 24 klein
+Fine classes checked 30 gross
+Fine classes checked 30 klein
+{"elapsed_seconds": 15.267253196998354, "pairs": [5927648, 5926373, 7902096], "K": [[208, 250], [143, 93], [178, 188]], "max_main_error": 1.509903313490213e-14, "max_fine_error": 5.238689482212067e-10}
