@@ -4,8 +4,28 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 4955,
-      "sha256": "4dae437debf13729a40ca955b8fe3a240e35dac672a24661ec23eaa654d1055b"
+      "bytes": 5171,
+      "sha256": "fd62cfea2978495d0bcc9867bed44bbffc2ef2bb4df314a0e7139aa36fc655bb"
+    },
+    {
+      "path": "ansicht_schablonen/Legendre_Schablone_und_Rest.pdf",
+      "bytes": 37629,
+      "sha256": "58733a72c4c74b3291a3f40a6dff2aed72c5dfe2b60eb23fcd22d2ead0371f56"
+    },
+    {
+      "path": "ansicht_schablonen/Legendre_Schablone_und_Rest.png",
+      "bytes": 387067,
+      "sha256": "1661d774f322a1ba4c6f2d125255e8d8b761aa0690f47247b547995658f853e3"
+    },
+    {
+      "path": "ansicht_schablonen/README.md",
+      "bytes": 6402,
+      "sha256": "cf9c04ed0ee9249675edcf9b012691ddb3e88ed83c790fc1d280ada938375204"
+    },
+    {
+      "path": "ansicht_schablonen/zeichnen.py",
+      "bytes": 5103,
+      "sha256": "834d1ed92aa116b5862db7aa449f0626ed06ddde1e67d1832a47f2392c706e9a"
     },
     {
       "path": "formelvergleich/Formelvergleich_G_und_LOP_2026-11-19.md",

@@ -2,6 +2,8 @@
 
 Alle Berichte, Skripte und Ergebnisse stehen hier als einzelne Dateien. Zum Lesen wird kein ZIP benötigt.
 
+Neu: **[Arbeitsansicht „Was die Legendre-Schablone weglässt“](ansicht_schablonen/README.md)** mit PNG, Druck-PDF und einer exakten algebraischen Anleitung zum Isolieren von Q-Beiträgen durch Vorzeichenfilter.
+
 ## Aktueller Stand und Lesereihenfolge
 
 1. **[Lokale Projektion: Prüfurteil und nächster Engpass](lokale_projektion/PRUEFURTEIL_2026-11-19.md)** – neuester Bericht. Die lokale Legendre-Projektion ist unter gleichmäßiger Restklassenverteilung exakt. Offen ist die Kontrolle des Restes unter dem tatsächlichen Primzahlmaß; dazu werden auch nichtquadratische Komponenten benötigt. Enthält den Befund zur Verfügbarkeit der gespeicherten Daten.
