@@ -1,0 +1,62 @@
+{
+  "repository": "Waschtl904/primzahlen-pinnwand",
+  "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+  "sources": [
+    {
+      "path": "abstandsregel_vorhersage.py",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "52f4451e34d3c52a79523056f77b4bd15eb929cd",
+      "bytes": 8895,
+      "sha256": "b90dcea7063f33a024a56892d149a7b0d3411a337e062f0e89d510fdcde7d8fd",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/abstandsregel_vorhersage.py"
+    },
+    {
+      "path": "versuch5_zaehlen.py",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "a25cbe59fc26ed5631e4ed79e9f111f0626151cd",
+      "bytes": 9227,
+      "sha256": "15450b9a6eddb2e1b81c0c7e77347a4c8f14b06e1ae1d8c50f94baba9deebc29",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/versuch5_zaehlen.py"
+    },
+    {
+      "path": "versuch5_lesen.py",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "25ea87925943410f8e118d275d0dd38e723de4ee",
+      "bytes": 2663,
+      "sha256": "ea705514c60f520725a0e2f315da1e222c5a6040ed68be1544ea0568e954de7b",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/versuch5_lesen.py"
+    },
+    {
+      "path": "pruefung/2026-11-19/lokale_projektion/PRUEFURTEIL_2026-11-19.md",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "de7eee6ee61473f838016b83c5ce1f36f6049ccb",
+      "bytes": 9858,
+      "sha256": "723faf027a253f083062c07083538f4ba88c6fb94edeadc4ca789a3a3afe4605",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/pruefung/2026-11-19/lokale_projektion/PRUEFURTEIL_2026-11-19.md"
+    },
+    {
+      "path": "pruefung/2026-11-19/lokale_projektion/STUFE_A.md",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "2966602f24d0a4b79f8d528db0e297f7310f529b",
+      "bytes": 4268,
+      "sha256": "9df81a28a67b5d4423bb08d2b4fda288822096e2ead456ca3aae89d0d1922f40",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/pruefung/2026-11-19/lokale_projektion/STUFE_A.md"
+    },
+    {
+      "path": "pruefung/2026-11-19/versuch5/stats/BERICHT.md",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "01184727cbb6b3a8ac09cf87041b67a2fa918e52",
+      "bytes": 7716,
+      "sha256": "67a5bcc6cede6149de6b58f4c802b442102097fa58d192968cb5b6275d8b4062",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/pruefung/2026-11-19/versuch5/stats/BERICHT.md"
+    },
+    {
+      "path": "ausgabe/versuch5/vorhersage.md",
+      "commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+      "git_blob": "867cd4de4d68fcdc09123758d7caa22925f38083",
+      "bytes": 10715,
+      "sha256": "938dcfd959757427780b56a2ada8094fad60cbdb4feb921bd73f14d1b01777e2",
+      "url": "https://github.com/Waschtl904/primzahlen-pinnwand/blob/fcd85e56548d211fb8a9d517bf87a8ee7a1fd074/ausgabe/versuch5/vorhersage.md"
+    }
+  ]
+}

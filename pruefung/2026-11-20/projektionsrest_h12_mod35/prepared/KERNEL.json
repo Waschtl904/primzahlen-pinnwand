@@ -1,0 +1,116 @@
+{
+  "status": "TESTPLAN_BUDGET_OFFEN_NO_COUNT_AUTHORIZED",
+  "date": "2026-11-20",
+  "source_commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+  "h": 12,
+  "side": "gross",
+  "primes": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83
+  ],
+  "psi_values_mod8": {
+    "-4": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "8": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "-8": [
+      1,
+      1,
+      -1,
+      -1
+    ]
+  },
+  "conductor_max": 1000000,
+  "pattern_count": 6222,
+  "families": {
+    "-4": 2548,
+    "8": 1837,
+    "-8": 1837
+  },
+  "mu": {
+    "5": "1/3",
+    "7": "1/5",
+    "11": "-1/9",
+    "13": "-1/11",
+    "17": "1/15",
+    "19": "1/17",
+    "23": "-1/21",
+    "29": "1/27",
+    "31": "1/29",
+    "37": "-1/35",
+    "41": "1/39",
+    "43": "1/41",
+    "47": "-1/45",
+    "53": "1/51",
+    "59": "-1/57",
+    "61": "-1/59",
+    "67": "1/65",
+    "71": "-1/69",
+    "73": "-1/71",
+    "79": "1/77",
+    "83": "-1/81"
+  },
+  "A_exact": "4606662683731685307019/914214874757184000",
+  "A_approx": 5038.927730152299,
+  "F_sup_norm_exact": "1",
+  "crude_F_sup_bound_exact": "6561862224030517776372/4606662683731685307019",
+  "crude_F_sup_bound_approx": 1.4244286318604509,
+  "walsh_L1_exact": "1",
+  "walsh_L1_approx": 1.0,
+  "uniform_second_moment_F_exact": "28320914518374372493283190514400871133433/169770728653488106308984111459691906325330888",
+  "uniform_second_moment_F_approx": 0.00016681859554351682,
+  "uniform_second_moment_FR_exact": "22116134537735808949680955067212744648971/530533527042150332215575348311537207266659025",
+  "uniform_second_moment_FR_approx": 4.168659172406781e-05,
+  "uniform_second_moment_scope": "Exact under uniform CRT residue measure; not a variance certificate for primes.",
+  "R_squared_local_walsh_moments": [
+    "4/9",
+    "-4/25",
+    "-28/225",
+    "-4/25"
+  ],
+  "checks": {
+    "pattern_counts": true,
+    "local_orthogonality": true,
+    "kernel_F_at_all_positive": 1,
+    "exact_evaluations_compared": 28,
+    "max_exact_difference": "0"
+  },
+  "lookup_entries": 8388608,
+  "lookup_float64_bytes": 67108864,
+  "missing_decisions": [
+    "Accuracy target and transport to intended prediction",
+    "Allocated projection tolerance",
+    "Exact interval and usage status",
+    "Arithmetic enclosure and resource budget"
+  ],
+  "no_prime_count": true,
+  "no_G_profile_run": true,
+  "no_github_write": true
+}

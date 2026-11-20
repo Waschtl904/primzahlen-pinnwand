@@ -1,0 +1,46 @@
+{
+  "status": "TESTPLAN_BUDGET_OFFEN_NO_COUNT_AUTHORIZED",
+  "source_commit": "fcd85e56548d211fb8a9d517bf87a8ee7a1fd074",
+  "files": [
+    {
+      "path": "TESTFESTLEGUNG.md",
+      "bytes": 16802,
+      "sha256": "46f6d877be9249f59cb3a73b7e30ceb5cd7bd8bbd9273552210657cde0f402b0"
+    },
+    {
+      "path": "build_kernel.py",
+      "bytes": 6646,
+      "sha256": "ad218e21d61a88a6799116aa93983df47b2a58c2fe784d346a7dac7de1867c14"
+    },
+    {
+      "path": "source_payload.json",
+      "bytes": 56807,
+      "sha256": "d91811b048467d85172c2d6e1167905d8fc1cd955f1c5544cd7fa019cf56b880"
+    },
+    {
+      "path": "prepared/KERNEL.json",
+      "bytes": 2496,
+      "sha256": "d527237c7fe3c9570bc04eb3873b568d9a6aceb950f41ebe3cdd88747121f3c8"
+    },
+    {
+      "path": "prepared/KERNEL_6222.csv",
+      "bytes": 446228,
+      "sha256": "811276b9e9dfaf0af81872cc2429ce1029ca9c12595fe1969a4bcf2f6c0a239a"
+    },
+    {
+      "path": "prepared/KERNEL_WALSH.csv",
+      "bytes": 322551,
+      "sha256": "d691f5eae7c3470f6c0d23f025b7043d95dc5e966aac6f00cadc605061b6d1f3"
+    },
+    {
+      "path": "prepared/LOCAL_35.csv",
+      "bytes": 600,
+      "sha256": "ba831e1119230f683f850533159bd237194d6f15d71c08380f0e959cd33712e6"
+    },
+    {
+      "path": "prepared/SOURCE_BINDINGS.json",
+      "bytes": 3217,
+      "sha256": "498598bff276f8aa1f3d979ff7916ce75b2f8ed447e83da693d3907da0d5ed07"
+    }
+  ]
+}
