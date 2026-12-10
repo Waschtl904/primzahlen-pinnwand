@@ -476,4 +476,4 @@ Kein Messwert hat sich in einer der vier Runden geändert.
 - Versuch 3 und Versuch 4 stehen nicht in der Gesamtausgabe und sind von `formeln_pruefen.py` nicht erfasst. Von außen
   nachgerechnet sind aus Versuch 3 die vier Werte für h = 12 und 36 bis 10⁸ und die Steigungen; Versuch 4 ist von außen ungeprüft.
 - Die Vermutung ist unbewiesen.
-- Das Repository ist privat; Einsicht gibt es nur auf Einladung.
+- Das Repository ist inzwischen öffentlich. Die gedruckte Gesamtausgabe vom 17.11.2026 nennt es noch als privat.
