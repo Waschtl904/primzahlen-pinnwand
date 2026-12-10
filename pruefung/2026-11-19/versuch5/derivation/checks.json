@@ -1,0 +1,19 @@
+{
+  "polya_counterexample": {
+    "conductor": 5,
+    "endpoint": 1,
+    "lhs_sum_leq_x": 1,
+    "rhs_partial_terms": 1000000,
+    "rhs_partial_value": 0.49999967751686164,
+    "rhs_infinite_limit": 0.5,
+    "missing_endpoint_term": 0.5
+  },
+  "normalization": {
+    "far_field_constant": -0.49258571550470814
+  },
+  "findings": [
+    "P\u00f3lya equality needs half endpoint weight at integers; conductor 1000 does not exist for real primitive character.",
+    "Twisted parity and coprimality handled in code.",
+    "Theory docstring has obsolete actual-K correction absent from implementation."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-19",
+  "scope": "Exact local residue-class projection only; no prime counting",
+  "files": [
+    {
+      "name": "PRUEFURTEIL_2026-11-19.md",
+      "size_bytes": 9858,
+      "sha256": "723faf027a253f083062c07083538f4ba88c6fb94edeadc4ca789a3a3afe4605"
+    },
+    {
+      "name": "STUFE_A.md",
+      "size_bytes": 4268,
+      "sha256": "9df81a28a67b5d4423bb08d2b4fda288822096e2ead456ca3aae89d0d1922f40"
+    },
+    {
+      "name": "stufe_a.py",
+      "size_bytes": 6532,
+      "sha256": "93f004c3797daea2a47a95dbb806f6799be9e58a5188a01c9064130cd94fb06b"
+    },
+    {
+      "name": "stufe_a.json",
+      "size_bytes": 9793,
+      "sha256": "c66ecdb1ac934c182986376492e038a4ee02f4eb922f5dcb3876b58077274e98"
+    }
+  ]
+}
