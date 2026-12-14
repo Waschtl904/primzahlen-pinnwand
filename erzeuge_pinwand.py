@@ -728,9 +728,15 @@ schreibe_csv("primzahlfunktion.csv", ["x", "pi_x", "x_durch_ln_x", "Li_x", "Verh
 schreibe_csv("goldbach_bis_10000.csv", ["m", "Zerlegungen"], list(gb.items()))
 schreibe_csv("fibonacci_bis_F90.csv", ["n", "F_n", "prim"],
              [[i + 1, FIB[i], "ja" if ist_prim_gross(FIB[i]) else ""] for i in range(90)])
+
+
+def faktorisierungszeile(n):
+    faktoren = faktorisierung(n)  # Aufsteigend und für n >= 2 nicht leer.
+    return [n, "·".join(map(str, faktoren)), faktoren[0], "ja" if IST_PRIM[n] else ""]
+
+
 schreibe_csv("faktorisierung_2-1000.csv", ["n", "Faktorisierung", "kleinster_Teiler", "prim"],
-             [[n_, "·".join(map(str, faktorisierung(n_))), kleinster_teiler(n_), "ja" if IST_PRIM[n_] else ""]
-              for n_ in range(2, 1001)])
+             [faktorisierungszeile(n_) for n_ in range(2, 1001)])
 
 # XLSX mit allen Tabellen als Blätter
 from openpyxl import Workbook
