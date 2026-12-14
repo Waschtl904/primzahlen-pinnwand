@@ -234,6 +234,75 @@ und die Testprogramme bleiben unverändert. Prüfumfang und Nachrechnungen stehe
 [Prüfbericht](pruefung/2026-11-18/PRUEFBERICHT.md).
 
 
+## Versuch 5: Folgeprobe zum Übergang (Abstände 18, 24, 30)
+
+Frage: Woran liegt es, dass in Versuch 4 die Abstände 6, 12 und 36 in der Führerklasse 10^8,5 bis 10⁹ auf verschiedenen Höhen
+lagen, und lässt sich das für 18, 24 und 30 vorhersagen?
+
+| Datei | Inhalt |
+|---|---|
+| `versuch5_theorie.py` | Rechnung ohne angepasste Zahlen für b je Führerklasse, Abstand und Seite |
+| `ausgabe/versuch5/herleitung.md` | Herleitung der Rechnung, Grenzen, Rechengenauigkeit, Literatur |
+| `versuch5_zaehlen.py`, `versuch5_lesen.py` | Zählung eines Abschnitts in Blöcken, Führerklassen in Viertel-Zehnerpotenzen, drei Familien getrennt |
+| `versuch5_pruefen.py` | neuer Rechenschritt gegen den alten; 6.480 Blocksummen gegen die Zählblöcke von Versuch 4 |
+| `versuch5_erkunden.py`, `versuch5_erkundung_md.py`, `ausgabe/versuch5/erkundung.md` | Erkundung an bekannten Abständen (kein Test) |
+| `versuch5_vorhersage.py`, `ausgabe/versuch5/vorhersage.json`, `vorhersage.md` | Festlegung vor der Messung: Vorhersage, Kriterien, Schwellen |
+| `versuch5_auswerten.py`, `ausgabe/versuch5/ergebnis.md`, `ergebnis.json` | Ergebnis des Tests nach den festgelegten Kriterien |
+| `ausgabe/versuch5/probe/` | Probe der Auswertung an den Abständen 42, 48, 66 (bekannte Daten, vor dem Test) |
+| `versuch5_gegenprobe.py`, `ausgabe/versuch5/gegenprobe.md` | nach dem Test: Paare, Fast-Paare und zwei Führerklassen auf einem zweiten Rechenweg nachgezählt |
+| `ausgabe/versuch5/anmerkungen.md` | nach dem Test: Auffälligkeiten und was der Test nicht zeigt |
+| `versuch5_bild.py`, `ausgabe/versuch5/profil.png` | Bild: Messwerte der sechs Seiten gegen y, mit Rechnung und altem Modell |
+| `ausgabe/versuch5/*.npz`, `theorie_*.json` | Zählblöcke (vier Erkundungsabschnitte, ein Testabschnitt) und die Rechnung dazu |
+
+Reihenfolge: Rechnung, Erkundung, Programme und Festlegung sind als Commit `3dbd65e` hochgeladen worden, bevor für die Abstände
+18, 24 und 30 gezählt wurde. `versuch5_theorie.py`, `versuch5_zaehlen.py`, `versuch5_auswerten.py` und `vorhersage.json` sind
+seither unverändert. Das Hochladen belegt die Reihenfolge der Stände, nicht den Beginn der Rechnung auf dem eigenen Rechner.
+
+**Die Rechnung.** Drei Zutaten: Pólyas Formel für Charaktersummen (bewiesen), die Primzahlquadrate, und die Schieflage der
+Paarzahlen modulo l: Die größere Zahl eines Paares mit Abstand h kann modulo l nicht den Rest h haben. Das verschiebt das
+Mittel des Legendre-Symbols auf c_l = −χ_l(h)/(l − 2) (kleinere Zahl: −h statt h; 0, wenn l den Abstand teilt). Ein Muster
+mit Führer d „sieht“ dadurch auch die Führer d·Q mit Gewicht c_Q. Im Fernfeld ergibt sich −k/2 mit einem berechenbaren k;
+im Übergang hängt b von den Vorzeichen χ_5(h), χ_7(h), χ_11(h), … ab. Beispiel: χ_5(6) = χ_5(36) = +1, χ_5(12) = −1. Das ist
+der Unterschied, an dem das Modell aus Versuch 4 gescheitert ist. Die Rechnung ist eine Überschlagsrechnung, kein Beweis.
+
+**Erkundung (bekannte Daten, kein Test).** Quadratsummen im Übergang gegen die Rechnung: 35,9 / 49,4 / 40,8 / 36,6 bei je
+56 Werten (Daten aus Versuch 4, vier Abschnitte) und 136,8 / 112,1 / 127,5 / 125,6 bei je 176 Werten (elf Abstände, vier
+neu gezählte Abschnitte). „−k/2 überall“ ergibt dort 10.874 bis 30.409, „b = 0“ 3.890 bis 13.768. Außerdem: Der Messwert
+folgt der erwarteten Zahl der Fast-Paare (aus der Rechnung), nicht der tatsächlich gezählten; im Übergang ist der Hebel der
+Differenz mit 0 vereinbar (zum Beispiel −0,03 ± 0,34 in der auffälligen Klasse).
+
+**Test (10⁹ < p ≤ 2·10⁹, Abstände 18, 24, 30, 40 Blöcke).**
+
+| Kriterium | Ergebnis | Schwellen (vereinbar bis / dagegen über) | Urteil |
+|---|---|---|---|
+| A1: auffällige Klasse, Quadratsumme der sechs Abweichungen | 5,4 | 16,81 / 22,46 | vereinbar |
+| A2: auffällige Klasse, gemeinsames Mittel in Blockfehlern | 0,1 (−0,008 ± 0,077) | 2 / 3 | vereinbar |
+| B1: ganzer Übergang, 48 Werte | 43,3 | 73,68 / 84,04 | vereinbar |
+| B2: ganzer Übergang, Klassenmittel mit gemeinsamem Blockfehler, 8 Werte | 5,6 | 20,09 / 26,12 | vereinbar |
+| B3: größte Quadratsumme einer Seite (30, größere Zahl) | 15,6 | – / 26,12 | vereinbar |
+| C1: Rand des Fernfelds, zwölf Werte | 9,7 | 26,22 / 32,91 | vereinbar |
+| C2: tiefes Fernfeld, Messwert / (−k_erwartet/2), sechs Seiten | 1,020 ± 0,103 | 2 / 3 Blockfehler neben 1 | vereinbar |
+
+Zum Vergleich mit denselben Messwerten und Blockfehlern: In der auffälligen Klasse ergibt das Modell aus Versuch 4 49,8,
+„−k/2 überall“ 33,6 und „b = 0“ 198,3 (Rechnung: 5,6). Über den ganzen Übergang: 161,5, 7.429 und 2.454 (Rechnung: 43,3 mit
+Toleranz).
+
+Auffällig (nachträglich, `anmerkungen.md`): Zwei Einzelwerte liegen deutlich neben der Rechnung – Abstand 30, größere Zahl,
+Klasse log₁₀ y = −1,60 (0,42 ± 0,03 gegen 0,28; 3,6 Fehler) und Abstand 18, kleinere Zahl, Klasse −0,10 (−1,03 ± 0,06 gegen
+−0,84; 2,8 Fehler). Die Klasse −1,60 liegt in diesem Abschnitt für alle Abstände etwas über der Rechnung (Test: +0,068 ± 0,028;
+Erkundungsdaten desselben Abschnitts: +0,053 und +0,069), in den anderen Abschnitten nicht.
+
+Grenzen: Die Rechnung ist nach Ansicht der Daten für 13 andere Abstände (2, 4, 6, 12, 36, 42, 48, 54, 60, 66, 72, 90, 96) und für
+alle Primzahlen entstanden; sie hat keine angepassten Zahlen, aber
+ihre Form ist nicht unabhängig von diesen Daten. Ein Abschnitt, drei Abstände, alle durch 3 teilbar; dieselben Primzahlen
+wie in einem Teil der Erkundung. Die sechs Seiten sind nicht unabhängig (A2 und B2 berücksichtigen das, die übrigen
+Quadratsummen nicht). Die Chi-Quadrat-Schwellen gelten bei 40 Blöcken nur näherungsweise. Der Test unterscheidet im Fernfeld
+nicht zwischen erwarteter und tatsächlicher Zahl der Fast-Paare (1,020 ± 0,103 gegen 0,993 ± 0,100). Die Gegenprobe der
+Zählung stammt vom selben Verfasser; eine Prüfung von außen steht aus. Ob die Formel in der Literatur schon steht, ist nicht
+geprüft. Verwandt: Granville und Soundararajan, „Large character sums: pretentious characters and the Pólya–Vinogradov
+theorem“ (https://arxiv.org/abs/math/0503113); Conrey, Farmer und Soundararajan (https://arxiv.org/abs/math/9903197);
+Fiorilli, Parks und Södergren (https://arxiv.org/abs/1601.06833).
+
 ## Blätter
 
 ### Grundstock
@@ -436,6 +505,11 @@ sind fünf Stellen im Formelanhang. Alle fünf treffen zu.
 **Vierte Prüfrunde von außen** (ChatGPT, zu Versuch 3, nach der Gesamtausgabe): drei Punkte – die Ausnahme der Regel für
 Quadratzahlen, Fehler ohne Kovarianzen, „durchgehend kleiner“. Alle drei treffen zu. Die Blätter der Gesamtausgabe sind nicht betroffen.
 
+**Fünfte Prüfrunde von außen** (ChatGPT, zu Versuch 4, vor dem Zusammenführen von PR #4; `pruefung/2026-11-18/PRUEFBERICHT.md`):
+vier Präzisierungen zur Festlegung von Versuch 4 – Umfang der ausgewerteten Muster, „volle Kovarianz“, „zwei Werte von k“,
+„ungesehener Abschnitt“. Alle vier treffen zu. Die eingefrorene Festlegung `ausgabe/versuch4/vorhersage.md` und das Bild
+`ausgabe/versuch4/profil.png` bleiben als historische Dokumente im alten Wortlaut; maßgeblich ist der Nachtrag oben.
+
 Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 
 | Blatt | vorher | jetzt |
@@ -452,6 +526,10 @@ Eigene Fehler in Zahl, Zeichnung oder Beschriftung:
 | Versuch 3, Regel | für h = a²: „einzelne Ausnahmen mit q = a + 1 liegen unter 100“ | höchstens ein Fast-Paar, (2a + 1, (a + 1)²), wenn a + 1 und 2a + 1 prim sind; über 100 zuerst bei a = 78: (157, 6.241) |
 | Versuch 3, Ergebnis | Steigung „1,02 ± 0,03“ und „0,88 ± 0,02“, Fehler ohne Kovarianzen zwischen den Seiten | 1,016 mit Blockfehler 0,050; 0,879 mit Blockfehler 0,063 |
 | Versuch 3, Ergebnis | „bis 10⁸ durchgehend kleiner als die Vorhersage“ | 22 von 23; bei h = 30, größere Zahl, 111,63 gegen 110,43 |
+| Versuch 4, Festlegung | „27 Klassen, alle 3·2²¹ Muster“ | die 27 Klassen enthalten 1.459.725 der 6.291.456 erzeugten Muster |
+| Versuch 4, Festlegung | „volle Kovarianz“ des Modells | 2×2-Matrix von Rand und Anteil je Klasse; Abhängigkeiten zwischen Seiten und Klassen sind nicht enthalten |
+| Versuch 4, Festlegung | Modell „mit nur zwei Werten von k“ angepasst | sechs Werte in zwei Gruppen (0,494; 0,582; 0,586 und 0,844; 0,944; 0,960) |
+| Versuch 4, Festlegung, Bild, erste Fassung dieser Datei | „Test am ungesehenen Abschnitt“; Übergangsmodell „widerlegt“ | ungesehen waren nur die Messwerte für h = 12 und 36; die Primzahlen des Abschnitts waren für h = 6 schon benutzt. Das Modell ist nach vorab festgelegter, modellabhängiger Schwelle verworfen |
 
 Zu ungenau oder überholt waren außerdem: Blatt Z4 „vor dem Lauf festgelegt“ (jetzt die Reihenfolge oben), Blatt Z4 zweite Familie
 ohne Abstand zur Vorhersage, Blatt E7 Legende der Faustregel ohne „− 3“, Blatt 15 Karte „Unsere Wandfrage“ noch als offen,
@@ -461,7 +539,7 @@ und LI wie bei Rubinstein und Sarnak), F2.7 „8 gleich wahrscheinliche Spalten�
 F3.1 Legendre-Symbol ohne den Fall 0.
 Die übrigen Änderungen der ersten Runde schränken Aussagen ein, die zu weit gefasst waren (Ausnahmen für kleine Primzahlen,
 Untergrenze in K(x), Geltungsbereich der Formel, „Überschlagsrechnung“ statt Herleitung, Fehlerangaben „im Münzwurf-Modell“).
-Kein Messwert hat sich in einer der vier Runden geändert.
+Kein Messwert hat sich in einer der fünf Runden geändert.
 
 ## Grenzen
 
@@ -473,7 +551,9 @@ Kein Messwert hat sich in einer der vier Runden geändert.
 - Von außen nachvollzogen (dritte Prüfrunde): `formeln_pruefen.py` samt Nachzählung der 606 Zeichensummen bis 10⁸ und die
   Auswertung aus den Zeichensummen.
 - Von außen ungeprüft sind: die Zählung der Siebe über 10⁸ hinaus, ob das Münzwurf-Modell zutrifft, und die Neuheit der Formel.
-- Versuch 3 und Versuch 4 stehen nicht in der Gesamtausgabe und sind von `formeln_pruefen.py` nicht erfasst. Von außen
-  nachgerechnet sind aus Versuch 3 die vier Werte für h = 12 und 36 bis 10⁸ und die Steigungen; Versuch 4 ist von außen ungeprüft.
+- Versuch 3, 4 und 5 stehen nicht in der Gesamtausgabe und sind von `formeln_pruefen.py` nicht erfasst. Von außen
+  nachgerechnet sind aus Versuch 3 die vier Werte für h = 12 und 36 bis 10⁸ und die Steigungen, aus Versuch 4 Paarzahlen,
+  Fast-Paare, Hauptfamilie und die Auswertung aus den Blockaggregaten (Prüfbericht vom 18.11.2026); die feineren Muster sind
+  von außen nicht neu gezählt. Versuch 5 ist von außen ungeprüft.
 - Die Vermutung ist unbewiesen.
 - Das Repository ist inzwischen öffentlich. Die gedruckte Gesamtausgabe vom 17.11.2026 nennt es noch als privat.
