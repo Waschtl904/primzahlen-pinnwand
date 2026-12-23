@@ -372,6 +372,8 @@ Spurversatz über die Nachbarn der Spaltenzahl). Laufzeit ca. 5 Sekunden, etwa 2
 | E8 | Der goldene Schnitt im Primzahlrad: Schwerpunkt der Primzahlen | Beobachtung, Folgerung aus Bekanntem |
 | E9 | Laborprotokoll: vier Erkundungen mit Vorhersage, Ergebnis und Quelle | Labor |
 
+[Potenzen auf dem 360er-Rad](pruefung/2026-12-23/zahlenrad_modulo_360/README.md) ergänzt E5 und E7 um alle zwölf Potenzbilder, die Bahn der 7 und den Vergleich mit zwei Primzahlabschnitten.
+
 Keine der vier Erkundungen ist ein neuer mathematischer Satz. Das Laborprotokoll nennt zu jeder den Stand der Literatur.
 
 Gegenchecks:
