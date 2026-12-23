@@ -1,5 +1,7 @@
 # Versuch 5 · Hat das Profil bei −1,60 eine Spitze?
 
+**Fortsetzung für Abstand 12.** Die beiden seinerzeit fehlenden Flanken sind inzwischen berechnet. [Vollständige S−M-Profile, Seitenvergleiche und Zerlegung des Paarrests](flanken_h12/README.md). Der folgende Bericht dokumentiert den Datenstand vor dieser Ergänzung.
+
 **Explorative Auswertung vom 23. Dezember 2026.** Zwischen einer und zwei Milliarden liegt die Paarmessung bei −1,60 für die Abstände 12 und 48 auf beiden Endpunktseiten über ihren beiden Nachbarklassen, jeweils nach Abzug des Modells. Ob auch der standardisierte Einzelprimzahlvergleich dort eine Spitze hat, bleibt offen. Die beiden bekannten Flanken dieses Vergleichs gehören zu verschiedenen Zahlenabschnitten.
 
 ## Wo der standardisierte Vergleich über dem Modell liegt
