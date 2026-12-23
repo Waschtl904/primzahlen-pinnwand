@@ -1,5 +1,7 @@
 # Abstand 12 · Die beiden fehlenden Flanken von S−M
 
+**Anschlussrechnung für 1–2 Milliarden.** [Welchen Beitrag leisten Mustergewichte, zulässige Partnerreste und beobachtete Paarhäufigkeiten zur Spitze?](zellgewichtung/README.md)
+
 **Explorative Nachrechnung vom 23. Dezember 2026.** Zwischen einer und zwei Milliarden ist −1,60 auf beiden Endpunktseiten ein striktes lokales Maximum des standardisierten Restprofils S−M. Zwischen 3,16 und 6,32 Milliarden gilt das nur für den größeren Endpunkt. Das Seitenmittel zeigt in beiden Abschnitten eine Spitze und verdeckt damit den Unterschied.
 
 ## Die vollständigen drei Klassen
