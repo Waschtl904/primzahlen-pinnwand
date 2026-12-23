@@ -2,6 +2,17 @@
 
 Auf Sebastians Gradkreis entspricht jeder Rest einem Winkel. Blatt E7 zeigt bereits die sechs Strahlen der Primzahlquadrate. Verfolgt man alle Potenzen, fällt ein Wechsel auf: Auf sechs erreichbare Plätze beim Quadrieren folgen 32 beim Kubieren, drei bei der vierten Potenz und wieder alle 96 bei der fünften. Bei der zwölften Potenz stehen sämtliche teilerfremden Startreste auf der 1. Bei der dreizehnten steht jeder wieder auf seinem eigenen Startplatz. [Original-Gradkreis E5](../../../ausgabe/experiment_spaltenzahl/blaetter/E5_gradkreis_360.png) · [Die sechs Quadratstrahlen in E7](../../../ausgabe/erkundung/blaetter/E7_sechs_strahlen.png)
 
+## Zwei Startplätze, ein Quadratrest
+
+> Jedes Potenzbild entsteht neu aus den ursprünglichen Startplätzen.
+
+| Startrest | Quadrat modulo 360 | Fünfte Potenz modulo 360 |
+|---|---:|---:|
+| 7 | 49 | 247 |
+| 187 | 49 | 67 |
+
+Wer nur die 49 sieht, kann die beiden Startplätze nicht mehr unterscheiden. Die Ziele 247 und 67 lassen sich bestimmen, weil für die fünfte Potenz die ursprüngliche 7 beziehungsweise 187 vorliegt. Ob eine Zahl prim ist, bleibt eine andere Frage. So haben etwa 7 und 1.807 denselben Startrest und damit dieselbe vollständige Bahn, obwohl 1.807 zusammengesetzt ist.
+
 ![Sechs Potenzbilder auf dem Gradkreis. Die Quadrate bilden zwei gleichseitige Dreiecke, die vierten Potenzen ein Dreieck und die sechsten Potenzen zwei Punkte.](potenzrad.png)
 
 ## Ein Rundgang mit der 7
