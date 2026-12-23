@@ -1,0 +1,18 @@
+17 Archiv-Prüfsummen bestätigt.
+168 Schnittmengen und 48 Seiten-Paarzahlen mit C++-Tabelle abgeglichen.
+Einzelprimzahlen: 47374753 | Blöcke: 40
+h=12 gross: W=0.413334999  Q=0.423243695
+  W minus Q: -0.009908695  Block-Jackknife 0.013569919
+  Viertel (additive Beiträge): -0.00309016 -0.00829792 +0.00337697 -0.00189758
+h=12 klein: W=0.350558034  Q=0.336094762
+  W minus Q: +0.014463273  Block-Jackknife 0.013483175
+  Viertel (additive Beiträge): +0.00289181 +0.00829504 +0.00544717 -0.00217075
+h=12, Mittel beider Seiten: +0.002277289  Block-Jackknife 0.006528427
+Alle 24 Abstände, beide Seiten: -0.000039289  Block-Jackknife 0.000294663
+Zusätzliche 16 Abstände, beide Seiten: +0.000287245  Block-Jackknife 0.000715770
+1e8: -0.000645660  Blockdiagnose 0.027636314  positiv 21/32
+3e8: -0.019634452  Blockdiagnose 0.021634121  positiv 11/32
+h=12 gross: Paarrest +0.051990700
+h=12 klein: Paarrest +0.055139427
+1e9: +0.068162106  Blockdiagnose 0.025038604  positiv 28/32
+3e9: +0.021800447  Blockdiagnose 0.021755054  positiv 20/32

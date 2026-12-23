@@ -1,0 +1,193 @@
+PRIMZAHLEN-PINNWAND               /    VERSUCH 5                                      EXPLORATIV     •   06.12.2026
+
+
+
+
+Der Ausschlag bei log₁₀ y = −1,60
+Die Daten sprechen eher für eine gemeinsame Schwankung im Abschnitt von 1 bis 2
+Milliarden. Eine durchgehend zu niedrige Vorhersage würde auch in anderen Abschnitten
+positive Reste erwarten lassen. Das zeigt der Vergleich nur teilweise.
+
+
+Dieselben elf Abstände in vier Zahlenabschnitten
+Messwert minus Modell, gemittelt über 22 Seiten. Der Balken zeigt jeweils einen Blockfehler.
+
+Untergrenze                                                                                    Mittel ± Blockfehler
+
+100 Mio.                                                                                           −0,0250 ± 0,0205
+
+
+≈ 316 Mio.                                                                                         −0,0126 ± 0,0225
+
+
+1 Mrd.                                                                                        +0,0528 ± 0,0200
+
+
+≈ 3,16 Mrd.                                                                                        +0,0303 ± 0,0175
+
+
+                     −0,06        −0,03         0       +0,03      +0,06      +0,09
+
+Jeder Abschnitt reicht bis zum Doppelten seiner Untergrenze. Ohne den Zielabschnitt ergibt sich
+gleich gewichtet −0,0025 ± 0,0117. Der Zielabschnitt liegt um +0,0553 ± 0,0232 darüber, sofern
+die Abschnitte unkorreliert sind. Der nächste Abschnitt ist ebenfalls positiv.
+
+
+Wie stark die Seiten voneinander abhängen
+
+ Im Zielabschnitt                         Positiv           Mittel ± Blockfehler           Fehler ohne Kovarianz
+
+ Test · 18, 24, 30                          5/6                  +0,0678 ± 0,0280                          0,0212
+
+ Erkundung · elf Abstände                 21 / 22                +0,0528 ± 0,0200                          0,0100
+
+ Alle 14 Abstände                         26 / 28               +0,0560 ± 0,0204                           0,0091
+
+
+Für jeden Abstand werden die größere und die kleinere Primzahl getrennt betrachtet. Die Seiten
+teilen Primzahlen und Blockgrenzen. Wer 28 unabhängige Seiten annimmt, unterschätzt den
+gemeinsamen Fehler um mehr als den Faktor zwei.
+
+
+Die Abweichung im Test übersteigt die der Erkundung nur um +0,0150 ± 0,0199. Dafür werden die
+gleich liegenden Blöcke direkt voneinander abgezogen. Alle elf Abstandsmittel der Erkundung sind
+im Zielabschnitt positiv.
+
+
+
+  Die Auffälligkeit wurde nach Sichtung der Daten ausgewählt. Eine vom Zahlenbereich abhängige
+  Modellschwäche bleibt möglich. Das vorab festgelegte Gesamturteil „vereinbar“ bleibt bestehen.
+  Kriterium A bezog sich auf die Klasse +0,40.
+
+
+
+
+PR #5 / 40d905b      •       Nachträgliche Analyse der gespeicherten Blockbeiträge                            1 / 3
+PRIMZAHLEN-PINNWAND             /   VERSUCH 5                                     EXPLORATIV     •   06.12.2026
+
+
+
+
+Wo der Überschuss entsteht
+Der Abschnitt enthält 40 Blöcke zu je 25 Millionen Zahlen. Für jeden Block wurde aus der
+ursprünglichen Formel ein Modellbeitrag berechnet. Die Grafik zeigt, wie sich die Differenzen
+zwischen Messung und Modell zum Gesamtrest aufsummieren.
+
+
+              Test · 6 Seiten                Erkundung · 22 Seiten
+
++0,08
+
+
++0,06
+
+
++0,04
+
+
++0,02
+
+
+    0
+−0,01
+     1,00                       1,25                      1,50                       1,75                  2,00
+                                                Blockgrenze in Milliarden
+
+
+ Beitrag zum Rest                   1,00–1,25            1,25–1,50                1,50–1,75          1,75–2,00
+
+ Test                               +0,01741              +0,04079                +0,00005           +0,00958
+
+ Erkundung                          +0,01675              +0,02445                −0,00124           +0,01285
+
+
+Im zweiten Viertel entstehen rund 60 % des Testüberschusses und 46 % des Überschusses der
+Erkundung. Das dritte Viertel trägt jeweils kaum etwas bei. Die Viertelwerte sind Beiträge zum
+Gesamtwert, keine neu normierten Teilmessungen.
+
+
+Geteilte Schwankungen bleiben nach dem Modellabzug
+Die Korrelation der zentrierten Blockmittel von Test und Erkundung fällt von 0,705 auf 0,583, wenn
+der berechnete Modellverlauf berücksichtigt wird. Die Korrelation aufeinanderfolgender Testblöcke
+fällt zugleich von 0,297 auf 0,029. Ein Teil der Struktur war also bereits im Modell enthalten.
+
+
+
+ Testfehler                40 Blöcke       20 Zweiergruppen          10 Vierergruppen          8 Fünfergruppen
+
+ Nach Paaranteil                0,0280                  0,0351                     0,0400               0,0434
+
+ Nach Modellverlauf             0,0241                  0,0280                     0,0261               0,0274
+
+
+Die Bündelung benachbarter Blöcke zeigt, wie stark die Fehlerangabe von der Methode abhängt. Bei
+weniger Gruppen wird die Schätzung selbst unsicherer. Die Modellzerlegung ist eine nachträgliche
+Diagnose. Sie lässt die sechs Testvorhersagen und alle 22 Erkundungswerte in der Summe
+unverändert.
+
+
+
+
+PR #5 / 40d905b       •   Nachträgliche Analyse der gespeicherten Blockbeiträge                           2 / 3
+PRIMZAHLEN-PINNWAND           /    VERSUCH 5                                     EXPLORATIV    •      06.12.2026
+
+
+
+
+Einzelwerte und Gegenproben
+ Abstand · Seite            Modell           Messung                Rest         Blockfehler       Rest / Fehler
+
+ 18 · größer                0,3044              0,3870         +0,0827               0,0628               +1,32
+
+ 18 · kleiner               0,3193              0,3796         +0,0603               0,0687               +0,88
+
+ 24 · größer                0,3132              0,3679         +0,0547               0,0482               +1,13
+
+ 24 · kleiner               0,2668              0,3387         +0,0719               0,0411               +1,75
+
+ 30 · größer                0,2817             0,4201          +0,1384               0,0332              +4,17
+
+ 30 · kleiner               0,2737              0,2728         −0,0009               0,0491               −0,02
+
+Ohne die größere Seite von Abstand 30 bleibt +0,0537 ± 0,0305. Ohne beide Seiten von 30 bleibt
++0,0674 ± 0,0317. Beim Weglassen jeweils eines Blocks und erneuter Normierung nach Paarzahlen
+reicht das Testmittel von +0,0599 bis +0,0771. Die Gesamtvorhersage bleibt dabei fest.
+
+
+Was geprüft wurde
+Alle 255 Vergleiche der vorhandenen Statistikprüfung stimmen erneut. Die frühere Gegenzählung
+erfasste Paarzahlen und Fast-Paare aller Blöcke, aber nur zwei andere feine Klassen im ersten Block.
+Die vorliegende Rechnung verwendet gespeicherte Summen. Die Klasse −1,60 wurde nicht neu
+gesiebt.
+
+Mit reinem Blockfehler ergibt sich 0,067837 / 0,028037 = 2,42. Die Konvention, 0,02 quadratisch zum
+Fehler zu addieren, ergibt 1,97. Die 0,02 sind eine numerische Toleranz. Die fünf zusätzlichen
+Zufallskeime verschieben das vorhergesagte Testmittel um −0,0014 bis +0,0074. Das ist keine
+garantierte Fehlerschranke.
+
+Versuch 4 liefert im Zielabschnitt +0,0695 über sieben Reihen, davon sechs positiv. Abstand 6 kommt
+auch in der Erkundung vor. Eine Reihe umfasst alle Primzahlen. Für 2 und 4 allein ergibt sich
++0,0689. Die alten Reihen bei 10¹⁰ und 10¹¹ ergeben −0,0219 und +0,0131. Hier fehlen gemeinsame
+Blockdaten.
+
+Rechenweg und Reproduktion
+Abschnitt.klasse(−1.6) wählt das Band 10,5 ≤ log₁₀ d < 11. Abschnitt.seite liefert für Seite s und Block j
+den Beitrag B und den Paaranteil P. Pro Seite wird B − P × Gesamtsumme gebildet. Das Mittel dieser
+Reste je Block ist r. Sein Blockfehler ist √(40/39 × Σ r²). Die Originalauswertung mittelt zuerst die
+Paaranteile. Beide Wege ergeben gerundet 0,0280.
+
+
+Für die zweite Diagnose wird von B die Differenz der Modellwerte an den beiden Blockgrenzen
+abgezogen und der Rest wie oben zentriert. Die 1.120 Beiträge summieren sich je Seite bis auf
+weniger als 10⁻¹⁴ zum gespeicherten Modellwert. Das Skript prüft die Eingabedateien anhand ihrer
+Git-Hashes.
+
+ python -B pinnwand_160.py primzahlen-pinnwand --audit > befunde.json
+
+Python ab 3.10, NumPy und für den Abgleich SciPy. Den Checkout beschreibt das Skript.
+
+PR #5           Anmerkungen          Statistikprüfung          Lesefunktionen            Modellformel
+
+
+
+PR #5 / 40d905b      •   Nachträgliche Analyse der gespeicherten Blockbeiträge                              3 / 3
