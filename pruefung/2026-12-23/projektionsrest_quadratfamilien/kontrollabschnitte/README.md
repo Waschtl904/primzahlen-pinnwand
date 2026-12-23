@@ -6,14 +6,14 @@ Explorative Fortsetzung zu [PR #5](https://github.com/Waschtl904/primzahlen-pinn
 
 Für jede Seite erhält jeder der 40 Blöcke und jeder Rest modulo 35 eine eigene Zelle. Der Vergleichswert S nimmt für jede Zelle das mittlere Mustergewicht aller Einzelprimzahlen und multipliziert es mit der Zahl der tatsächlichen Paarendpunkte in dieser Zelle. Die Summe wird wie die Paarmessung normiert. Dadurch haben S und die Paarmessung P dieselben Block- und Restklassenhäufigkeiten. Sie können sich innerhalb einer Zelle unterscheiden, wenn die Primzahlen mit einem echten Partner andere mittlere Mustergewichte haben. Die Vergleichsgruppe aller Primzahlen schließt die Paarendpunkte selbst ein.
 
-| Untergrenze L, Abschnitt (L, 2L] | S minus Modell | P minus S | P minus Modell |
+| Untergrenze L, Abschnitt (L, 2L] | S minus Modell, Seitenmittel | P minus S, Seitenmittel | P minus Modell, Seitenmittel |
 |---:|---:|---:|---:|
 | 100.000.000 | +0,01152 | −0,03388 | −0,02236 |
 | 316.227.760 | +0,00379 | −0,04082 | −0,03703 |
 | **1.000.000.000** | **+0,08353** | **−0,02996** | **+0,05357** |
 | 3.162.277.640 | +0,05042 | −0,03861 | +0,01181 |
 
-S minus Modell und P minus S ergeben vor Rundung genau den Paarrest P minus Modell. Im Zielabschnitt liegt S auf der größeren Seite um +0,10205 und auf der kleineren um +0,06501 über dem jeweiligen Modell. Die Paarendpunkte liegen auf beiden Seiten unter S, um −0,05006 bzw. −0,00987. Die Unterschiede P minus S liegen im Seitenmittel in allen vier Abschnitten zwischen −0,04082 und −0,02996. Ihre Block-Jackknife-Diagnosen liegen zwischen 0,03167 und 0,04423. Das gemeinsame Vorzeichen beschreibt diese vier Abschnitte. Ob der Unterschied andernorts stabil ist, bleibt offen. [Alle zwölf Ergebnisse mit Blockdiagnosen und Randkorrektur](partnerstandardisierung.csv)
+S minus Modell und P minus S ergeben vor Rundung genau den Paarrest P minus Modell. Im Zielabschnitt liegt S auf der größeren Seite um +0,10205 und auf der kleineren um +0,06501 über dem jeweiligen Modell. Die Paarendpunkte liegen auf beiden Seiten unter S, um −0,05006 bzw. −0,00987. Die Unterschiede P minus S liegen im Seitenmittel in allen vier Abschnitten zwischen −0,04082 und −0,02996. Ihre Block-Jackknife-Diagnosen liegen zwischen 0,03167 und 0,04423. Das gemeinsame Minus gilt für das Mittel der beiden Seiten. Einzeln ergibt sich auch ein Plus, auf der größeren Seite bei 100 Millionen (+0,00641) und auf der kleineren Seite bei rund 3,16 Milliarden (+0,03549). Ob der Unterschied andernorts stabil ist, bleibt offen. [Alle zwölf Ergebnisse mit Blockdiagnosen und Randkorrektur](partnerstandardisierung.csv)
 
 Formal gilt mit der Anzahl der Paarendpunkte $N^P_{br}$, der Zahl der Einzelprimzahlen $N^I_{br}$ und der Summe ihrer Mustergewichte $T^I_{br}$ im Block b und Rest r:
 
@@ -61,3 +61,5 @@ Zur vollständigen Wiederholung der drei Kontrollzählungen in einem separaten A
 python -B kontrollzaehlung.py "$repo_root" ../quadratfamilien nachgezaehlt
 python -B auswerten.py nachgezaehlt ..
 ```
+
+Die [gekreuzte Vergleichsanordnung für Zahlenabschnitt und Musterkern](../abschnitt_und_kern/README.md) inventarisiert die gespeicherten Werte für dieselben absoluten Führerbänder in vier Abschnitten.
