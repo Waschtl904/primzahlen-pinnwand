@@ -1,0 +1,3 @@
+80 Paarzahlen und Blockgrenzen stimmen für alle 480 Profilzeilen überein.
+h=12: 48186022 Paare.
+h=48: 48195440 Paare.
