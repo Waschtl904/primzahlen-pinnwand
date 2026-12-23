@@ -1,5 +1,7 @@
 # Versuch 5 · Woher kommt der Überschuss bei log₁₀ y = −1,60?
 
+Die [Fortsetzung mit drei neu gezählten Kontrollabschnitten](kontrollabschnitte/README.md) prüft den Modulo-35-Rest bei Abstand 12 in allen vier Abschnitten und vergleicht die tatsächlichen Paarendpunkte mit allen Primzahlen desselben Blocks und derselben Restklasse.
+
 Explorative Nachrechnung vom 23. Dezember 2026 zu [PR #5](https://github.com/Waschtl904/primzahlen-pinnwand/pull/5). Zwischen einer und zwei Milliarden zeigen viele Paarmessungen positive Abweichungen. Die zusätzlichen Abstände zeigen im selben Abschnitt dasselbe Muster. In den drei Vergleichsabschnitten ist der mittlere Überschuss kleiner oder wechselt das Vorzeichen. Die folgenden Einzelprimzahlwerte prüfen, wie viel bei der Zusammenfassung der Restklassen modulo 35 nach ihren quadratischen Vorzeichen verloren geht.
 
 ## Gleiche Primzahlen, zwei verschiedene Gewichtungen
