@@ -1,5 +1,7 @@
 # Abstand 12 · Zahlenabschnitt und Musterkern getrennt vergleichen
 
+**Abgeschlossen:** Die [vier berechneten Felder, Kontraste und Kontrolltabellen](ergebnisse_kreuz/README.md) stehen im Ergebnisordner. Der folgende Text dokumentiert den vor der Rechnung festgehaltenen Datenbestand.
+
 Exploratives Dateninventar und Vergleichsplan vom 23. Dezember 2026. Gegenstand ist der bereits bekannte Überschuss bei Abstand 12. Bei festem relativem Klassenetikett −1,60 wechselt mit dem Zahlenabschnitt die Menge der ausgewerteten Muster. Bei festem absolutem Führerband bleiben für jede Seite die Muster **und ihre Gewichte** gleich. Dann ändert sich mit dem Zahlenabschnitt die relative Lage der Klasse. Beide Vergleiche lassen sich schon jetzt für die Paarmessung auswerten. Für den nach Paarhäufigkeiten standardisierten Vergleich sind erst die bisherigen Diagonalzellen vollständig.
 
 ## Welche Größen im Bestand stehen
