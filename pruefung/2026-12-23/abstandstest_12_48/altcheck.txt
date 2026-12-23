@@ -1,0 +1,3 @@
+Archivprobe L=1000000000, Block 1: h=12 und 48, je zwei Seiten und drei Bänder.
+Paarzahlen exakt: h=12 153622, h=48 153806.
+Größte absolute Differenz der 12 unnormierten Gewichtssummen: 1.1990408666e-14.
