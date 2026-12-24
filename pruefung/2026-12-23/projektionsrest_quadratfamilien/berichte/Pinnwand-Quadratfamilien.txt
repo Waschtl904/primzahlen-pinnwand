@@ -1,0 +1,261 @@
+PRIMZAHLEN-PINNWAND                 /       VERSUCH 5                                 EXPLORATIV        •   06.12.2026
+
+
+
+
+Wann teilen zwei Abstände eine Primzahl?
+Ist n der größere Endpunkt bei den Abständen 6 und 24, müssen n, n − 6 und n − 24
+gleichzeitig prim sein. Für 6 und 96 prüfst du stattdessen n − 6 und n − 96. Schon das
+Fünferrad zeigt, warum der zweite Fall häufiger vorkommt.
+
+
+              Abstände 6 und 24                                              Abstände 6 und 96
+
+
+                              0                                                             0
+
+
+                4                            1                                4                         1
+                            mod 5                                                         mod 5
+
+
+
+                    3                   2                                             3             2
+
+
+                    gesperrt 0, 1, 4                                                  gesperrt 0, 1
+                      offen 2, 3                                                      offen 2, 3, 4
+
+
+Auf dem linken Rad belegen 6 und 24 die Reste 1 und 4. Zusammen mit 0 sind drei Plätze
+gesperrt. Rechts fallen 6 und 96 auf denselben Rest 1. Es bleiben drei statt zwei mögliche Plätze
+für n. Der örtliche Faktor beträgt 3/2.
+
+
+
+Vom Fünferrad zur Zählung zwischen 1 und 2 Milliarden
+
+ Abstände a und b                   b−a             Teiler ab 5¹     Radfaktor              Gemeinsame größere n
+
+ 6 und 24                                   18            keine                   1                          608.288
+
+ 54 und 96                                  42                7              5/4                             761.378
+
+ 6 und 96                                   90                5              3/2                            910.714
+
+ 24 und 864                             840                 5, 7            15/8                            1.140.075
+
+¹ Verschiedene Primteiler der Differenz. Die kleinere Primzahl jedes Paars liegt in (10⁹, 2·10⁹].
+
+
+Alle vier Beispiele stammen aus derselben Modellfamilie 6m². Die theoretische Einzelkurve ist
+jeweils identisch. Wie häufig die Paare eine Primzahl teilen, hängt zusätzlich davon ab, wo die
+beiden Abstände auf den Rädern zusammenfallen.
+
+
+
+   Eine Grenze dieser Erklärung
+   Das Rad erklärt eine Abhängigkeit zwischen Messreihen. Die Abweichung bei log₁₀ y = −1,60 ist
+   dagegen eine gewichtete Zeichensumme. Aus der Zahl gemeinsamer Primzahlen allein folgt
+   weder ihr Vorzeichen noch ihre Höhe.
+
+
+
+
+PR #5 / 40d905b         •    Quadratfamilien, Restklassen und gemeinsame Primzahlen                              1 / 4
+PRIMZAHLEN-PINNWAND             /   VERSUCH 5                               EXPLORATIV       •   06.12.2026
+
+
+
+
+Neun Gruppen aus einer einzigen Regel
+Die Untersuchung umfasst drei Reihen h = g·m² mit g = 6, 12, 18 und m = 1, 2, 3, 4, 6, 8, 9, 12.
+Die acht Abstände jeder Reihe liefern 28 Vergleiche. Die Zählung der gemeinsamen größeren und
+kleineren Endpunkte ergibt zusammen 168 Werte.
+
+
+So entsteht der Faktor
+Alle gewählten Abstände haben nur 2 und 3 als Primteiler. Für jede Primzahl ℓ ab 5 sperren die
+Reste 0, a und b normalerweise drei Plätze. Wenn ℓ die Differenz b − a teilt, fallen zwei Sperren
+zusammen. Dann sind ℓ − 2 statt ℓ − 3 Plätze frei. Für die Gegenseite dreht sich das Vorzeichen
+um.
+
+
+
+     F(a, b) = Produkt der Faktoren (ℓ − 2)/(ℓ − 3) für alle Primzahlen ℓ ≥ 5 mit ℓ | (b − a)
+
+
+Der chinesische Restsatz macht diese Multiplikation auf dem endlichen Rad exakt. Wie viele echte
+Primzahlen auf die freien Plätze fallen, ist eine andere Frage. Die letzte Spalte zeigt dazu die
+Näherung aus der Hardy–Littlewood-Vermutung für Primzahldrillinge.
+
+
+ Primteiler ab 5       Faktor       Anzahl      Minimum         Maximum             Mittel       HL-Mittel
+
+ keine                     1           54        606.927          609.345         607.873          608.026
+
+ 17                     15/14           6        650.508          652.003         651.234          651.456
+
+ 11, 13                 99/80           6        751.341          752.730         752.295          752.431
+
+ 7                        5/4          24        758.051          761.378         759.760          760.032
+
+ 7, 11                  45/32           6        853.868          856.798         854.984          855.036
+
+ 5                        3/2          48       909.860          913.284         911.762          912.038
+
+ 5, 13                  33/20           6       1.002.653       1.004.343        1.003.446       1.003.242
+
+ 5, 11                  27/16           6       1.024.932       1.026.674        1.025.730       1.026.043
+
+ 5, 7                    15/8          12       1.138.675       1.140.485        1.139.713       1.140.048
+
+
+Die neun gemessenen Bereiche überlappen sich nicht. Selbst die eng benachbarten Faktoren
+99/80 und 5/4 bleiben getrennt. Über alle 168 Werte beträgt die größte relative Abweichung von
+der Näherung 0,261 %. Es wurde kein Faktor an die Zählungen angepasst.
+
+
+Was die Gegenprobe bestätigt
+Ein zweites Sieb in C++ bestätigt alle 168 Schnittmengen und die 48 Seitenzählungen exakt. Viele
+Vergleiche teilen dieselben Primzahlen. Die neun Gruppen gelten für die gewählte Abstandsliste.
+Die lokale Regel gehört zur bekannten singulären Reihe für Primzahltupel.
+
+
+Goldston, Pintz und Yıldırım · Clay Mathematics Proceedings 7, S. 132, Gl. (21)–(22) ↗
+
+
+
+PR #5 / 40d905b    •    Quadratfamilien, Restklassen und gemeinsame Primzahlen                        2 / 4
+PRIMZAHLEN-PINNWAND              /   VERSUCH 5                                EXPLORATIV         •   06.12.2026
+
+
+
+
+Wie weit trägt die fallende Folge?
+In der Klasse log₁₀ y = −1,60 ist der Modellwert der größeren Seite für alle acht hier gezeigten
+Abstände gleich 0,313199. Die ersten vier Messwerte fallen. Die vier neu berechneten Werte
+zeigen, dass sich diese Reihenfolge nicht fortsetzt.
+
+          Messwert minus Modell                                      Im PR          Zusätzlich gezählt
+
+ +0,100     +0,0931
+                                                                                                      +0,0847
+
+                                                                                         +0,0597
+                          +0,0547
+ +0,050
+                                       +0,0337
+                                                  +0,0194       +0,0223
+
+
+ +0,000
+
+ −0,025
+                                                                             −0,0274
+
+    h            6          24             54        96          216          384          486           864
+
+Von 96 zu 216 steigt der Rest um 0,00283 ± 0,04772. Dieser kleine Schritt allein ist unsicher. Bei 384
+wechselt das Vorzeichen und bei 864 ist die Abweichung fast wieder so groß wie bei 6.
+
+
+Was steckt im Unterschied zwischen 12 und 48?
+
+ 48 minus 12                     Beitrag −4         Beiträge 8 und −8                  Summe ± Blockfehler
+
+ Größere Zahl                    +0,15395                    −0,06711                   +0,08684 ± 0,08523
+
+ Kleinere Zahl                    +0,00063                    +0,01468                   +0,01532 ± 0,07592
+
+Für die Reste 1, 3, 5, 7 modulo 8 lauten die addierten Zeichen der beiden Achterfamilien +2, 0, −2, 0.
+Es bleibt ein gewichteter Vergleich der Plätze 1 und 5. Auf der größeren Seite dämpft er hier den
+positiven Beitrag der Familie −4. Alle Terme haben denselben Gesamtnenner.
+
+
+Die 16 zusätzlichen Abstände in vier Abschnitten
+
+ Untergrenze                     Positiv               Rest ± Blockfehler              Fehler bei 10 Gruppen
+
+ 100 Mio.                        21 / 32                  −0,0006 ± 0,0276                               0,0332
+
+ ≈ 316 Mio.                      11 / 32                  −0,0196 ± 0,0216                               0,0222
+
+ 1 Mrd.                          28 / 32               +0,0682 ± 0,0250                                0,0316
+
+ ≈ 3,16 Mrd.                     20 / 32                  +0,0218 ± 0,0218                               0,0287
+
+Jeder Abschnitt reicht bis zum Doppelten der Untergrenze. Für die Fehler wurden die Seiten im selben
+Block gemeinsam betrachtet. Die letzte Spalte bündelt je vier benachbarte Blöcke. Die neuen Abstände
+teilen Primzahlen mit den bekannten Messungen.
+
+Der Überschuss wiederholt sich im selben Zahlenraum. Eine vom Abschnitt abhängige
+Modellschwäche bleibt offen. Alle Vergleiche sind explorativ.
+
+
+
+PR #5 / 40d905b       •   Quadratfamilien, Restklassen und gemeinsame Primzahlen                           3 / 4
+PRIMZAHLEN-PINNWAND            /   VERSUCH 5                                EXPLORATIV   •   06.12.2026
+
+
+
+
+Was die gemeinsame Primzahl beiträgt
+Zwei Messungen können viele Primzahlen gemeinsam haben. Wie viel davon nach der
+Subtraktion übrig bleibt, lässt sich hier für jeden einzelnen Endpunkt berechnen.
+
+
+Warum derselbe Endpunkt dasselbe Gewicht trägt
+In einer Reihe h = g·m² enthält m ausschließlich die Primfaktoren 2 und 3. Beide teilen bereits g.
+An allen übrigen ungeraden Primzahlen bleibt das Legendre-Symbol gleich, da m² dort ein
+invertierbares Quadrat ist. Die Aussage gilt auch für −h. Die Messfunktion am festen Endpunkt n
+ist deshalb je Seite und Klasse dieselbe.
+
+Im ursprünglichen Versuch 5 ergeben sich über beide Seiten und alle zehn Klassen die Gruppen {6,
+24, 54, 96}, {12, 48} und {18, 72}. Die übrigen Abstände 30, 36, 42, 60, 66 und 90 stehen einzeln.
+Bei 6·5² = 150 fällt zum Beispiel der Beitrag des neuen Primteilers 5 weg.
+
+
+Beispiel für die größere Zahl bei den Abständen 12 und 48
+Genau 607.431 Primzahlen n treten in beiden Reihen als größerer Endpunkt auf. Die unnormierten
+Gewichte dieser n heben sich bei der Differenz vollständig auf. Da die beiden Paarzahlen leicht
+verschieden sind, bleibt nach der Normierung ein kleiner Rest.
+
+
+
+ Beitrag zu b(48) − b(12)                                                                         Wert
+
+ Gemeinsame Endpunkte nach Normierung                                                     +0,00002645
+
+ Endpunkte, die nur in einer Reihe stehen                                                 +0,08681512
+
+ Gesamte Differenz                                                                       +0,08684157
+
+
+Über alle 168 Vergleiche bleibt der Betrag des gemeinsamen Terms unter 0,000095. Das gilt für
+Differenzen innerhalb der jeweiligen Modellfamilie. Bei einem Mittelwert gehen gemeinsame
+Endpunkte weiterhin mehrfach ein.
+
+
+Wie viel trennt schon das Rad modulo 35?
+Bei 12 und 48 unterscheiden sich die gesperrten Reste modulo 5 und 7. Die größere Zahl n muss
+jeweils selbst teilerfremd zu 35 sein. Außerdem muss n − h diese Bedingung erfüllen.
+
+
+ Zulässige Positionen von n modulo 35                                             Beitrag zur Differenz
+
+ Nur für Abstand 12 zulässig                                                                 −0,02132
+
+ Nur für Abstand 48 zulässig                                                                 +0,05300
+
+ Für beide Abstände zulässig                                                                 +0,05516
+
+
+Eine erlaubte Position garantiert keinen Primzahlpartner. Gerade dort, wo das 35er-Rad beide
+Abstände zulässt, entsteht ein großer Teil des Unterschieds. Diese zweite Zerlegung beschreibt
+dieselbe Differenz und darf nicht zur ersten addiert werden.
+
+
+
+
+PR #5 / 40d905b    •    Quadratfamilien, Restklassen und gemeinsame Primzahlen                     4 / 4

@@ -1,0 +1,16 @@
+Zielabschnitt: Einzelprim- und Paardaten modulo 35 für Block 1 abgeglichen.
+1e8: 10/40 Blöcke geprüft
+1e8: 20/40 Blöcke geprüft
+1e8: 30/40 Blöcke geprüft
+1e8: 40/40 Blöcke geprüft
+1e8: L=100000000, Muster=55433, größte Differenz der archivierten unnormierten Paar-Komponentensummen=0
+3e8: 10/40 Blöcke geprüft
+3e8: 20/40 Blöcke geprüft
+3e8: 30/40 Blöcke geprüft
+3e8: 40/40 Blöcke geprüft
+3e8: L=316227760, Muster=72657, größte Differenz der archivierten unnormierten Paar-Komponentensummen=0
+3e9: 10/40 Blöcke geprüft
+3e9: 20/40 Blöcke geprüft
+3e9: 30/40 Blöcke geprüft
+3e9: 40/40 Blöcke geprüft
+3e9: L=3162277640, Muster=114893, größte Differenz der archivierten unnormierten Paar-Komponentensummen=1.7763568394e-15

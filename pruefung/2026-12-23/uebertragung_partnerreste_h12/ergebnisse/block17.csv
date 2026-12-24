@@ -1,0 +1,7 @@
+seite,block,band,muster,primzahlen,restklassen,max_anzahldifferenz,max_abs_gewichtssummendifferenz
+gross,17,w_links,55433,44969,35,0,6.1062e-16
+gross,17,w_mitte,41532,44969,35,0,6.6613e-16
+gross,17,w_rechts,30717,44969,35,0,7.7716e-16
+klein,17,w_links,55433,44969,35,0,4.0939e-16
+klein,17,w_mitte,41532,44969,35,0,6.1062e-16
+klein,17,w_rechts,30717,44969,35,0,4.7184e-16

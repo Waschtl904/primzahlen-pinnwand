@@ -1,0 +1,3 @@
+480 Eingabezeilen; 12 Kontrast- und 9 gemeinsame Profilzeilen bestätigt.
+129 Zahlenvergleiche; maximale absolute Abweichung 2.06309E-16.
+Primäres Gesamturteil bestätigt: unentschieden.

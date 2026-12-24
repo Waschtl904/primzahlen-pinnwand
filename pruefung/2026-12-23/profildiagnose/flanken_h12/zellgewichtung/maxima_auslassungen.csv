@@ -1,0 +1,17 @@
+gewichtung,seite,striktes_maximum_voll,aus_40,aus_10,aus_4
+alle,gross,0,0,1,2
+alle,klein,1,40,10,3
+alle,mittel,1,39,6,2
+alle,beide_endpunkte,0,0,1,2
+maske,gross,1,40,10,3
+maske,klein,1,40,9,2
+maske,mittel,1,40,10,3
+maske,beide_endpunkte,1,40,9,2
+blockmix,gross,1,40,10,3
+blockmix,klein,1,40,9,2
+blockmix,mittel,1,40,10,3
+blockmix,beide_endpunkte,1,40,9,2
+paare,gross,1,40,10,3
+paare,klein,1,40,9,2
+paare,mittel,1,40,10,3
+paare,beide_endpunkte,1,40,9,2

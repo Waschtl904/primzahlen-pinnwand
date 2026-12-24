@@ -1,0 +1,3 @@
+(0, 360000]: alle 96 Startrest-Anzahlen stimmen; 30754 Primzahlen ab 7.
+(360000, 720000]: alle 96 Startrest-Anzahlen stimmen; 27272 Primzahlen ab 7.
+Archiv bis 1.000.000: alle 96 Startrest-Anzahlen stimmen; 78495 Primzahlen ab 7.
